@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17365D">
+<title>北九州 10天9夜｜行程手冊</title>
+<style>
+:root {
+  --navy: #17365D;
+  --navy-dark: #0F2542;
+  --navy-soft: #244B7A;
+  --ice: #D9EAF7;
+  --ice-soft: #EEF6FC;
+  --bg: #F1F5F9;
+  --card: #FFFFFF;
+  --text: #1F2937;
+  --muted: #64748B;
+  --arrow: #6B7280;
+  --border: #E2E8F0;
+  --meal-bg: #FFFBEB;
+  --meal-border: #FDE68A;
+  --meal-accent: #B45309;
+  --ok-bg: #DCFCE7;
+  --ok-text: #166534;
+  --warn-bg: #FFEDD5;
+  --warn-text: #9A3412;
+  --danger-bg: #FEE2E2;
+  --danger-text: #991B1B;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15, 37, 66, 0.08), 0 1px 2px rgba(15, 37, 66, 0.04);
+  --tab-h: 64px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(15, 37, 66, 0.18);
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand { min-width: 0; }
+.brand-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 11.5px;
+  color: #CBD5E1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.hbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  white-space: nowrap;
+}
+.hbtn:hover, .hbtn:active { background: rgba(255, 255, 255, 0.24); }
+.hbtn.accent { background: #F59E0B; color: #111827; border-color: #F59E0B; }
+
+/* Desktop Top Nav */
+.desktop-nav {
+  display: none;
+  background: var(--navy-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.desktop-nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  gap: 4px;
+}
+.dnav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  color: #CBD5E1;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.dnav-btn.active { color: #fff; border-bottom-color: #60A5FA; }
+
+/* Day Strip */
+.day-strip-wrap {
+  position: sticky;
+  top: 58px;
+  z-index: 40;
+  background: rgba(241, 245, 249, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.day-strip {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.day-strip::-webkit-scrollbar { display: none; }
+.day-pill {
+  flex: 0 0 auto;
+  min-width: 68px;
+  min-height: 46px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.day-pill .dp-date { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.day-pill .dp-city { font-size: 11px; color: var(--muted); max-width: 78px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-pill.active { background: var(--navy); border-color: var(--navy); }
+.day-pill.active .dp-date { color: #fff; }
+.day-pill.active .dp-city { color: #BFDBFE; }
+.day-pill.has-backup { position: relative; }
+.day-pill.has-backup::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F59E0B;
+}
+
+/* Main Container */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 12px calc(var(--tab-h) + 24px + env(safe-area-inset-bottom, 0px));
+}
+.hidden { display: none !important; }
+
+/* Cards & Common */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.section-hd {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--ice);
+  padding: 6px 11px;
+  border-radius: 9px;
+  margin: 14px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.muted { color: var(--muted); font-size: 13px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+.badge-danger { background: var(--danger-bg); color: var(--danger-text); }
+.badge-ice { background: var(--ice); color: var(--navy); }
+.badge-gray { background: #E2E8F0; color: #334155; }
+
+/* Map & Direction Chips */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.map-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+  max-width: 100%;
+}
+.map-chip:active { background: #DBEAFE; }
+.dir-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+.dir-chip:active { background: #D1FAE5; }
+
+/* Summary Hero */
+.day-hero {
+  background: linear-gradient(135deg, #17365D 0%, #244B7A 100%);
+  color: #fff;
+  border: none;
+}
+.day-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.day-hero h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+.day-hero-city { font-size: 13.5px; color: #DBEAFE; margin-top: 2px; }
+.day-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.day-meta-box {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+.day-meta-box strong { display: block; font-size: 11.5px; color: #BFDBFE; margin-bottom: 2px; }
+.day-meta-box .hero-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Segmented Toggle (1/6) */
+.mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #E2E8F0;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.mode-btn {
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #475569;
+  text-align: center;
+}
+.mode-btn.active { background: #fff; color: var(--navy); box-shadow: var(--shadow); }
+.mode-btn.backup.active { background: #FEF3C7; color: #92400E; }
+
+/* Timeline */
+.tl-wrap { display: flex; flex-direction: column; gap: 8px; }
+.tl-event {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 12px;
+  padding: 11px 12px;
+  box-shadow: var(--shadow);
+}
+.tl-time {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--ice-soft);
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+.tl-text { white-space: pre-line; word-break: break-word; font-size: 14.5px; }
+.tl-move {
+  margin: 0 0 0 14px;
+  padding: 5px 0 5px 14px;
+  border-left: 2px dashed #CBD5E1;
+  color: var(--arrow);
+  font-style: italic;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.tl-move-line { word-break: break-word; }
+
+/* Meal Card */
+.meal-card {
+  background: var(--meal-bg);
+  border: 1px solid var(--meal-border);
+  border-left: 4px solid #D97706;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin: 8px 0;
+}
+.meal-hd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--meal-accent);
+  margin-bottom: 4px;
+}
+
+/* Details / Collapsible */
+details.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+details.box > summary {
+  list-style: none;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 46px;
+  background: #F8FAFC;
+}
+details.box > summary::-webkit-details-marker { display: none; }
+details.box > summary::after {
+  content: "▾";
+  font-size: 14px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+details.box[open] > summary::after { transform: rotate(180deg); }
+details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border); }
+
+.note-list { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.note-list li { margin-bottom: 6px; word-break: break-word; }
+
+/* Dazaifu Extra Box */
+.dazaifu-box {
+  margin-top: 10px;
+  padding: 10px;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  border-radius: 10px;
+}
+.dazaifu-title { font-size: 12.5px; font-weight: 700; color: #9A3412; margin-bottom: 4px; }
+
+/* Shopping & Checklist */
+.shop-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.stat-box {
+  background: var(--ice-soft);
+  border: 1px solid #BFDBFE;
+  border-radius: 11px;
+  padding: 9px 11px;
+}
+.stat-label { font-size: 11.5px; color: var(--muted); }
+.stat-val { font-size: 16px; font-weight: 800; color: var(--navy); }
+.stat-sub { font-size: 11.5px; color: var(--muted); }
+
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.f-pill {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: #475569;
+}
+.f-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.search-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  margin-bottom: 10px;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.check-item.checked { background: #F8FAFC; opacity: 0.72; }
+.check-item.checked .ci-name { text-decoration: line-through; color: var(--muted); }
+.ci-box {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--navy);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.ci-body { flex: 1; min-width: 0; }
+.ci-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ci-name { font-weight: 700; font-size: 14.5px; word-break: break-word; }
+.ci-price { font-weight: 700; font-size: 13.5px; color: var(--navy); white-space: nowrap; }
+.ci-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.ci-note { font-size: 12.5px; color: var(--muted); margin-top: 5px; word-break: break-word; }
+
+/* Transport & Budget Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  box-shadow: var(--shadow);
+}
+.kpi-card.hl { background: #ECFDF5; border-color: #A7F3D0; }
+.kpi-label { font-size: 12px; color: var(--muted); }
+.kpi-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.tr-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+}
+.tr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.tr-route { font-weight: 700; font-size: 14.5px; color: var(--navy); }
+.tr-meta { font-size: 13px; color: #334155; display: flex; flex-direction: column; gap: 3px; }
+.kv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kv-table th, .kv-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.kv-table th { color: var(--navy); font-weight: 700; background: #F8FAFC; }
+.kv-table td.num, .kv-table th.num { text-align: right; white-space: nowrap; }
+.kv-table tr.total-row td { font-weight: 800; background: #ECFDF5; color: var(--navy); }
+
+/* Mobile Bottom Tab Bar */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.bnav-btn {
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.bnav-btn.active { color: var(--navy); background: var(--ice-soft); }
+.bnav-btn svg { width: 20px; height: 20px; }
+
+.reset-btn {
+  font-size: 12px;
+  color: #DC2626;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+}
+.footer-meta {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 18px;
+}
+
+@media (min-width: 768px) {
+  .desktop-nav { display: block; }
+  .bottom-nav { display: none; }
+  .day-strip-wrap { top: 100px; }
+  .main { padding: 16px 16px 40px; }
+  .day-meta-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .shop-stats { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-title" id="hdr-title">北九州 10天9夜</div>
+      <div class="brand-sub" id="hdr-sub">2027/1/4–1/13｜4位成人</div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="hbtn accent" id="btn-backup-jump">1/6 備案</button>
+      <a class="hbtn" id="hdr-map-list" href="#" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        地圖清單
+      </a>
+    </div>
+  </div>
+  <nav class="desktop-nav" aria-label="主分頁">
+    <div class="desktop-nav-inner" id="desktop-nav"></div>
+  </nav>
+</header>
+
+<div class="day-strip-wrap" id="day-strip-wrap">
+  <div class="day-strip" id="day-strip" role="tablist" aria-label="行程日期"></div>
+</div>
+
+<main class="main">
+  <section id="view-itinerary"></section>
+  <section id="view-transport" class="hidden"></section>
+  <section id="view-shopping" class="hidden"></section>
+  <section id="view-budget" class="hidden"></section>
+  <div class="footer-meta" id="footer-meta"></div>
+</main>
+
+<nav class="bottom-nav" id="bottom-nav" aria-label="手機主分頁"></nav>
+
+<script>
+const TRIP_DATA = {"meta": {"title": "北九州 10天9夜", "subtitle": "2027/1/4–1/13｜4位成人｜行程手冊", "generated_at": "2026-12-28 23:31", "jpy_rate": 0.21, "hkd_rate": 4.1, "list_url": "https://maps.app.goo.gl/RGeMQwMJpbEnLrtVA"}, "dazaifu_desserts": [{"label": "梅枝餅 かさの家", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E6%9E%9D%E9%A4%85+%E3%81%8B%E3%81%95%E3%81%AE%E5%AE%B6+%E5%A4%AA%E5%AE%B0%E5%BA%9C", "category": "food"}, {"label": "天山 本店（甘王草莓大福最中）", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E5%B1%B1+%E6%9C%AC%E5%BA%97+%E5%A4%AA%E5%AE%B0%E5%BA%9C", "category": "food"}, {"label": "草莓霜淇淋 Kingberry", "url": "https://www.google.com/maps/search/?api=1&query=Kingberry+%E3%81%82%E3%81%BE%E3%81%8A%E3%81%86%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD%E3%83%95%E3%82%A1%E3%82%AF%E3%83%88%E3%83%AA%E3%83%BC+%E5%A4%AA%E5%AE%B0%E5%BA%9C", "category": "food"}, {"label": "咖啡·梅枝餅 松屋", "url": "https://www.google.com/maps/search/?api=1&query=%E5%96%AB%E8%8C%B6%E5%8E%BB+%E6%9D%BE%E5%B1%8B+%E5%A4%AA%E5%AE%B0%E5%BA%9C", "category": "food"}, {"label": "YAMAYA BASE 太宰府", "url": "https://www.google.com/maps/search/?api=1&query=YAMAYA+BASE+DAZAIFU+%E5%A4%AA%E5%AE%B0%E5%BA%9C", "category": "food"}, {"label": "福太郎 太宰府店", "url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%A4%AA%E9%83%8E+%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%BA%97", "category": "shop"}], "days": [{"date_key": "1/4", "date_label": "1/4（一）", "iso_date": "2027-01-04", "weekday": "一", "city": "別府", "lodging_short": "別府", "hotel": {"name": "別府龜之井飯店", "room_note": "標準四人房｜JPY 19,931｜沐浴稅 HKD 49.56 到店付款", "status": "已付", "checkin": "1/4", "checkout": "1/5", "nights": 1, "map_url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu"}, "meals": {"breakfast": {"text": "3人：友永麵包屋外帶\n於別府站市場附近吃早餐\n1人：飛行／轉乘中，自行簡單早餐", "places": [{"id": "tomonaga-bakery", "label": "友永麵包屋", "query": "友永パン屋 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8F%8B%E6%B0%B8%E3%83%91%E3%83%B3%E5%B1%8B+%E5%88%A5%E5%BA%9C", "category": "food"}, {"id": "beppu-station-market", "label": "別府站市場", "query": "べっぷ駅市場 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%B9%E3%81%A3%E3%81%B7%E9%A7%85%E5%B8%82%E5%A0%B4+%E5%88%A5%E5%BA%9C", "category": "spot"}]}, "lunch": {"text": "活魚廻転寿し 水天 別府石垣店\n不能預約；1/4 營業 11:00–15:00（最後入店／LO 14:30）；午餐御膳停售", "places": [{"id": "suiten-beppu", "label": "活魚廻転寿し 水天 別府石垣店", "query": "活魚廻転寿し 水天 別府石垣店", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B4%BB%E9%AD%9A%E5%BB%BB%E8%BB%A2%E5%AF%BF%E3%81%97+%E6%B0%B4%E5%A4%A9+%E5%88%A5%E5%BA%9C%E7%9F%B3%E5%9E%A3%E5%BA%97", "category": "food"}]}, "dinner": {"text": "天丼 とよ常本店\n不接受訂位；1/4 營業時間未確認（第三方表列 17:00–20:00 OS）；出發前致電 0977-22-3274", "places": [{"id": "toyotsune-beppu", "label": "天丼 とよ常本店", "query": "天丼 とよ常 本店 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%B8%BC+%E3%81%A8%E3%82%88%E5%B8%B8+%E6%9C%AC%E5%BA%97+%E5%88%A5%E5%BA%9C", "category": "food"}]}}, "sections": {"morning": [{"type": "event", "time": "", "text": "非飯店出發（航班／機場）", "places": []}, {"type": "event", "time": "", "text": "3人：03:00台北→06:15北九州機場", "places": [{"id": "kitakyushu-airport", "label": "北九州機場", "query": "北九州機場 Kitakyushu Airport", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%B9%9D%E5%B7%9E%E6%A9%9F%E5%A0%B4+Kitakyushu+Airport", "category": "transit"}]}, {"type": "move", "text": "↓【機場巴士｜06:52→07:09】", "direction": null}, {"type": "event", "time": "", "text": "朽網站", "places": [{"id": "kusami-station", "label": "朽網站", "query": "JR 朽網駅 北九州", "url": "https://www.google.com/maps/search/?api=1&query=JR+%E6%9C%BD%E7%B6%B2%E9%A7%85+%E5%8C%97%E4%B9%9D%E5%B7%9E", "category": "transit"}]}, {"type": "move", "text": "↓【Sonic 1號自由席｜07:24→08:33】", "direction": null}, {"type": "event", "time": "", "text": "別府站", "places": [{"id": "beppu-station", "label": "別府站", "query": "別府駅 Beppu Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station", "category": "transit"}]}, {"type": "move", "text": "↓【步行｜約5分】", "direction": {"label": "步行導航：別府站 → 別府龜之井飯店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station&destination=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "別府住宿寄放3人行李", "places": [{"id": "hotel-beppu", "label": "別府龜之井飯店", "query": "龜之井酒店 別府 Kamenoi Hotel Beppu", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約15分】", "direction": {"label": "步行導航：別府龜之井飯店 → 友永麵包屋", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu&destination=%E5%8F%8B%E6%B0%B8%E3%83%91%E3%83%B3%E5%B1%8B+%E5%88%A5%E5%BA%9C&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "約08:50–09:10", "text": "友永麵包屋外帶", "places": [{"id": "tomonaga-bakery", "label": "友永麵包屋", "query": "友永パン屋 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8F%8B%E6%B0%B8%E3%83%91%E3%83%B3%E5%B1%8B+%E5%88%A5%E5%BA%9C", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約10分】", "direction": {"label": "步行導航：友永麵包屋 → 別府站市場", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%8F%8B%E6%B0%B8%E3%83%91%E3%83%B3%E5%B1%8B+%E5%88%A5%E5%BA%9C&destination=%E3%81%B9%E3%81%A3%E3%81%B7%E9%A7%85%E5%B8%82%E5%A0%B4+%E5%88%A5%E5%BA%9C&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "別府站市場", "places": [{"id": "beppu-station-market", "label": "別府站市場", "query": "べっぷ駅市場 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%B9%E3%81%A3%E3%81%B7%E9%A7%85%E5%B8%82%E5%A0%B4+%E5%88%A5%E5%BA%9C", "category": "spot"}]}, {"type": "event", "time": "11:40", "text": "別府站閘口會合", "places": [{"id": "beppu-station", "label": "別府站", "query": "別府駅 Beppu Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station", "category": "transit"}]}, {"type": "event", "time": "", "text": "第4人：02:55香港→07:10福岡機場", "places": [{"id": "fukuoka-airport", "label": "福岡機場", "query": "福岡機場 國際線航廈 Fukuoka Airport International Terminal", "url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E6%A9%9F%E5%A0%B4+%E5%9C%8B%E9%9A%9B%E7%B7%9A%E8%88%AA%E5%BB%88+Fukuoka+Airport+International+Terminal", "category": "transit"}]}, {"type": "move", "text": "↓【入境／領行李｜約60分】", "direction": null}, {"type": "move", "text": "↓【西鐵機場巴士｜08:20主案；08:40備案｜2027/1/4待查】", "direction": null}, {"type": "event", "time": "", "text": "博多站", "places": [{"id": "hakata-station", "label": "博多站", "query": "博多駅 Hakata Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E9%A7%85+Hakata+Station", "category": "transit"}]}, {"type": "move", "text": "↓【Sonic 11號自由席｜09:21→11:33】", "direction": null}, {"type": "event", "time": "", "text": "別府站，四人會合", "places": [{"id": "beppu-station", "label": "別府站", "query": "別府駅 Beppu Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station", "category": "transit"}]}, {"type": "move", "text": "↓【步行｜約5分】", "direction": {"label": "步行導航：別府站 → 別府龜之井飯店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station&destination=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "別府住宿寄放第4人行李", "places": [{"id": "hotel-beppu", "label": "別府龜之井飯店", "query": "龜之井酒店 別府 Kamenoi Hotel Beppu", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu", "category": "hotel"}]}, {"type": "event", "time": "11:55", "text": "別府住宿出發", "places": [{"id": "hotel-beppu", "label": "別府龜之井飯店", "query": "龜之井酒店 別府 Kamenoi Hotel Beppu", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約5分】", "direction": {"label": "步行導航：別府龜之井飯店 → 別府站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu&destination=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "別府駅前⑤", "places": [{"id": "beppu-station", "label": "別府站", "query": "別府駅 Beppu Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station", "category": "transit"}]}, {"type": "move", "text": "↓【龜之井巴士23號｜12:02→12:18；¥270；2027班次待覆核】", "direction": null}, {"type": "event", "time": "", "text": "北石垣", "places": []}, {"type": "move", "text": "↓【步行｜約2–3分】", "direction": {"label": "步行導航：別府站 → 活魚廻転寿し 水天 別府石垣店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station&destination=%E6%B4%BB%E9%AD%9A%E5%BB%BB%E8%BB%A2%E5%AF%BF%E3%81%97+%E6%B0%B4%E5%A4%A9+%E5%88%A5%E5%BA%9C%E7%9F%B3%E5%9E%A3%E5%BA%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "約12:21", "text": "活魚廻転寿し 水天 別府石垣店", "places": [{"id": "suiten-beppu", "label": "活魚廻転寿し 水天 別府石垣店", "query": "活魚廻転寿し 水天 別府石垣店", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B4%BB%E9%AD%9A%E5%BB%BB%E8%BB%A2%E5%AF%BF%E3%81%97+%E6%B0%B4%E5%A4%A9+%E5%88%A5%E5%BA%9C%E7%9F%B3%E5%9E%A3%E5%BA%97", "category": "food"}]}], "afternoon": [{"type": "event", "time": "12:25–13:25", "text": "活魚廻転寿し 水天 別府石垣店", "places": [{"id": "suiten-beppu", "label": "活魚廻転寿し 水天 別府石垣店", "query": "活魚廻転寿し 水天 別府石垣店", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B4%BB%E9%AD%9A%E5%BB%BB%E8%BB%A2%E5%AF%BF%E3%81%97+%E6%B0%B4%E5%A4%A9+%E5%88%A5%E5%BA%9C%E7%9F%B3%E5%9E%A3%E5%BA%97", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約13分；800m】", "direction": {"label": "步行導航：活魚廻転寿し 水天 別府石垣店 → Workman Plus Beppu", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%B4%BB%E9%AD%9A%E5%BB%BB%E8%BB%A2%E5%AF%BF%E3%81%97+%E6%B0%B4%E5%A4%A9+%E5%88%A5%E5%BA%9C%E7%9F%B3%E5%9E%A3%E5%BA%97&destination=Workman+Plus+Beppu+%E5%88%A5%E5%BA%9C&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "13:40–14:05", "text": "Workman Plus Beppu", "places": [{"id": "workman-beppu", "label": "Workman Plus Beppu", "query": "Workman Plus Beppu 別府", "url": "https://www.google.com/maps/search/?api=1&query=Workman+Plus+Beppu+%E5%88%A5%E5%BA%9C", "category": "shop"}]}, {"type": "move", "text": "↓【步行｜約17分；1.2km】", "direction": {"label": "步行導航：Workman Plus Beppu → 別府甘味茶屋", "url": "https://www.google.com/maps/dir/?api=1&origin=Workman+Plus+Beppu+%E5%88%A5%E5%BA%9C&destination=%E7%94%98%E5%91%B3%E8%8C%B6%E5%B1%8B+%E5%88%A5%E5%BA%9C+Amamichaya&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "14:25–15:10", "text": "別府甘味茶屋", "places": [{"id": "amamichaya-beppu", "label": "別府甘味茶屋", "query": "甘味茶屋 別府 Amamichaya", "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%98%E5%91%B3%E8%8C%B6%E5%B1%8B+%E5%88%A5%E5%BA%9C+Amamichaya", "category": "food"}]}, {"type": "move", "text": "↓【步行至別府綜合廳舍前｜約1分】", "direction": {"label": "步行導航：別府甘味茶屋 → 海地獄", "url": "https://www.google.com/maps/dir/?api=1&origin=%E7%94%98%E5%91%B3%E8%8C%B6%E5%B1%8B+%E5%88%A5%E5%BA%9C+Amamichaya&destination=%E6%B5%B7%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C&travelmode=walking", "mode": "walking"}}, {"type": "move", "text": "↓【龜之井巴士24號｜15:24→15:32；2027班次待覆核】", "direction": null}, {"type": "event", "time": "15:35–16:10", "text": "海地獄", "places": [{"id": "umijigoku", "label": "海地獄", "query": "海地獄 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約1分】", "direction": {"label": "步行導航：海地獄 → 鬼石坊主地獄", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%B5%B7%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C&destination=%E9%AC%BC%E7%9F%B3%E5%9D%8A%E4%B8%BB%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "16:12–16:35", "text": "鬼石坊主地獄（延誤時取消）", "places": [{"id": "oniishibozu", "label": "鬼石坊主地獄", "query": "鬼石坊主地獄 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E9%AC%BC%E7%9F%B3%E5%9D%8A%E4%B8%BB%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C", "category": "spot"}]}, {"type": "move", "text": "↓【龜之井巴士5號｜16:45→16:52；2027班次待覆核】", "direction": null}, {"type": "event", "time": "", "text": "地藏湯前", "places": []}, {"type": "move", "text": "↓【步行｜約3分】", "direction": {"label": "步行導航：鬼石坊主地獄 → 明礬湯之花 湯の里", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%AC%BC%E7%9F%B3%E5%9D%8A%E4%B8%BB%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C&destination=%E6%98%8E%E7%A4%AC+%E6%B9%AF%E3%81%AE%E9%87%8C+%E5%88%A5%E5%BA%9C&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "16:55–17:40", "text": "明礬湯之花 湯の里", "places": [{"id": "myoban-yunosato", "label": "明礬湯之花 湯の里", "query": "明礬 湯の里 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E7%A4%AC+%E6%B9%AF%E3%81%AE%E9%87%8C+%E5%88%A5%E5%BA%9C", "category": "spot"}]}], "evening": [{"type": "event", "time": "17:40", "text": "明礬湯之花 湯の里", "places": [{"id": "myoban-yunosato", "label": "明礬湯之花 湯の里", "query": "明礬 湯の里 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E7%A4%AC+%E6%B9%AF%E3%81%AE%E9%87%8C+%E5%88%A5%E5%BA%9C", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約3分】", "direction": {"label": "步行導航：明礬湯之花 湯の里 → 別府站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%98%8E%E7%A4%AC+%E6%B9%AF%E3%81%AE%E9%87%8C+%E5%88%A5%E5%BA%9C&destination=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "地藏湯前", "places": []}, {"type": "move", "text": "↓【龜之井巴士5號｜17:49→18:17；約¥520；2027班次待覆核】", "direction": null}, {"type": "event", "time": "", "text": "別府駅西口", "places": [{"id": "beppu-station", "label": "別府站", "query": "別府駅 Beppu Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station", "category": "transit"}]}, {"type": "move", "text": "↓【步行｜約12分】", "direction": {"label": "步行導航：別府站 → 天丼 とよ常本店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station&destination=%E5%A4%A9%E4%B8%BC+%E3%81%A8%E3%82%88%E5%B8%B8+%E6%9C%AC%E5%BA%97+%E5%88%A5%E5%BA%9C&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "約18:29", "text": "天丼 とよ常本店", "places": [{"id": "toyotsune-beppu", "label": "天丼 とよ常本店", "query": "天丼 とよ常 本店 別府", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%B8%BC+%E3%81%A8%E3%82%88%E5%B8%B8+%E6%9C%AC%E5%BA%97+%E5%88%A5%E5%BA%9C", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約10–15分】", "direction": {"label": "步行導航：天丼 とよ常本店 → 別府龜之井飯店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A9%E4%B8%BC+%E3%81%A8%E3%82%88%E5%B8%B8+%E6%9C%AC%E5%BA%97+%E5%88%A5%E5%BA%9C&destination=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "別府住宿\n飯店大浴場泡溫泉", "places": [{"id": "hotel-beppu", "label": "別府龜之井飯店", "query": "龜之井酒店 別府 Kamenoi Hotel Beppu", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu", "category": "hotel"}]}, {"type": "event", "time": "", "text": "（機動）YouMe Town／唐吉訶德 別府店\n時間及體力許可才去；可取消", "places": [{"id": "youme-beppu", "label": "YouMe Town 別府", "query": "ゆめタウン別府 YouMe Town Beppu", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E5%88%A5%E5%BA%9C+YouMe+Town+Beppu", "category": "shop"}, {"id": "donki-beppu", "label": "唐吉訶德 別府店", "query": "ドン・キホーテ 別府店", "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86+%E5%88%A5%E5%BA%9C%E5%BA%97", "category": "shop"}]}]}, "luggage": "3人抵達後先寄放飯店\n11:33別府站接第4人\n四人回飯店寄放第4人行李", "notes": ["1/3 23:38機捷末班車；1/4 01:30前到桃園機場T1", "台北3人：錯過06:52機場巴士改走小倉", "香港1人備案：08:40西鐵機場巴士→Sonic 13號10:00→11:54", "錯過12:02：改12:08路線24（北石垣12:22，約12:25到店）；再錯過改12:47路線23（13:03，14:30最後入店）"]}, {"date_key": "1/5", "date_label": "1/5（二）", "iso_date": "2027-01-05", "weekday": "二", "city": "由布院／熊本", "lodging_short": "熊本", "hotel": {"name": "CANDEO HOTELS 熊本新市街", "room_note": "豪華和洋式客房（邊間）｜JPY 48,447", "status": "已付", "checkin": "1/5", "checkout": "1/7", "nights": 2, "map_url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97"}, "meals": {"breakfast": {"text": "", "places": []}, "lunch": {"text": "由布釜飯「心」由布院站前店\n現場排隊；不設電話／網上預約", "places": [{"id": "yufumabushi-shin-ekimae", "label": "由布釜飯「心」由布院站前店", "query": "由布まぶし 心 駅前支店 由布院", "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E3%81%BE%E3%81%B6%E3%81%97+%E5%BF%83+%E9%A7%85%E5%89%8D%E6%94%AF%E5%BA%97+%E7%94%B1%E5%B8%83%E9%99%A2", "category": "food"}]}, "dinner": {"text": "大衆馬肉酒場 三村 熊本下通り店\n4人；建議網上預約19:00", "places": [{"id": "mimura-kumamoto", "label": "大衆馬肉酒場 三村 熊本下通り店", "query": "大衆馬肉酒場 三村 熊本下通り店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%A1%86%E9%A6%AC%E8%82%89%E9%85%92%E5%A0%B4+%E4%B8%89%E6%9D%91+%E7%86%8A%E6%9C%AC%E4%B8%8B%E9%80%9A%E3%82%8A%E5%BA%97", "category": "food"}]}}, "sections": {"morning": [{"type": "event", "time": "07:35", "text": "別府住宿出發", "places": [{"id": "hotel-beppu", "label": "別府龜之井飯店", "query": "龜之井酒店 別府 Kamenoi Hotel Beppu", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約5分】", "direction": {"label": "步行導航：別府龜之井飯店 → 別府站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu&destination=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "別府站", "places": [{"id": "beppu-station", "label": "別府站", "query": "別府駅 Beppu Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station", "category": "transit"}]}, {"type": "move", "text": "↓【JR普通車｜07:48→08:04】", "direction": null}, {"type": "event", "time": "", "text": "大分", "places": []}, {"type": "move", "text": "↓【由布2號｜08:20→09:06】", "direction": null}, {"type": "event", "time": "09:06–09:30", "text": "寄放4件行李（由布院Chikki／車站置物櫃）", "places": [{"id": "yufuin-station", "label": "由布院站", "query": "由布院駅 Yufuin Station", "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E9%99%A2%E9%A7%85+Yufuin+Station", "category": "transit"}]}], "afternoon": [{"type": "event", "time": "10:20–13:45", "text": "由布釜飯「心」現場排隊及午餐", "places": [{"id": "yufumabushi-shin-ekimae", "label": "由布釜飯「心」由布院站前店", "query": "由布まぶし 心 駅前支店 由布院", "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E3%81%BE%E3%81%B6%E3%81%97+%E5%BF%83+%E9%A7%85%E5%89%8D%E6%94%AF%E5%BA%97+%E7%94%B1%E5%B8%83%E9%99%A2", "category": "food"}]}, {"type": "event", "time": "13:45–14:25", "text": "金鱗湖", "places": [{"id": "kinrin-lake", "label": "金鱗湖", "query": "金鱗湖 由布院", "url": "https://www.google.com/maps/search/?api=1&query=%E9%87%91%E9%B1%97%E6%B9%96+%E7%94%B1%E5%B8%83%E9%99%A2", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約15分】", "direction": {"label": "步行導航：金鱗湖 → 湯之坪街道", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%87%91%E9%B1%97%E6%B9%96+%E7%94%B1%E5%B8%83%E9%99%A2&destination=%E6%B9%AF%E3%81%AE%E5%9D%AA%E8%A1%97%E9%81%93+%E7%94%B1%E5%B8%83%E9%99%A2&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "14:25–14:55", "text": "湯之坪街道、湯之坪橫丁、Floral Village", "places": [{"id": "yunotsubo-street", "label": "湯之坪街道", "query": "湯の坪街道 由布院", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E3%81%AE%E5%9D%AA%E8%A1%97%E9%81%93+%E7%94%B1%E5%B8%83%E9%99%A2", "category": "spot"}, {"id": "floral-village", "label": "Yufuin Floral Village", "query": "湯布院フローラルビレッジ Yufuin Floral Village", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E5%B8%83%E9%99%A2%E3%83%95%E3%83%AD%E3%83%BC%E3%83%A9%E3%83%AB%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8+Yufuin+Floral+Village", "category": "spot"}]}, {"type": "move", "text": "↓【步行】", "direction": {"label": "步行導航：Yufuin Floral Village → 由布院站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%B9%AF%E5%B8%83%E9%99%A2%E3%83%95%E3%83%AD%E3%83%BC%E3%83%A9%E3%83%AB%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8+Yufuin+Floral+Village&destination=%E7%94%B1%E5%B8%83%E9%99%A2%E9%A7%85+Yufuin+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "15:00", "text": "由布院站取回行李", "places": [{"id": "yufuin-station", "label": "由布院站", "query": "由布院駅 Yufuin Station", "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E9%99%A2%E9%A7%85+Yufuin+Station", "category": "transit"}]}], "evening": [{"type": "event", "time": "15:20–15:45", "text": "由布院站候車", "places": [{"id": "yufuin-station", "label": "由布院站", "query": "由布院駅 Yufuin Station", "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E9%99%A2%E9%A7%85+Yufuin+Station", "category": "transit"}]}, {"type": "event", "time": "15:56", "text": "由布院", "places": []}, {"type": "move", "text": "↓【由布院之森4號｜15:56→17:36】", "direction": null}, {"type": "event", "time": "", "text": "久留米", "places": []}, {"type": "move", "text": "↓【SAKURA 411指定席｜17:54→18:14】", "direction": null}, {"type": "event", "time": "", "text": "熊本站", "places": [{"id": "kumamoto-station", "label": "熊本站", "query": "熊本駅 Kumamoto Station", "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E9%A7%85+Kumamoto+Station", "category": "transit"}]}, {"type": "move", "text": "↓【市電A系統｜約10分】", "direction": null}, {"type": "event", "time": "", "text": "辛島町", "places": []}, {"type": "move", "text": "↓【步行｜約3分】", "direction": {"label": "步行導航：熊本站 → CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/dir/?api=1&origin=%E7%86%8A%E6%9C%AC%E9%A7%85+Kumamoto+Station&destination=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "熊本住宿、上下通晚餐", "places": [{"id": "hotel-kumamoto", "label": "CANDEO HOTELS 熊本新市街", "query": "CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97", "category": "hotel"}, {"id": "kamitori-shimotori", "label": "上通・下通商店街", "query": "熊本 下通商店街", "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC+%E4%B8%8B%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97", "category": "shop"}]}, {"type": "event", "time": "19:00–20:30", "text": "大衆馬肉酒場 三村 熊本下通り店", "places": [{"id": "mimura-kumamoto", "label": "大衆馬肉酒場 三村 熊本下通り店", "query": "大衆馬肉酒場 三村 熊本下通り店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%A1%86%E9%A6%AC%E8%82%89%E9%85%92%E5%A0%B4+%E4%B8%89%E6%9D%91+%E7%86%8A%E6%9C%AC%E4%B8%8B%E9%80%9A%E3%82%8A%E5%BA%97", "category": "food"}]}]}, "luggage": "全程帶4件行李\n09:06由布院站寄放；15:00取回", "notes": ["KRP付費預約已完成：由布2號、由布院之森4號", "1/6阿蘇自駕；其他備案見「1月6日櫻島備案」"]}, {"date_key": "1/6", "date_label": "1/6（三）", "iso_date": "2027-01-06", "weekday": "三", "city": "阿蘇／熊本", "lodging_short": "熊本", "hotel": {"name": "CANDEO HOTELS 熊本新市街", "room_note": "豪華和洋式客房（邊間）｜JPY 48,447", "status": "已付", "checkin": "1/5", "checkout": "1/7", "nights": 2, "map_url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97"}, "meals": {"breakfast": {"text": "道の駅大津／からいもやさん\n購買早餐，車上食用", "places": [{"id": "michinoeki-ozu", "label": "道の駅大津", "query": "道の駅 大津 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85+%E5%A4%A7%E6%B4%A5+%E7%86%8A%E6%9C%AC", "category": "spot"}]}, "lunch": {"text": "Imakin 食堂｜赤牛丼\n4人現場登記；營業及候位時間待確認\n備案：內牧 MESHI NO YAMAICHI（鄉土料理；營業及預約待確認）", "places": [{"id": "imakin-shokudo", "label": "Imakin 食堂（いまきん食堂）", "query": "いまきん食堂 阿蘇 内牧", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%84%E3%81%BE%E3%81%8D%E3%82%93%E9%A3%9F%E5%A0%82+%E9%98%BF%E8%98%87+%E5%86%85%E7%89%A7", "category": "food"}, {"id": "meshi-no-yamaichi", "label": "MESHI NO YAMAICHI", "query": "めしのやまいち MESHI NO YAMAICHI 阿蘇", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%81%E3%81%97%E3%81%AE%E3%82%84%E3%81%BE%E3%81%84%E3%81%A1+MESHI+NO+YAMAICHI+%E9%98%BF%E8%98%87", "category": "food"}]}, "dinner": {"text": "地雞炭火燒 鳥亭 本店\n4人；建議網上預約19:30\n2027新年營業時間待覆核", "places": [{"id": "toritei-kumamoto", "label": "地雞炭火燒 鳥亭 本店", "query": "地鶏炭火焼 鳥亭 本店 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E5%9C%B0%E9%B6%8F%E7%82%AD%E7%81%AB%E7%84%BC+%E9%B3%A5%E4%BA%AD+%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC", "category": "food"}]}}, "sections": {"morning": [{"type": "event", "time": "07:20", "text": "CANDEO HOTELS 熊本新市街出發", "places": [{"id": "hotel-kumamoto", "label": "CANDEO HOTELS 熊本新市街", "query": "CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97", "category": "hotel"}]}, {"type": "move", "text": "↓【步行至辛島町→市電A系統約11分→熊本駅前→步行至租車公司｜約20–25分；¥200】", "direction": {"label": "步行導航：CANDEO HOTELS 熊本新市街 → Nippon Rent-A-Car 熊本站新幹線口", "url": "https://www.google.com/maps/dir/?api=1&origin=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97&destination=Nippon+Rent-A-Car+Kumamoto+Station+Shinkansen+Exit&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "ニッポンレンタカー熊本駅新幹線口", "places": [{"id": "nippon-rentacar-kumamoto", "label": "Nippon Rent-A-Car 熊本站新幹線口", "query": "Nippon Rent-A-Car Kumamoto Station Shinkansen Exit", "url": "https://www.google.com/maps/search/?api=1&query=Nippon+Rent-A-Car+Kumamoto+Station+Shinkansen+Exit", "category": "rental"}]}, {"type": "event", "time": "08:00", "text": "取車（S級緊湊車；Fit／Swift等；無ETC卡）", "places": []}, {"type": "move", "text": "↓【自駕｜約35–45分】", "direction": {"label": "自駕導航：Nippon Rent-A-Car 熊本站新幹線口 → 道の駅大津", "url": "https://www.google.com/maps/dir/?api=1&origin=Nippon+Rent-A-Car+Kumamoto+Station+Shinkansen+Exit&destination=%E9%81%93%E3%81%AE%E9%A7%85+%E5%A4%A7%E6%B4%A5+%E7%86%8A%E6%9C%AC&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "09:00–09:25", "text": "道の駅大津購買早餐", "places": [{"id": "michinoeki-ozu", "label": "道の駅大津", "query": "道の駅 大津 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85+%E5%A4%A7%E6%B4%A5+%E7%86%8A%E6%9C%AC", "category": "spot"}]}, {"type": "move", "text": "↓【自駕｜約10–15分】", "direction": {"label": "自駕導航：道の駅大津 → ASO MILK FACTORY", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%81%93%E3%81%AE%E9%A7%85+%E5%A4%A7%E6%B4%A5+%E7%86%8A%E6%9C%AC&destination=ASO+MILK+FACTORY+%E9%98%BF%E8%98%87&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "09:35–09:55", "text": "ASO MILK FACTORY（阿蘇市小里；軟雪糕及伴手禮；營業待確認）", "places": [{"id": "aso-milk-factory", "label": "ASO MILK FACTORY", "query": "ASO MILK FACTORY 阿蘇", "url": "https://www.google.com/maps/search/?api=1&query=ASO+MILK+FACTORY+%E9%98%BF%E8%98%87", "category": "food"}]}, {"type": "move", "text": "↓【自駕｜約15–20分】", "direction": {"label": "自駕導航：ASO MILK FACTORY → Imakin 食堂（いまきん食堂）", "url": "https://www.google.com/maps/dir/?api=1&origin=ASO+MILK+FACTORY+%E9%98%BF%E8%98%87&destination=%E3%81%84%E3%81%BE%E3%81%8D%E3%82%93%E9%A3%9F%E5%A0%82+%E9%98%BF%E8%98%87+%E5%86%85%E7%89%A7&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "約10:10", "text": "抵達內牧 Imakin 食堂（營業待確認）\n4人現場登記，確認返回時間", "places": [{"id": "imakin-shokudo", "label": "Imakin 食堂（いまきん食堂）", "query": "いまきん食堂 阿蘇 内牧", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%84%E3%81%BE%E3%81%8D%E3%82%93%E9%A3%9F%E5%A0%82+%E9%98%BF%E8%98%87+%E5%86%85%E7%89%A7", "category": "food"}]}], "afternoon": [{"type": "event", "time": "10:10–11:45", "text": "Imakin 食堂｜赤牛丼\n用餐後：內牧", "places": [{"id": "imakin-shokudo", "label": "Imakin 食堂（いまきん食堂）", "query": "いまきん食堂 阿蘇 内牧", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%84%E3%81%BE%E3%81%8D%E3%82%93%E9%A3%9F%E5%A0%82+%E9%98%BF%E8%98%87+%E5%86%85%E7%89%A7", "category": "food"}]}, {"type": "move", "text": "↓【自駕｜約5–10分】", "direction": {"label": "自駕導航：Imakin 食堂（いまきん食堂） → Nakamura 甜品", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%81%84%E3%81%BE%E3%81%8D%E3%82%93%E9%A3%9F%E5%A0%82+%E9%98%BF%E8%98%87+%E5%86%85%E7%89%A7&destination=%E8%8F%93%E5%AD%90%E5%B7%A5%E6%88%BF+%E3%81%AA%E3%81%8B%E3%82%80%E3%82%89+%E9%98%BF%E8%98%87%E5%B8%82%E9%BB%92%E5%B7%9D&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "11:50–12:10", "text": "Nakamura 甜品（阿蘇市黑川；營業待確認）", "places": [{"id": "nakamura-aso", "label": "Nakamura 甜品", "query": "菓子工房 なかむら 阿蘇市黒川", "url": "https://www.google.com/maps/search/?api=1&query=%E8%8F%93%E5%AD%90%E5%B7%A5%E6%88%BF+%E3%81%AA%E3%81%8B%E3%82%80%E3%82%89+%E9%98%BF%E8%98%87%E5%B8%82%E9%BB%92%E5%B7%9D", "category": "food"}]}, {"type": "move", "text": "↓【自駕｜約15–20分】", "direction": {"label": "自駕導航：Nakamura 甜品 → 大觀峰", "url": "https://www.google.com/maps/dir/?api=1&origin=%E8%8F%93%E5%AD%90%E5%B7%A5%E6%88%BF+%E3%81%AA%E3%81%8B%E3%82%80%E3%82%89+%E9%98%BF%E8%98%87%E5%B8%82%E9%BB%92%E5%B7%9D&destination=%E5%A4%A7%E8%A6%B3%E5%B3%B0+Daikanbo+%E9%98%BF%E8%98%87&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "12:25–12:55", "text": "大觀峰、大観峯茶店（營業待確認）", "places": [{"id": "daikanbo", "label": "大觀峰", "query": "大観峰 Daikanbo 阿蘇", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%A6%B3%E5%B3%B0+Daikanbo+%E9%98%BF%E8%98%87", "category": "spot"}]}, {"type": "move", "text": "↓【自駕｜約25分】", "direction": {"label": "自駕導航：大觀峰 → 阿蘇神社・門前町", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E8%A6%B3%E5%B3%B0+Daikanbo+%E9%98%BF%E8%98%87&destination=%E9%98%BF%E8%98%87%E7%A5%9E%E7%A4%BE+%E7%86%8A%E6%9C%AC&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "13:20–13:55", "text": "阿蘇神社與門前町、Aso Natural Ice Cream（門前町；營業待確認；延誤時縮短停留）", "places": [{"id": "aso-shrine", "label": "阿蘇神社・門前町", "query": "阿蘇神社 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E8%98%87%E7%A5%9E%E7%A4%BE+%E7%86%8A%E6%9C%AC", "category": "spot"}, {"id": "aso-natural-icecream", "label": "Aso Natural Ice Cream", "query": "Aso Natural Ice Cream 阿蘇門前町", "url": "https://www.google.com/maps/search/?api=1&query=Aso+Natural+Ice+Cream+%E9%98%BF%E8%98%87%E9%96%80%E5%89%8D%E7%94%BA", "category": "food"}]}, {"type": "move", "text": "↓【自駕｜約25–30分】", "direction": {"label": "自駕導航：Aso Natural Ice Cream → 草千里・阿蘇火山博物館", "url": "https://www.google.com/maps/dir/?api=1&origin=Aso+Natural+Ice+Cream+%E9%98%BF%E8%98%87%E9%96%80%E5%89%8D%E7%94%BA&destination=%E8%8D%89%E5%8D%83%E9%87%8C%E3%83%B6%E6%B5%9C+%E9%98%BF%E8%98%87%E7%81%AB%E5%B1%B1%E5%8D%9A%E7%89%A9%E9%A4%A8&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "14:15–15:30", "text": "草千里、阿蘇火山博物館、Kusasenri Coffee Roastery", "places": [{"id": "kusasenri", "label": "草千里・阿蘇火山博物館", "query": "草千里ヶ浜 阿蘇火山博物館", "url": "https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E5%8D%83%E9%87%8C%E3%83%B6%E6%B5%9C+%E9%98%BF%E8%98%87%E7%81%AB%E5%B1%B1%E5%8D%9A%E7%89%A9%E9%A4%A8", "category": "spot"}, {"id": "kusasenri-coffee", "label": "Kusasenri Coffee Roastery", "query": "Kusasenri Coffee Roastery 阿蘇", "url": "https://www.google.com/maps/search/?api=1&query=Kusasenri+Coffee+Roastery+%E9%98%BF%E8%98%87", "category": "food"}]}, {"type": "move", "text": "↓【自駕｜約5–10分】", "direction": {"label": "自駕導航：Kusasenri Coffee Roastery → 阿蘇山噴煙展望公園", "url": "https://www.google.com/maps/dir/?api=1&origin=Kusasenri+Coffee+Roastery+%E9%98%BF%E8%98%87&destination=%E9%98%BF%E8%98%87%E5%B1%B1%E5%99%B4%E7%85%99%E5%B1%95%E6%9C%9B%E5%85%AC%E5%9C%92&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "15:35–16:00", "text": "阿蘇山噴煙展望公園（現場彈性；最多45分鐘；延誤時縮短或取消）", "places": [{"id": "aso-funen-park", "label": "阿蘇山噴煙展望公園", "query": "阿蘇山噴煙展望公園", "url": "https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E8%98%87%E5%B1%B1%E5%99%B4%E7%85%99%E5%B1%95%E6%9C%9B%E5%85%AC%E5%9C%92", "category": "spot"}]}, {"type": "event", "time": "16:30前", "text": "離開山區（日落17:24）", "places": []}, {"type": "move", "text": "↓【自駕｜約65分】", "direction": {"label": "自駕導航：阿蘇山噴煙展望公園 → Costco 熊本御船倉庫店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E8%98%87%E5%B1%B1%E5%99%B4%E7%85%99%E5%B1%95%E6%9C%9B%E5%85%AC%E5%9C%92&destination=Costco+Wholesale+Warehouse+Kumamoto+%E7%86%8A%E6%9C%AC%E5%BE%A1%E8%88%B9&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "17:35–18:35", "text": "コストコ熊本御船倉庫店\n加油＋限時購物45分\n決定：1/11晚餐是否在Costco購買", "places": [{"id": "costco-kumamoto", "label": "Costco 熊本御船倉庫店", "query": "Costco Wholesale Warehouse Kumamoto 熊本御船", "url": "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+Warehouse+Kumamoto+%E7%86%8A%E6%9C%AC%E5%BE%A1%E8%88%B9", "category": "shop"}]}, {"type": "move", "text": "↓【自駕｜約25–30分】", "direction": null}], "evening": [{"type": "event", "time": "約19:05", "text": "抵達熊本、還車", "places": []}, {"type": "move", "text": "↓【市電／步行｜約15–20分】", "direction": null}, {"type": "event", "time": "19:30–21:00", "text": "地雞炭火燒 鳥亭 本店（辛島町）", "places": [{"id": "toritei-kumamoto", "label": "地雞炭火燒 鳥亭 本店", "query": "地鶏炭火焼 鳥亭 本店 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E5%9C%B0%E9%B6%8F%E7%82%AD%E7%81%AB%E7%84%BC+%E9%B3%A5%E4%BA%AD+%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約3–5分】", "direction": {"label": "步行導航：地雞炭火燒 鳥亭 本店 → CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%9C%B0%E9%B6%8F%E7%82%AD%E7%81%AB%E7%84%BC+%E9%B3%A5%E4%BA%AD+%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC&destination=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "熊本住宿", "places": [{"id": "hotel-kumamoto", "label": "CANDEO HOTELS 熊本新市街", "query": "CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97", "category": "hotel"}]}]}, "luggage": "留在熊本飯店", "notes": ["08:00取車；20:00前還車；租車¥12,320", "冬胎；安心コース＋CDW＋ECO；不租ETC卡", "出發前確認積雪、封路及火口管制", "16:30前離開山區（日落17:24）", "封路、結冰或租車公司禁止出發時停止自駕；改阿蘇市區；其他備案見「1月6日櫻島備案」", "コストコ熊本御船：10:00–20:00、加油站8:00–20:30；店內支付限現金或Mastercard、加油站現金不可；2026/7地震後可能有欠品，出發前確認營業", "Imakin候位過久時改附近赤牛丼"]}, {"date_key": "1/7", "date_label": "1/7（四）", "iso_date": "2027-01-07", "weekday": "四", "city": "熊本／長崎", "lodging_short": "長崎", "hotel": {"name": "FAV LUX NAGASAKI", "room_note": "豪華單室套房｜HKD 2,057.84", "status": "已付", "checkin": "1/7", "checkout": "1/9", "nights": 2, "map_url": "https://www.google.com/maps/search/?api=1&query=FAV+LUX+NAGASAKI"}, "meals": {"breakfast": {"text": "一汁三鉢", "places": [{"id": "ichijusanpachi", "label": "一汁三鉢", "query": "一汁三鉢 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E6%B1%81%E4%B8%89%E9%89%A2+%E7%86%8A%E6%9C%AC", "category": "food"}]}, "lunch": {"text": "勝烈亭 新市街本店\n不接受預約；13:00現場候位", "places": [{"id": "katsuretsutei", "label": "勝烈亭 新市街本店", "query": "勝烈亭 新市街本店 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8B%9D%E7%83%88%E4%BA%AD+%E6%96%B0%E5%B8%82%E8%A1%97%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC", "category": "food"}]}, "dinner": {"text": "御好燒 都一\n不接受預約；17:40現場排隊", "places": [{"id": "toichi-kumamoto", "label": "御好燒 都一", "query": "お好み焼き 都一 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D+%E9%83%BD%E4%B8%80+%E7%86%8A%E6%9C%AC", "category": "food"}]}}, "sections": {"morning": [{"type": "event", "time": "08:10", "text": "熊本住宿退房、寄放行李", "places": [{"id": "hotel-kumamoto", "label": "CANDEO HOTELS 熊本新市街", "query": "CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約10–15分】", "direction": {"label": "步行導航：CANDEO HOTELS 熊本新市街 → 一汁三鉢", "url": "https://www.google.com/maps/dir/?api=1&origin=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97&destination=%E4%B8%80%E6%B1%81%E4%B8%89%E9%89%A2+%E7%86%8A%E6%9C%AC&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "08:30–09:15", "text": "一汁三鉢早餐", "places": [{"id": "ichijusanpachi", "label": "一汁三鉢", "query": "一汁三鉢 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E6%B1%81%E4%B8%89%E9%89%A2+%E7%86%8A%E6%9C%AC", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約10–15分】", "direction": {"label": "步行導航：一汁三鉢 → 熊本城", "url": "https://www.google.com/maps/dir/?api=1&origin=%E4%B8%80%E6%B1%81%E4%B8%89%E9%89%A2+%E7%86%8A%E6%9C%AC&destination=%E7%86%8A%E6%9C%AC%E5%9F%8E+Kumamoto+Castle&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "09:30–11:30", "text": "熊本城、加藤神社", "places": [{"id": "kumamoto-castle", "label": "熊本城", "query": "熊本城 Kumamoto Castle", "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E5%9F%8E+Kumamoto+Castle", "category": "spot"}, {"id": "kato-shrine", "label": "加藤神社", "query": "加藤神社 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8A%A0%E8%97%A4%E7%A5%9E%E7%A4%BE+%E7%86%8A%E6%9C%AC", "category": "spot"}]}, {"type": "event", "time": "11:30–12:15", "text": "櫻之馬場城彩苑", "places": [{"id": "josaien", "label": "櫻之馬場 城彩苑", "query": "桜の馬場 城彩苑 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E3%81%AE%E9%A6%AC%E5%A0%B4+%E5%9F%8E%E5%BD%A9%E8%8B%91+%E7%86%8A%E6%9C%AC", "category": "spot"}]}, {"type": "move", "text": "↓【步行／市電｜約15–25分】", "direction": {"label": "步行導航：櫻之馬場 城彩苑 → 勝烈亭 新市街本店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%A1%9C%E3%81%AE%E9%A6%AC%E5%A0%B4+%E5%9F%8E%E5%BD%A9%E8%8B%91+%E7%86%8A%E6%9C%AC&destination=%E5%8B%9D%E7%83%88%E4%BA%AD+%E6%96%B0%E5%B8%82%E8%A1%97%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "12:30–12:45", "text": "抵達勝烈亭、現場候位", "places": [{"id": "katsuretsutei", "label": "勝烈亭 新市街本店", "query": "勝烈亭 新市街本店 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8B%9D%E7%83%88%E4%BA%AD+%E6%96%B0%E5%B8%82%E8%A1%97%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC", "category": "food"}]}], "afternoon": [{"type": "event", "time": "13:00–14:00", "text": "勝烈亭 新市街本店", "places": [{"id": "katsuretsutei", "label": "勝烈亭 新市街本店", "query": "勝烈亭 新市街本店 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8B%9D%E7%83%88%E4%BA%AD+%E6%96%B0%E5%B8%82%E8%A1%97%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約8–10分】", "direction": {"label": "步行導航：勝烈亭 新市街本店 → SAKURA MACHI 櫻町熊本・熊本熊探險村", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%8B%9D%E7%83%88%E4%BA%AD+%E6%96%B0%E5%B8%82%E8%A1%97%E6%9C%AC%E5%BA%97+%E7%86%8A%E6%9C%AC&destination=SAKURA+MACHI+Kumamoto+%E6%AB%BB%E7%94%BA%E7%86%8A%E6%9C%AC&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "14:10–14:45", "text": "SAKURA MACHI Kumamoto 2F 熊本熊探險村（快逛）", "places": [{"id": "sakura-machi", "label": "SAKURA MACHI 櫻町熊本・熊本熊探險村", "query": "SAKURA MACHI Kumamoto 櫻町熊本", "url": "https://www.google.com/maps/search/?api=1&query=SAKURA+MACHI+Kumamoto+%E6%AB%BB%E7%94%BA%E7%86%8A%E6%9C%AC", "category": "shop"}]}, {"type": "move", "text": "↓【步行至辛島町→市電健軍町行→市立体育館前→步行至水前寺成趣園｜約25分】", "direction": {"label": "步行導航：SAKURA MACHI 櫻町熊本・熊本熊探險村 → 水前寺成趣園", "url": "https://www.google.com/maps/dir/?api=1&origin=SAKURA+MACHI+Kumamoto+%E6%AB%BB%E7%94%BA%E7%86%8A%E6%9C%AC&destination=%E6%B0%B4%E5%89%8D%E5%AF%BA%E6%88%90%E8%B6%A3%E5%9C%92+%E7%86%8A%E6%9C%AC&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "15:10–16:10", "text": "水前寺成趣園", "places": [{"id": "suizenji", "label": "水前寺成趣園", "query": "水前寺成趣園 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B0%B4%E5%89%8D%E5%AF%BA%E6%88%90%E8%B6%A3%E5%9C%92+%E7%86%8A%E6%9C%AC", "category": "spot"}]}, {"type": "move", "text": "↓【市立体育館前→市電熊本駅前／田崎橋行→通町筋→步行至上通、下通商店街｜約20–25分】", "direction": {"label": "步行導航：水前寺成趣園 → 上通・下通商店街", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%B0%B4%E5%89%8D%E5%AF%BA%E6%88%90%E8%B6%A3%E5%9C%92+%E7%86%8A%E6%9C%AC&destination=%E7%86%8A%E6%9C%AC+%E4%B8%8B%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "16:30–17:30", "text": "上通、下通商店街", "places": [{"id": "kamitori-shimotori", "label": "上通・下通商店街", "query": "熊本 下通商店街", "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC+%E4%B8%8B%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97", "category": "shop"}]}], "evening": [{"type": "event", "time": "17:30", "text": "結束上通、下通商店街", "places": [{"id": "kamitori-shimotori", "label": "上通・下通商店街", "query": "熊本 下通商店街", "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC+%E4%B8%8B%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97", "category": "shop"}]}, {"type": "move", "text": "↓【步行】", "direction": {"label": "步行導航：上通・下通商店街 → 御好燒 都一", "url": "https://www.google.com/maps/dir/?api=1&origin=%E7%86%8A%E6%9C%AC+%E4%B8%8B%E9%80%9A%E5%95%86%E5%BA%97%E8%A1%97&destination=%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D+%E9%83%BD%E4%B8%80+%E7%86%8A%E6%9C%AC&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "17:40", "text": "御好燒 都一現場排隊", "places": [{"id": "toichi-kumamoto", "label": "御好燒 都一", "query": "お好み焼き 都一 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D+%E9%83%BD%E4%B8%80+%E7%86%8A%E6%9C%AC", "category": "food"}]}, {"type": "event", "time": "18:00–18:50", "text": "御好燒 都一（目標18:45離店）", "places": [{"id": "toichi-kumamoto", "label": "御好燒 都一", "query": "お好み焼き 都一 熊本", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D+%E9%83%BD%E4%B8%80+%E7%86%8A%E6%9C%AC", "category": "food"}]}, {"type": "move", "text": "↓【步行】", "direction": {"label": "步行導航：御好燒 都一 → CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D+%E9%83%BD%E4%B8%80+%E7%86%8A%E6%9C%AC&destination=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "18:50", "text": "熊本住宿取行李", "places": [{"id": "hotel-kumamoto", "label": "CANDEO HOTELS 熊本新市街", "query": "CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約3分】", "direction": {"label": "步行導航：CANDEO HOTELS 熊本新市街 → 熊本站", "url": "https://www.google.com/maps/dir/?api=1&origin=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97&destination=%E7%86%8A%E6%9C%AC%E9%A7%85+Kumamoto+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "辛島町", "places": []}, {"type": "move", "text": "↓【市電A系統｜約10分】", "direction": null}, {"type": "event", "time": "", "text": "熊本站", "places": [{"id": "kumamoto-station", "label": "熊本站", "query": "熊本駅 Kumamoto Station", "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E9%A7%85+Kumamoto+Station", "category": "transit"}]}, {"type": "move", "text": "↓【站內移動至Amu Plaza 6F｜約5分】", "direction": null}, {"type": "event", "time": "19:10–19:30", "text": "KIDDY LAND（Amu Plaza熊本6F；快逛約20分；19:30必須離開）", "places": [{"id": "kiddyland-kumamoto", "label": "KIDDY LAND Amu Plaza 熊本", "query": "KIDDY LAND Amu Plaza Kumamoto", "url": "https://www.google.com/maps/search/?api=1&query=KIDDY+LAND+Amu+Plaza+Kumamoto", "category": "shop"}]}, {"type": "move", "text": "↓【步行至新幹線月台｜約5分】", "direction": {"label": "步行導航：KIDDY LAND Amu Plaza 熊本 → 大浦天主堂", "url": "https://www.google.com/maps/dir/?api=1&origin=KIDDY+LAND+Amu+Plaza+Kumamoto&destination=%E5%A4%A7%E6%B5%A6%E5%A4%A9%E4%B8%BB%E5%A0%82+%E9%95%B7%E5%B4%8E&travelmode=walking", "mode": "walking"}}, {"type": "move", "text": "↓【九州新幹線＋Relay海鷗＋西九州新幹線｜19:38→21:34】", "direction": null}, {"type": "event", "time": "", "text": "目前路線可行；列車號碼及885系彩繪車配車，出發前3天覆核", "places": []}, {"type": "move", "text": "↓【路面電車；新地中華街轉乘｜約25–30分】", "direction": null}, {"type": "event", "time": "", "text": "大浦天主堂", "places": [{"id": "oura-church", "label": "大浦天主堂", "query": "大浦天主堂 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B5%A6%E5%A4%A9%E4%B8%BB%E5%A0%82+%E9%95%B7%E5%B4%8E", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約2分】", "direction": {"label": "步行導航：大浦天主堂 → FAV LUX NAGASAKI", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E6%B5%A6%E5%A4%A9%E4%B8%BB%E5%A0%82+%E9%95%B7%E5%B4%8E&destination=FAV+LUX+NAGASAKI&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "長崎住宿", "places": [{"id": "hotel-nagasaki", "label": "FAV LUX NAGASAKI", "query": "FAV LUX NAGASAKI", "url": "https://www.google.com/maps/search/?api=1&query=FAV+LUX+NAGASAKI", "category": "hotel"}]}]}, "luggage": "退房後留熊本飯店\n晚上取回並帶往長崎", "notes": ["1/4窗口辦理熊本→新鳥栖、Relay海鷗＋海鷗指定席"]}, {"date_key": "1/8", "date_label": "1/8（五）", "iso_date": "2027-01-08", "weekday": "五", "city": "豪斯登堡／長崎", "lodging_short": "長崎", "hotel": {"name": "FAV LUX NAGASAKI", "room_note": "豪華單室套房｜HKD 2,057.84", "status": "已付", "checkin": "1/7", "checkout": "1/9", "nights": 2, "map_url": "https://www.google.com/maps/search/?api=1&query=FAV+LUX+NAGASAKI"}, "meals": {"breakfast": {"text": "JR長崎站 麥當勞", "places": [{"id": "mcd-nagasaki", "label": "McDonald's JR 長崎站", "query": "McDonald's JR Nagasaki Station", "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s+JR+Nagasaki+Station", "category": "food"}]}, "lunch": {"text": "豪斯登堡園內", "places": [{"id": "huistenbosch", "label": "豪斯登堡", "query": "豪斯登堡 Huis Ten Bosch 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E8%B1%AA%E6%96%AF%E7%99%BB%E5%A0%A1+Huis+Ten+Bosch+%E9%95%B7%E5%B4%8E", "category": "spot"}]}, "dinner": {"text": "豪斯登堡園內", "places": [{"id": "huistenbosch", "label": "豪斯登堡", "query": "豪斯登堡 Huis Ten Bosch 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E8%B1%AA%E6%96%AF%E7%99%BB%E5%A0%A1+Huis+Ten+Bosch+%E9%95%B7%E5%B4%8E", "category": "spot"}]}}, "sections": {"morning": [{"type": "event", "time": "07:35", "text": "FAV LUX NAGASAKI出發", "places": [{"id": "hotel-nagasaki", "label": "FAV LUX NAGASAKI", "query": "FAV LUX NAGASAKI", "url": "https://www.google.com/maps/search/?api=1&query=FAV+LUX+NAGASAKI", "category": "hotel"}]}, {"type": "move", "text": "↓【步行至大浦天主堂下→6番巴士→長崎駅前｜約15–20分；¥190】", "direction": {"label": "步行導航：FAV LUX NAGASAKI → JR長崎站", "url": "https://www.google.com/maps/dir/?api=1&origin=FAV+LUX+NAGASAKI&destination=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "JR長崎站", "places": [{"id": "nagasaki-station", "label": "JR長崎站", "query": "長崎駅 Nagasaki Station", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station", "category": "transit"}]}, {"type": "event", "time": "08:10–08:55", "text": "JR長崎站麥當勞早餐（45分鐘）", "places": [{"id": "mcd-nagasaki", "label": "McDonald's JR 長崎站", "query": "McDonald's JR Nagasaki Station", "url": "https://www.google.com/maps/search/?api=1&query=McDonald%27s+JR+Nagasaki+Station", "category": "food"}]}, {"type": "move", "text": "↓【快速Sea Side Liner｜09:08→10:39】", "direction": null}, {"type": "event", "time": "", "text": "豪斯登堡站", "places": [{"id": "huistenbosch-station", "label": "豪斯登堡站", "query": "ハウステンボス駅 Huis Ten Bosch Station", "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9%E9%A7%85+Huis+Ten+Bosch+Station", "category": "transit"}]}, {"type": "move", "text": "↓【步行至園區入口｜約15–20分】", "direction": null}, {"type": "event", "time": "11:00左右", "text": "入園；2027/1/8官方營業時間10:00–21:00", "places": []}], "afternoon": [{"type": "event", "time": "", "text": "豪斯登堡園內\n遊樂設施、園區景點", "places": [{"id": "huistenbosch", "label": "豪斯登堡", "query": "豪斯登堡 Huis Ten Bosch 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E8%B1%AA%E6%96%AF%E7%99%BB%E5%A0%A1+Huis+Ten+Bosch+%E9%95%B7%E5%B4%8E", "category": "spot"}]}], "evening": [{"type": "event", "time": "", "text": "豪斯登堡園內步行\n燈飾、夜間表演", "places": [{"id": "huistenbosch", "label": "豪斯登堡", "query": "豪斯登堡 Huis Ten Bosch 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E8%B1%AA%E6%96%AF%E7%99%BB%E5%A0%A1+Huis+Ten+Bosch+%E9%95%B7%E5%B4%8E", "category": "spot"}]}, {"type": "event", "time": "20:35–20:45", "text": "光之盛宴", "places": []}, {"type": "event", "time": "21:00", "text": "閉園", "places": []}, {"type": "move", "text": "↓【步行至豪斯登堡站｜約10–15分】", "direction": {"label": "步行導航：豪斯登堡 → JR長崎站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E8%B1%AA%E6%96%AF%E7%99%BB%E5%A0%A1+Huis+Ten+Bosch+%E9%95%B7%E5%B4%8E&destination=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station&travelmode=walking", "mode": "walking"}}, {"type": "move", "text": "↓【快速Sea Side Liner｜21:59→23:20】", "direction": null}, {"type": "event", "time": "", "text": "長崎駅前", "places": [{"id": "nagasaki-station", "label": "JR長崎站", "query": "長崎駅 Nagasaki Station", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station", "category": "transit"}]}, {"type": "move", "text": "↓【路面電車｜新地中華街轉乘→大浦天主堂｜約25–30分】", "direction": null}, {"type": "event", "time": "", "text": "長崎住宿（大浦天主堂）", "places": [{"id": "hotel-nagasaki", "label": "FAV LUX NAGASAKI", "query": "FAV LUX NAGASAKI", "url": "https://www.google.com/maps/search/?api=1&query=FAV+LUX+NAGASAKI", "category": "hotel"}, {"id": "oura-church", "label": "大浦天主堂", "query": "大浦天主堂 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B5%A6%E5%A4%A9%E4%B8%BB%E5%A0%82+%E9%95%B7%E5%B4%8E", "category": "spot"}]}]}, "luggage": "留在長崎飯店", "notes": ["豪斯登堡1日護照", "Sea Side Liner無指定席；09:08→10:39、21:59→23:20已確認"]}, {"date_key": "1/9", "date_label": "1/9（六）", "iso_date": "2027-01-09", "weekday": "六", "city": "長崎／福岡", "lodging_short": "福岡", "hotel": {"name": "Residence Hotel Hakata 20", "room_note": "高級房（兩床）｜HKD 4,140.49", "status": "已付", "checkin": "1/9", "checkout": "1/12", "nights": 3, "map_url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka"}, "meals": {"breakfast": {"text": "HAYAMA COFFEE 長崎オランダ通り店", "places": [{"id": "hayama-coffee-nagasaki", "label": "HAYAMA COFFEE 長崎オランダ通り店", "query": "HAYAMA COFFEE 長崎オランダ通り店", "url": "https://www.google.com/maps/search/?api=1&query=HAYAMA+COFFEE+%E9%95%B7%E5%B4%8E%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%80%E9%80%9A%E3%82%8A%E5%BA%97", "category": "food"}]}, "lunch": {"text": "長崎和牛焼肉ぴゅあ\n4人；已預訂 12:00", "places": [{"id": "yakiniku-pure-nagasaki", "label": "長崎和牛焼肉ぴゅあ", "query": "長崎和牛焼肉ぴゅあ 新地町", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E5%92%8C%E7%89%9B%E7%84%BC%E8%82%89%E3%81%B4%E3%82%85%E3%81%82+%E6%96%B0%E5%9C%B0%E7%94%BA", "category": "food"}]}, "dinner": {"text": "麵屋兼虎 福岡PARCO店（本館B1F）\n20:00左右用餐\n不接受預約；排隊名店；營業至22:00（22:00截止排隊）；休館日依PARCO", "places": [{"id": "kanetora-parco", "label": "麵屋兼虎 福岡PARCO店", "query": "麺や兼虎 福岡PARCO店", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E3%82%84%E5%85%BC%E8%99%8E+%E7%A6%8F%E5%B2%A1PARCO%E5%BA%97", "category": "food"}]}}, "sections": {"morning": [{"type": "event", "time": "07:45", "text": "FAV LUX NAGASAKI出發／退房、寄放行李", "places": [{"id": "hotel-nagasaki", "label": "FAV LUX NAGASAKI", "query": "FAV LUX NAGASAKI", "url": "https://www.google.com/maps/search/?api=1&query=FAV+LUX+NAGASAKI", "category": "hotel"}]}, {"type": "event", "time": "08:00–08:40", "text": "HAYAMA COFFEE 長崎オランダ通り店", "places": [{"id": "hayama-coffee-nagasaki", "label": "HAYAMA COFFEE 長崎オランダ通り店", "query": "HAYAMA COFFEE 長崎オランダ通り店", "url": "https://www.google.com/maps/search/?api=1&query=HAYAMA+COFFEE+%E9%95%B7%E5%B4%8E%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%80%E9%80%9A%E3%82%8A%E5%BA%97", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約5分】", "direction": {"label": "步行導航：HAYAMA COFFEE 長崎オランダ通り店 → 大浦天主堂", "url": "https://www.google.com/maps/dir/?api=1&origin=HAYAMA+COFFEE+%E9%95%B7%E5%B4%8E%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%80%E9%80%9A%E3%82%8A%E5%BA%97&destination=%E5%A4%A7%E6%B5%A6%E5%A4%A9%E4%B8%BB%E5%A0%82+%E9%95%B7%E5%B4%8E&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "08:50–09:20", "text": "大浦天主堂", "places": [{"id": "oura-church", "label": "大浦天主堂", "query": "大浦天主堂 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B5%A6%E5%A4%A9%E4%B8%BB%E5%A0%82+%E9%95%B7%E5%B4%8E", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約5分】", "direction": {"label": "步行導航：大浦天主堂 → 哥拉巴園", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E6%B5%A6%E5%A4%A9%E4%B8%BB%E5%A0%82+%E9%95%B7%E5%B4%8E&destination=%E5%93%A5%E6%8B%89%E5%B7%B4%E5%9C%92+Glover+Garden+%E9%95%B7%E5%B4%8E&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "09:25–10:35", "text": "哥拉巴園", "places": [{"id": "glover-garden", "label": "哥拉巴園", "query": "哥拉巴園 Glover Garden 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E5%93%A5%E6%8B%89%E5%B7%B4%E5%9C%92+Glover+Garden+%E9%95%B7%E5%B4%8E", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約7分】", "direction": {"label": "步行導航：哥拉巴園 → JR長崎站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%93%A5%E6%8B%89%E5%B7%B4%E5%9C%92+Glover+Garden+%E9%95%B7%E5%B4%8E&destination=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "10:40", "text": "飯店取行李", "places": []}, {"type": "move", "text": "↓【步行至グラバー園→7番巴士→長崎駅前｜約15–20分；¥190】", "direction": {"label": "步行導航：哥拉巴園 → JR長崎站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%93%A5%E6%8B%89%E5%B7%B4%E5%9C%92+Glover+Garden+%E9%95%B7%E5%B4%8E&destination=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "11:20", "text": "長崎站大型／特大型置物櫃寄放行李", "places": [{"id": "nagasaki-station", "label": "JR長崎站", "query": "長崎駅 Nagasaki Station", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station", "category": "transit"}]}], "afternoon": [{"type": "event", "time": "12:00–13:15", "text": "長崎和牛焼肉ぴゅあ（已預訂）", "places": [{"id": "yakiniku-pure-nagasaki", "label": "長崎和牛焼肉ぴゅあ", "query": "長崎和牛焼肉ぴゅあ 新地町", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E5%92%8C%E7%89%9B%E7%84%BC%E8%82%89%E3%81%B4%E3%82%85%E3%81%82+%E6%96%B0%E5%9C%B0%E7%94%BA", "category": "food"}]}, {"type": "event", "time": "", "text": "新地中華街", "places": [{"id": "shinchi-chinatown", "label": "長崎新地中華街", "query": "長崎新地中華街", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E6%96%B0%E5%9C%B0%E4%B8%AD%E8%8F%AF%E8%A1%97", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約10–15分】", "direction": {"label": "步行導航：長崎新地中華街 → 長崎浜町商店街", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%95%B7%E5%B4%8E%E6%96%B0%E5%9C%B0%E4%B8%AD%E8%8F%AF%E8%A1%97&destination=%E9%95%B7%E5%B4%8E%E6%B5%9C%E7%94%BA%E5%95%86%E5%BA%97%E8%A1%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "13:40–14:30", "text": "長崎浜町商店街、松翁軒總店", "places": [{"id": "hamanomachi-nagasaki", "label": "長崎浜町商店街", "query": "長崎浜町商店街", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E6%B5%9C%E7%94%BA%E5%95%86%E5%BA%97%E8%A1%97", "category": "shop"}, {"id": "shooken-nagasaki", "label": "松翁軒 總本店", "query": "松翁軒 本店 長崎", "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E7%BF%81%E8%BB%92+%E6%9C%AC%E5%BA%97+%E9%95%B7%E5%B4%8E", "category": "shop"}]}, {"type": "move", "text": "↓【西浜町→1号赤迫行→平和公園｜約25–30分】", "direction": null}, {"type": "event", "time": "15:00–15:40", "text": "和平公園", "places": [{"id": "peace-park-nagasaki", "label": "長崎平和公園", "query": "平和公園 長崎 Peace Park Nagasaki", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E5%92%8C%E5%85%AC%E5%9C%92+%E9%95%B7%E5%B4%8E+Peace+Park+Nagasaki", "category": "spot"}]}, {"type": "move", "text": "↓【1／3号→原爆資料館｜約1分】", "direction": null}, {"type": "event", "time": "15:50–16:50", "text": "長崎原爆資料館", "places": [{"id": "atomic-bomb-museum", "label": "長崎原爆資料館", "query": "長崎原爆資料館", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E5%8E%9F%E7%88%86%E8%B3%87%E6%96%99%E9%A4%A8", "category": "spot"}]}, {"type": "move", "text": "↓【1／3号→長崎駅前｜約12分】", "direction": null}], "evening": [{"type": "event", "time": "17:20–17:35", "text": "長崎站取行李、進站", "places": [{"id": "nagasaki-station", "label": "JR長崎站", "query": "長崎駅 Nagasaki Station", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station", "category": "transit"}]}, {"type": "event", "time": "17:44", "text": "長崎站", "places": [{"id": "nagasaki-station", "label": "JR長崎站", "query": "長崎駅 Nagasaki Station", "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station", "category": "transit"}]}, {"type": "move", "text": "↓【かもめ50號＋Relayかもめ50號｜17:44→19:15】", "direction": null}, {"type": "event", "time": "", "text": "博多", "places": []}, {"type": "move", "text": "↓【七隈線｜博多→天神南→住宿】", "direction": null}, {"type": "event", "time": "", "text": "先到住宿Check-in", "places": []}, {"type": "move", "text": "↓【步行｜約10–12分】", "direction": {"label": "步行導航：JR長崎站 → 麵屋兼虎 福岡PARCO店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%95%B7%E5%B4%8E%E9%A7%85+Nagasaki+Station&destination=%E9%BA%BA%E3%82%84%E5%85%BC%E8%99%8E+%E7%A6%8F%E5%B2%A1PARCO%E5%BA%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "20:00左右", "text": "麵屋兼虎 福岡PARCO店", "places": [{"id": "kanetora-parco", "label": "麵屋兼虎 福岡PARCO店", "query": "麺や兼虎 福岡PARCO店", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E3%82%84%E5%85%BC%E8%99%8E+%E7%A6%8F%E5%B2%A1PARCO%E5%BA%97", "category": "food"}]}, {"type": "event", "time": "", "text": "晚餐後返回福岡住宿", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}]}, "luggage": "07:45飯店寄放行李\n10:40飯店取回\n11:20長崎站寄放；17:20–17:35取回並進站", "notes": ["1/4窗口辦理海鷗＋Relay海鷗指定席", "固定預約17:44かもめ50號＋Relayかもめ50號", "JR PASS仍只使用1次免費指定席", "不列替代班次備案"]}, {"date_key": "1/10", "date_label": "1/10（日）", "iso_date": "2027-01-10", "weekday": "日", "city": "福岡", "lodging_short": "福岡", "hotel": {"name": "Residence Hotel Hakata 20", "room_note": "高級房（兩床）｜HKD 4,140.49", "status": "已付", "checkin": "1/9", "checkout": "1/12", "nights": 3, "map_url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka"}, "meals": {"breakfast": {"text": "Komeda's Coffee Watanabedori 5-Chome", "places": [{"id": "komeda-watanabedori", "label": "Komeda's Coffee Watanabedori 5-Chome", "query": "Komeda's Coffee Watanabedori 5-Chome Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Komeda%27s+Coffee+Watanabedori+5-Chome+Fukuoka", "category": "food"}]}, "lunch": {"text": "自行提前用餐（13:00前完成）", "places": []}, "dinner": {"text": "Tsukishima Monja Tamatoya Tenjin", "places": [{"id": "tamatoya-tenjin", "label": "Tsukishima Monja Tamatoya Tenjin", "query": "月島もんじゃ たまとや 天神 福岡", "url": "https://www.google.com/maps/search/?api=1&query=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83+%E3%81%9F%E3%81%BE%E3%81%A8%E3%82%84+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1", "category": "food"}]}}, "sections": {"morning": [{"type": "event", "time": "08:25", "text": "Residence Hotel Hakata 20出發", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約3分】", "direction": {"label": "步行導航：Residence Hotel Hakata 20 → Komeda's Coffee Watanabedori 5-Chome", "url": "https://www.google.com/maps/dir/?api=1&origin=Residence+Hotel+Hakata+20+Fukuoka&destination=Komeda%27s+Coffee+Watanabedori+5-Chome+Fukuoka&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "08:30–09:15", "text": "Komeda's Coffee Watanabedori 5-Chome 早餐", "places": [{"id": "komeda-watanabedori", "label": "Komeda's Coffee Watanabedori 5-Chome", "query": "Komeda's Coffee Watanabedori 5-Chome Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Komeda%27s+Coffee+Watanabedori+5-Chome+Fukuoka", "category": "food"}]}, {"type": "move", "text": "↓【步行至西鉄福岡（天神）→西鉄天神大牟田線→雑餉隈→步行約5分｜約30分；¥300】", "direction": {"label": "步行導航：Komeda's Coffee Watanabedori 5-Chome → 福岡召會", "url": "https://www.google.com/maps/dir/?api=1&origin=Komeda%27s+Coffee+Watanabedori+5-Chome+Fukuoka&destination=%E7%A6%8F%E5%B2%A1%E5%8F%AC%E6%9C%83+%E7%A6%8F%E5%B2%A1&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "福岡召會", "places": [{"id": "church-in-fukuoka", "label": "福岡召會", "query": "福岡召會 福岡", "url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E5%8F%AC%E6%9C%83+%E7%A6%8F%E5%B2%A1", "category": "spot"}]}, {"type": "event", "time": "09:50前", "text": "抵達", "places": []}, {"type": "event", "time": "10:00–13:00", "text": "主日聚會", "places": []}], "afternoon": [{"type": "event", "time": "13:00", "text": "聚會結束", "places": []}, {"type": "move", "text": "↓【步行｜約5分】", "direction": null}, {"type": "event", "time": "", "text": "南本町巴士站", "places": []}, {"type": "move", "text": "↓【西鉄巴士44系統｜南本町→那珂五丁目｜約12分；週日班次待覆核】", "direction": null}, {"type": "move", "text": "↓【步行｜約1分】", "direction": null}, {"type": "event", "time": "13:40–15:00", "text": "ららぽーと福岡（14:00 νガンダム立像演出；不排用餐）", "places": [{"id": "lalaport-fukuoka", "label": "LaLaport 福岡・ν鋼彈立像", "query": "ららぽーと福岡 Life-Size RX-93ff ν Gundam Statue", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8%E7%A6%8F%E5%B2%A1+Life-Size+RX-93ff+%CE%BD+Gundam+Statue", "category": "shop"}]}, {"type": "move", "text": "↓【西鉄巴士｜ららぽーと福岡→天神方向｜約25–35分；班次待覆核】", "direction": null}, {"type": "event", "time": "", "text": "備案：44系統→南本町→雑餉隈駅→西鉄電車→天神｜約30分", "places": []}, {"type": "event", "time": "15:45前後", "text": "–18:00 天神地下街購物", "places": [{"id": "tenjin-underground", "label": "天神地下街", "query": "天神地下街 福岡", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%A5%9E%E5%9C%B0%E4%B8%8B%E8%A1%97+%E7%A6%8F%E5%B2%A1", "category": "shop"}]}], "evening": [{"type": "event", "time": "", "text": "晚餐後（約19:00–20:00）續逛天神地下街", "places": [{"id": "tenjin-underground", "label": "天神地下街", "query": "天神地下街 福岡", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%A5%9E%E5%9C%B0%E4%B8%8B%E8%A1%97+%E7%A6%8F%E5%B2%A1", "category": "shop"}]}, {"type": "move", "text": "↓【步行｜約5–10分】", "direction": {"label": "步行導航：天神地下街 → Residence Hotel Hakata 20", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A9%E7%A5%9E%E5%9C%B0%E4%B8%8B%E8%A1%97+%E7%A6%8F%E5%B2%A1&destination=Residence+Hotel+Hakata+20+Fukuoka&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "返回福岡住宿\n地下街通道週日開放至24:30", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}]}, "luggage": "留在福岡飯店", "notes": ["主日聚會固定", "天神地下街賣店20:00關", "Lalaport福岡：賣店10:00–21:00／餐廳11:00–22:00；無休館日公告（2026-12-26官網查證）", "νガンダム立像白天演出10:00–18:00每正時", "回程：15:00準時離開（最遲15:10）"]}, {"date_key": "1/11", "date_label": "1/11（一）", "iso_date": "2027-01-11", "weekday": "一", "city": "糸島／久山", "lodging_short": "福岡", "hotel": {"name": "Residence Hotel Hakata 20", "room_note": "高級房（兩床）｜HKD 4,140.49", "status": "已付", "checkin": "1/9", "checkout": "1/12", "nights": 3, "map_url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka"}, "meals": {"breakfast": {"text": "JA糸島 伊都菜彩\n早餐、採買及逛市場\n若晚餐在Costco購買：加買晚餐用蔬菜", "places": [{"id": "itosaisai", "label": "JA糸島 伊都菜彩", "query": "JA糸島 伊都菜彩 ITOSAISAI Farmer's Market", "url": "https://www.google.com/maps/search/?api=1&query=JA%E7%B3%B8%E5%B3%B6+%E4%BC%8A%E9%83%BD%E8%8F%9C%E5%BD%A9+ITOSAISAI+Farmer%27s+Market", "category": "shop"}]}, "lunch": {"text": "牡蠣小屋 えびす", "places": [{"id": "kakigoya-ebisumaru", "label": "牡蠣小屋 惠比須丸（えびす）", "query": "牡蠣小屋 恵比須丸 糸島", "url": "https://www.google.com/maps/search/?api=1&query=%E7%89%A1%E8%A0%A3%E5%B0%8F%E5%B1%8B+%E6%81%B5%E6%AF%94%E9%A0%88%E4%B8%B8+%E7%B3%B8%E5%B3%B6", "category": "food"}]}, "dinner": {"text": "costco 食物", "places": []}}, "sections": {"morning": [{"type": "event", "time": "07:10", "text": "Residence Hotel Hakata 20出發", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}, {"type": "move", "text": "↓【步行至天神南→地下鐵七隈線→博多→步行至Sky Rent a Car 博多站店｜約26分；¥210】", "direction": {"label": "步行導航：Residence Hotel Hakata 20 → Sky Rent a Car 博多站店", "url": "https://www.google.com/maps/dir/?api=1&origin=Residence+Hotel+Hakata+20+Fukuoka&destination=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "Sky Rent a Car 博多站店", "places": [{"id": "sky-rentacar-hakata", "label": "Sky Rent a Car 博多站店", "query": "スカイレンタカー 博多駅店 Sky Rental Store", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store", "category": "rental"}]}, {"type": "event", "time": "08:00", "text": "取車（S級緊湊車；Fit／Swift等；無ETC卡）", "places": []}, {"type": "move", "text": "↓【自駕｜約50–60分】", "direction": {"label": "自駕導航：Sky Rent a Car 博多站店 → JA糸島 伊都菜彩", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store&destination=JA%E7%B3%B8%E5%B3%B6+%E4%BC%8A%E9%83%BD%E8%8F%9C%E5%BD%A9+ITOSAISAI+Farmer%27s+Market&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "09:00–10:00", "text": "JA糸島 伊都菜彩 早餐、採買及逛市場", "places": [{"id": "itosaisai", "label": "JA糸島 伊都菜彩", "query": "JA糸島 伊都菜彩 ITOSAISAI Farmer's Market", "url": "https://www.google.com/maps/search/?api=1&query=JA%E7%B3%B8%E5%B3%B6+%E4%BC%8A%E9%83%BD%E8%8F%9C%E5%BD%A9+ITOSAISAI+Farmer%27s+Market", "category": "shop"}]}, {"type": "move", "text": "↓【自駕｜約15–20分】", "direction": {"label": "自駕導航：JA糸島 伊都菜彩 → 一蘭之森 糸島店", "url": "https://www.google.com/maps/dir/?api=1&origin=JA%E7%B3%B8%E5%B3%B6+%E4%BC%8A%E9%83%BD%E8%8F%9C%E5%BD%A9+ITOSAISAI+Farmer%27s+Market&destination=%E4%B8%80%E8%98%AD%E3%81%AE%E6%A3%AE+%E7%B3%B8%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "10:20–11:00", "text": "一蘭之森 糸島店", "places": [{"id": "ichiran-no-mori", "label": "一蘭之森 糸島店", "query": "一蘭の森 糸島", "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E8%98%AD%E3%81%AE%E6%A3%AE+%E7%B3%B8%E5%B3%B6", "category": "spot"}]}], "afternoon": [{"type": "event", "time": "11:20–12:30", "text": "牡蠣小屋 惠比須丸", "places": [{"id": "kakigoya-ebisumaru", "label": "牡蠣小屋 惠比須丸（えびす）", "query": "牡蠣小屋 恵比須丸 糸島", "url": "https://www.google.com/maps/search/?api=1&query=%E7%89%A1%E8%A0%A3%E5%B0%8F%E5%B1%8B+%E6%81%B5%E6%AF%94%E9%A0%88%E4%B8%B8+%E7%B3%B8%E5%B3%B6", "category": "food"}]}, {"type": "move", "text": "↓【自駕｜約15–20分】", "direction": {"label": "自駕導航：牡蠣小屋 惠比須丸（えびす） → 工房とったん（又市之鹽・花鹽布丁）", "url": "https://www.google.com/maps/dir/?api=1&origin=%E7%89%A1%E8%A0%A3%E5%B0%8F%E5%B1%8B+%E6%81%B5%E6%AF%94%E9%A0%88%E4%B8%B8+%E7%B3%B8%E5%B3%B6&destination=%E3%81%BE%E3%81%9F%E3%81%84%E3%81%A1%E3%81%AE%E5%A1%A9+%E8%A3%BD%E5%A1%A9%E6%89%80+%E5%B7%A5%E6%88%BF%E3%81%A8%E3%81%A3%E3%81%9F%E3%82%93+%E7%B3%B8%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "工房とったん、花鹽布丁\n12:50–13:35", "places": [{"id": "mataichi-tottan", "label": "工房とったん（又市之鹽・花鹽布丁）", "query": "またいちの塩 製塩所 工房とったん 糸島", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%9F%E3%81%84%E3%81%A1%E3%81%AE%E5%A1%A9+%E8%A3%BD%E5%A1%A9%E6%89%80+%E5%B7%A5%E6%88%BF%E3%81%A8%E3%81%A3%E3%81%9F%E3%82%93+%E7%B3%B8%E5%B3%B6", "category": "food"}]}, {"type": "move", "text": "↓【自駕｜約35–40分】", "direction": {"label": "自駕導航：工房とったん（又市之鹽・花鹽布丁） → 櫻井二見浦・夫婦岩", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%81%BE%E3%81%9F%E3%81%84%E3%81%A1%E3%81%AE%E5%A1%A9+%E8%A3%BD%E5%A1%A9%E6%89%80+%E5%B7%A5%E6%88%BF%E3%81%A8%E3%81%A3%E3%81%9F%E3%82%93+%E7%B3%B8%E5%B3%B6&destination=%E6%A1%9C%E4%BA%95%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6+%E5%A4%AB%E5%A9%A6%E5%B2%A9+%E7%B3%B8%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "櫻井二見浦、夫婦岩\n14:15–14:45", "places": [{"id": "sakurai-futamigaura", "label": "櫻井二見浦・夫婦岩", "query": "桜井二見ヶ浦 夫婦岩 糸島", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E4%BA%95%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6+%E5%A4%AB%E5%A9%A6%E5%B2%A9+%E7%B3%B8%E5%B3%B6", "category": "spot"}]}, {"type": "move", "text": "↓【自駕｜約10–15分】", "direction": {"label": "自駕導航：櫻井二見浦・夫婦岩 → 櫻井神社", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%A1%9C%E4%BA%95%E4%BA%8C%E8%A6%8B%E3%83%B6%E6%B5%A6+%E5%A4%AB%E5%A9%A6%E5%B2%A9+%E7%B3%B8%E5%B3%B6&destination=%E6%AB%BB%E4%BA%95%E7%A5%9E%E7%A4%BE+%E7%B3%B8%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "櫻井神社\n14:55–15:30", "places": [{"id": "sakurai-shrine", "label": "櫻井神社", "query": "櫻井神社 糸島", "url": "https://www.google.com/maps/search/?api=1&query=%E6%AB%BB%E4%BA%95%E7%A5%9E%E7%A4%BE+%E7%B3%B8%E5%B3%B6", "category": "spot"}]}, {"type": "move", "text": "↓【自駕｜約10–15分】", "direction": {"label": "自駕導航：櫻井神社 → 椰子樹鞦韆（Palm Tree Swing）", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%AB%BB%E4%BA%95%E7%A5%9E%E7%A4%BE+%E7%B3%B8%E5%B3%B6&destination=%E3%83%A4%E3%82%B7%E3%81%AE%E6%9C%A8%E3%83%96%E3%83%A9%E3%83%B3%E3%82%B3+Palm+Tree+Swing+%E7%B3%B8%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "椰子樹鞦韆\n15:40–16:10", "places": [{"id": "palm-tree-swing", "label": "椰子樹鞦韆（Palm Tree Swing）", "query": "ヤシの木ブランコ Palm Tree Swing 糸島", "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%A4%E3%82%B7%E3%81%AE%E6%9C%A8%E3%83%96%E3%83%A9%E3%83%B3%E3%82%B3+Palm+Tree+Swing+%E7%B3%B8%E5%B3%B6", "category": "spot"}]}, {"type": "move", "text": "↓【自駕｜約35–45分】", "direction": {"label": "自駕導航：椰子樹鞦韆（Palm Tree Swing） → Costco 久山倉庫店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%83%A4%E3%82%B7%E3%81%AE%E6%9C%A8%E3%83%96%E3%83%A9%E3%83%B3%E3%82%B3+Palm+Tree+Swing+%E7%B3%B8%E5%B3%B6&destination=%E3%82%B3%E3%82%B9%E3%83%88%E3%82%B3+%E4%B9%85%E5%B1%B1%E5%80%89%E5%BA%AB%E5%BA%97+%E7%A6%8F%E5%B2%A1&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "Costco 久山倉庫店", "places": [{"id": "costco-hisayama", "label": "Costco 久山倉庫店", "query": "コストコ 久山倉庫店 福岡", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%B9%E3%83%88%E3%82%B3+%E4%B9%85%E5%B1%B1%E5%80%89%E5%BA%AB%E5%BA%97+%E7%A6%8F%E5%B2%A1", "category": "shop"}]}, {"type": "event", "time": "17:55–18:30", "text": "購物、加油", "places": []}, {"type": "move", "text": "↓【自駕｜約25–35分】", "direction": {"label": "自駕導航：Costco 久山倉庫店 → Full Full 天神店（The Full Full）", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%82%B3%E3%82%B9%E3%83%88%E3%82%B3+%E4%B9%85%E5%B1%B1%E5%80%89%E5%BA%AB%E5%BA%97+%E7%A6%8F%E5%B2%A1&destination=The+Full+Full+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "Full Full 天神店", "places": [{"id": "fullfull-tenjin", "label": "Full Full 天神店（The Full Full）", "query": "The Full Full 天神 福岡", "url": "https://www.google.com/maps/search/?api=1&query=The+Full+Full+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1", "category": "food"}]}, {"type": "event", "time": "約18:55–19:10", "text": "取預訂麵包；1/11週一營業", "places": []}, {"type": "move", "text": "↓【自駕｜約10–15分】", "direction": {"label": "自駕導航：Full Full 天神店（The Full Full） → Residence Hotel Hakata 20", "url": "https://www.google.com/maps/dir/?api=1&origin=The+Full+Full+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1&destination=Residence+Hotel+Hakata+20+Fukuoka&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "Residence Hotel Hakata 20", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}, {"type": "event", "time": "約19:20", "text": "放置購物品", "places": []}, {"type": "move", "text": "↓【自駕｜約10–15分】", "direction": {"label": "自駕導航：Residence Hotel Hakata 20 → Sky Rent a Car 博多站店", "url": "https://www.google.com/maps/dir/?api=1&origin=Residence+Hotel+Hakata+20+Fukuoka&destination=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "Sky Rent a Car 博多站店", "places": [{"id": "sky-rentacar-hakata", "label": "Sky Rent a Car 博多站店", "query": "スカイレンタカー 博多駅店 Sky Rental Store", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store", "category": "rental"}]}], "evening": [{"type": "event", "time": "", "text": "Costco 久山倉庫店", "places": [{"id": "costco-hisayama", "label": "Costco 久山倉庫店", "query": "コストコ 久山倉庫店 福岡", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%B9%E3%83%88%E3%82%B3+%E4%B9%85%E5%B1%B1%E5%80%89%E5%BA%AB%E5%BA%97+%E7%A6%8F%E5%B2%A1", "category": "shop"}]}, {"type": "move", "text": "↓【Costco加油站｜購物後】", "direction": null}, {"type": "event", "time": "", "text": "加滿油", "places": []}, {"type": "move", "text": "↓【自駕｜約25–35分】", "direction": {"label": "自駕導航：Costco 久山倉庫店 → Full Full 天神店（The Full Full）", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%82%B3%E3%82%B9%E3%83%88%E3%82%B3+%E4%B9%85%E5%B1%B1%E5%80%89%E5%BA%AB%E5%BA%97+%E7%A6%8F%E5%B2%A1&destination=The+Full+Full+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "Full Full 天神店", "places": [{"id": "fullfull-tenjin", "label": "Full Full 天神店（The Full Full）", "query": "The Full Full 天神 福岡", "url": "https://www.google.com/maps/search/?api=1&query=The+Full+Full+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1", "category": "food"}]}, {"type": "event", "time": "約18:55–19:10", "text": "取預訂麵包", "places": []}, {"type": "move", "text": "↓【自駕｜約10–15分】", "direction": {"label": "自駕導航：Full Full 天神店（The Full Full） → Residence Hotel Hakata 20", "url": "https://www.google.com/maps/dir/?api=1&origin=The+Full+Full+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1&destination=Residence+Hotel+Hakata+20+Fukuoka&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "Residence Hotel Hakata 20", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}, {"type": "event", "time": "約19:20", "text": "放置購物品", "places": []}, {"type": "move", "text": "↓【自駕｜約10–15分】", "direction": {"label": "自駕導航：Residence Hotel Hakata 20 → Sky Rent a Car 博多站店", "url": "https://www.google.com/maps/dir/?api=1&origin=Residence+Hotel+Hakata+20+Fukuoka&destination=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store&travelmode=driving", "mode": "driving"}}, {"type": "event", "time": "", "text": "Sky Rent a Car 博多站店", "places": [{"id": "sky-rentacar-hakata", "label": "Sky Rent a Car 博多站店", "query": "スカイレンタカー 博多駅店 Sky Rental Store", "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store", "category": "rental"}]}, {"type": "event", "time": "20:00前", "text": "還車", "places": []}, {"type": "move", "text": "↓【步行＋地下鐵｜約25–35分】", "direction": {"label": "步行導航：Sky Rent a Car 博多站店 → Residence Hotel Hakata 20", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store&destination=Residence+Hotel+Hakata+20+Fukuoka&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "返回Residence Hotel Hakata 20\nCostco→Full Full→飯店→租車公司；預訂取貨可縮短停留，仍保留還車緩衝；Costco延誤時優先直接還車", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}]}, "luggage": "行李留在福岡飯店\n當日不帶大行李", "notes": ["成人日假期", "糸島景點以短停拍照為主；糸島及市區塞車預留30–45分", "Costco 17:55–18:30購物及加油；Full Full 改排Costco後，預訂取貨約18:55–19:10", "Full Full→Residence Hotel Hakata 20約10–15分；先放置購物品，再前往Sky Rent a Car還車", "20:00前還車；Costco延誤時優先直接還車", "不租ETC卡；使用一般車道現金支付"]}, {"date_key": "1/12", "date_label": "1/12（二）", "iso_date": "2027-01-12", "weekday": "二", "city": "太宰府／小倉", "lodging_short": "小倉", "hotel": {"name": "小倉麗嘉皇家飯店", "room_note": "豪華房（含4人早餐）｜HKD 1,388.18", "status": "已付", "checkin": "1/12", "checkout": "1/13", "nights": 1, "map_url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97"}, "meals": {"breakfast": {"text": "Ganso Hakata Mentaiju Nishinakasu", "places": [{"id": "mentaiju-nishinakasu", "label": "元祖博多明太重 西中洲店", "query": "Ganso Hakata Mentaiju Nishinakasu 元祖博多めんたい重", "url": "https://www.google.com/maps/search/?api=1&query=Ganso+Hakata+Mentaiju+Nishinakasu+%E5%85%83%E7%A5%96%E5%8D%9A%E5%A4%9A%E3%82%81%E3%82%93%E3%81%9F%E3%81%84%E9%87%8D", "category": "food"}]}, "lunch": {"text": "博多牛雜鍋前田屋 博多店\n已預約 13:00", "places": [{"id": "maedaya-hakata", "label": "博多牛雜鍋前田屋 博多店", "query": "博多もつ鍋 前田屋 博多店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E3%82%82%E3%81%A4%E9%8D%8B+%E5%89%8D%E7%94%B0%E5%B1%8B+%E5%8D%9A%E5%A4%9A%E5%BA%97", "category": "food"}]}, "dinner": {"text": "ニューロバタ カタナ食堂\n已預訂 19:00\n小倉站步行約5分", "places": [{"id": "katana-shokudo-kokura", "label": "ニューロバタ カタナ食堂", "query": "ニューロバタ カタナ食堂 小倉", "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%AD%E3%83%90%E3%82%BF+%E3%82%AB%E3%82%BF%E3%83%8A%E9%A3%9F%E5%A0%82+%E5%B0%8F%E5%80%89", "category": "food"}, {"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}}, "sections": {"morning": [{"type": "event", "time": "08:00", "text": "福岡住宿出發", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}, {"type": "move", "text": "↓【直接步行｜約20分】", "direction": {"label": "步行導航：Residence Hotel Hakata 20 → 元祖博多明太重 西中洲店", "url": "https://www.google.com/maps/dir/?api=1&origin=Residence+Hotel+Hakata+20+Fukuoka&destination=Ganso+Hakata+Mentaiju+Nishinakasu+%E5%85%83%E7%A5%96%E5%8D%9A%E5%A4%9A%E3%82%81%E3%82%93%E3%81%9F%E3%81%84%E9%87%8D&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "08:15–09:00", "text": "元祖博多明太重 西中洲店早餐", "places": [{"id": "mentaiju-nishinakasu", "label": "元祖博多明太重 西中洲店", "query": "Ganso Hakata Mentaiju Nishinakasu 元祖博多めんたい重", "url": "https://www.google.com/maps/search/?api=1&query=Ganso+Hakata+Mentaiju+Nishinakasu+%E5%85%83%E7%A5%96%E5%8D%9A%E5%A4%9A%E3%82%81%E3%82%93%E3%81%9F%E3%81%84%E9%87%8D", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約10–15分】", "direction": {"label": "步行導航：元祖博多明太重 西中洲店 → Pain Stock 天神店", "url": "https://www.google.com/maps/dir/?api=1&origin=Ganso+Hakata+Mentaiju+Nishinakasu+%E5%85%83%E7%A5%96%E5%8D%9A%E5%A4%9A%E3%82%81%E3%82%93%E3%81%9F%E3%81%84%E9%87%8D&destination=Pain+Stock+Tenjin+%E3%83%91%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF+%E5%A4%A9%E7%A5%9E%E5%BA%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "09:00–09:25", "text": "Pain Stock 天神店購買麵包", "places": [{"id": "pain-stock-tenjin", "label": "Pain Stock 天神店", "query": "Pain Stock Tenjin パンストック 天神店", "url": "https://www.google.com/maps/search/?api=1&query=Pain+Stock+Tenjin+%E3%83%91%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF+%E5%A4%A9%E7%A5%9E%E5%BA%97", "category": "food"}]}, {"type": "move", "text": "↓【步行｜約15–20分】", "direction": {"label": "步行導航：Pain Stock 天神店 → Residence Hotel Hakata 20", "url": "https://www.google.com/maps/dir/?api=1&origin=Pain+Stock+Tenjin+%E3%83%91%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF+%E5%A4%A9%E7%A5%9E%E5%BA%97&destination=Residence+Hotel+Hakata+20+Fukuoka&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "09:40–10:10", "text": "福岡住宿退房、取行李", "places": [{"id": "hotel-fukuoka", "label": "Residence Hotel Hakata 20", "query": "Residence Hotel Hakata 20 Fukuoka", "url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka", "category": "hotel"}]}, {"type": "move", "text": "↓【步行至天神南→地下鐵七隈線→博多｜約12分；¥210】", "direction": {"label": "步行導航：Residence Hotel Hakata 20 → 博多站", "url": "https://www.google.com/maps/dir/?api=1&origin=Residence+Hotel+Hakata+20+Fukuoka&destination=%E5%8D%9A%E5%A4%9A%E9%A7%85+Hakata+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "10:10–10:35", "text": "博多站寄放行李（置物櫃優先）", "places": [{"id": "hakata-station", "label": "博多站", "query": "博多駅 Hakata Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E9%A7%85+Hakata+Station", "category": "transit"}]}, {"type": "event", "time": "10:35–12:30", "text": "博多站商圈逛街（不帶行李）", "places": [{"id": "hakata-station", "label": "博多站", "query": "博多駅 Hakata Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E9%A7%85+Hakata+Station", "category": "transit"}]}, {"type": "event", "time": "12:30", "text": "前往前田屋博多店\n早餐排隊或麵包購買超過約30分鐘時，會壓縮逛街時間；13:00午餐不變", "places": [{"id": "maedaya-hakata", "label": "博多牛雜鍋前田屋 博多店", "query": "博多もつ鍋 前田屋 博多店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E3%82%82%E3%81%A4%E9%8D%8B+%E5%89%8D%E7%94%B0%E5%B1%8B+%E5%8D%9A%E5%A4%9A%E5%BA%97", "category": "food"}]}], "afternoon": [{"type": "event", "time": "13:00–14:30", "text": "博多牛雜鍋前田屋 博多店", "places": [{"id": "maedaya-hakata", "label": "博多牛雜鍋前田屋 博多店", "query": "博多もつ鍋 前田屋 博多店", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E3%82%82%E3%81%A4%E9%8D%8B+%E5%89%8D%E7%94%B0%E5%B1%8B+%E5%8D%9A%E5%A4%9A%E5%BA%97", "category": "food"}]}, {"type": "move", "text": "↓【地下鐵空港線｜博多→天神→步行至西鉄福岡（天神）→西鉄天神大牟田線→二日市轉→太宰府｜約45–50分】", "direction": {"label": "步行導航：博多牛雜鍋前田屋 博多店 → 太宰府站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%8D%9A%E5%A4%9A%E3%82%82%E3%81%A4%E9%8D%8B+%E5%89%8D%E7%94%B0%E5%B1%8B+%E5%8D%9A%E5%A4%9A%E5%BA%97&destination=%E5%A4%AA%E5%AE%B0%E5%BA%9C%E9%A7%85+Dazaifu+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "太宰府站", "places": [{"id": "dazaifu-station", "label": "太宰府站", "query": "太宰府駅 Dazaifu Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%AA%E5%AE%B0%E5%BA%9C%E9%A7%85+Dazaifu+Station", "category": "transit"}]}, {"type": "event", "time": "15:15–17:00", "text": "太宰府天滿宮、參道\n梅枝餅及 Google 地圖已標注甜點店", "places": [{"id": "dazaifu-tenmangu", "label": "太宰府天滿宮・表參道", "query": "太宰府天満宮 Dazaifu Tenmangu", "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%A4%A9%E6%BA%80%E5%AE%AE+Dazaifu+Tenmangu", "category": "spot"}]}, {"type": "move", "text": "↓【西鉄太宰府線→二日市轉→西鉄福岡（天神）→地下鐵空港線→博多｜約45–50分】", "direction": null}], "evening": [{"type": "event", "time": "17:00", "text": "離開太宰府", "places": []}, {"type": "move", "text": "↓【西鉄太宰府線→二日市轉→西鉄福岡（天神）→地下鐵空港線→博多｜約45–50分】", "direction": null}, {"type": "event", "time": "17:45–17:50", "text": "博多站取回行李", "places": [{"id": "hakata-station", "label": "博多站", "query": "博多駅 Hakata Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E9%A7%85+Hakata+Station", "category": "transit"}]}, {"type": "move", "text": "↓【山陽新幹線自由席｜約18:18班次前往小倉（出發前覆核）】", "direction": null}, {"type": "event", "time": "", "text": "小倉站", "places": [{"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}, {"type": "move", "text": "↓【步行｜Google Maps約4分；270m】", "direction": {"label": "步行導航：小倉站 → 小倉麗嘉皇家飯店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station&destination=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "小倉麗嘉皇家飯店Check-in、放行李", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約5分】", "direction": {"label": "步行導航：小倉麗嘉皇家飯店 → ニューロバタ カタナ食堂", "url": "https://www.google.com/maps/dir/?api=1&origin=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97&destination=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%AD%E3%83%90%E3%82%BF+%E3%82%AB%E3%82%BF%E3%83%8A%E9%A3%9F%E5%A0%82+%E5%B0%8F%E5%80%89&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "19:00", "text": "ニューロバタ カタナ食堂（已預訂）", "places": [{"id": "katana-shokudo-kokura", "label": "ニューロバタ カタナ食堂", "query": "ニューロバタ カタナ食堂 小倉", "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%AD%E3%83%90%E3%82%BF+%E3%82%AB%E3%82%BF%E3%83%8A%E9%A3%9F%E5%A0%82+%E5%B0%8F%E5%80%89", "category": "food"}]}, {"type": "event", "time": "", "text": "晚餐後返回小倉住宿", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}]}]}, "luggage": "退房後將行李帶至博多站寄放\n午餐及太宰府不帶大行李\n17:00離開太宰府，約17:45–17:50返回博多站取行李，再搭新幹線前往小倉", "notes": ["太宰府安排至17:00（冬季傍晚天暗，參道店家陸續打烊）", "Pain Stock 天神店：1/12為第2個星期二；平日08:00–20:00，麵包售完可能提早結束；早餐後步行約2–3分購買", "1/12晚餐：ニューロバタ カタナ食堂，已預訂 19:00；小倉站步行約5分"]}, {"date_key": "1/13", "date_label": "1/13（三）", "iso_date": "2027-01-13", "weekday": "三", "city": "下關（唐戶）／門司港／小倉／機場", "lodging_short": "機上", "hotel": null, "meals": {"breakfast": {"text": "小倉麗嘉皇家飯店早餐（Buffet）", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}]}, "lunch": {"text": "唐戶食堂（唐戶市場）＋伽哩本舖門司港RETRO店\n唐戶食堂 11:00–11:45；週三 08:00–13:00\n伽哩本舖 12:50–13:30；不接受預約\n兩餐建議少量", "places": [{"id": "karato-market", "label": "唐戶市場・唐戶食堂", "query": "唐戸市場 下関 Karato Market", "url": "https://www.google.com/maps/search/?api=1&query=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4+%E4%B8%8B%E9%96%A2+Karato+Market", "category": "spot"}, {"id": "curry-honpo-mojiko", "label": "伽哩本舖 門司港RETRO店", "query": "伽哩本舗 門司港レトロ店", "url": "https://www.google.com/maps/search/?api=1&query=%E4%BC%BD%E5%93%A9%E6%9C%AC%E8%88%97+%E9%96%80%E5%8F%B8%E6%B8%AF%E3%83%AC%E3%83%88%E3%83%AD%E5%BA%97", "category": "food"}]}, "dinner": {"text": "1人：福岡機場晚餐\n3人：ぎょらん亭 小倉駅前店\n17:30–18:30；小倉站步行約3分；不可預約，現場候位", "places": [{"id": "fukuoka-airport", "label": "福岡機場", "query": "福岡機場 國際線航廈 Fukuoka Airport International Terminal", "url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E6%A9%9F%E5%A0%B4+%E5%9C%8B%E9%9A%9B%E7%B7%9A%E8%88%AA%E5%BB%88+Fukuoka+Airport+International+Terminal", "category": "transit"}, {"id": "gyorantei-kokura", "label": "ぎょらん亭 小倉駅前店", "query": "ぎょらん亭 小倉駅前店 Gyorantei Kokura Ekimae-ten", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8E%E3%82%87%E3%82%89%E3%82%93%E4%BA%AD+%E5%B0%8F%E5%80%89%E9%A7%85%E5%89%8D%E5%BA%97+Gyorantei+Kokura+Ekimae-ten", "category": "food"}, {"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}}, "sections": {"morning": [{"type": "event", "time": "08:30–10:00", "text": "小倉麗嘉皇家飯店早餐（Buffet）\n行李前一晚整理；早餐前或 10:00 立刻退房、寄放行李", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}]}, {"type": "event", "time": "10:00", "text": "小倉飯店出發", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜約4分】", "direction": {"label": "步行導航：小倉麗嘉皇家飯店 → 小倉站", "url": "https://www.google.com/maps/dir/?api=1&origin=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97&destination=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "小倉站", "places": [{"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}, {"type": "move", "text": "↓【JR｜10:21→10:35】", "direction": null}, {"type": "event", "time": "", "text": "門司港車站、香蕉人", "places": [{"id": "mojiko-station", "label": "門司港車站", "query": "門司港駅 Mojiko Station", "url": "https://www.google.com/maps/search/?api=1&query=%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85+Mojiko+Station", "category": "transit"}, {"id": "bananaman-mojiko", "label": "門司港 香蕉人", "query": "バナナの叩き売り発祥の地 香蕉人 門司港", "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%90%E3%83%8A%E3%83%8A%E3%81%AE%E5%8F%A9%E3%81%8D%E5%A3%B2%E3%82%8A%E7%99%BA%E7%A5%A5%E3%81%AE%E5%9C%B0+%E9%A6%99%E8%95%89%E4%BA%BA+%E9%96%80%E5%8F%B8%E6%B8%AF", "category": "spot"}]}, {"type": "move", "text": "↓【步行至連絡船碼頭｜約2–3分】", "direction": {"label": "步行導航：門司港 香蕉人 → 唐戶市場・唐戶食堂", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%83%90%E3%83%8A%E3%83%8A%E3%81%AE%E5%8F%A9%E3%81%8D%E5%A3%B2%E3%82%8A%E7%99%BA%E7%A5%A5%E3%81%AE%E5%9C%B0+%E9%A6%99%E8%95%89%E4%BA%BA+%E9%96%80%E5%8F%B8%E6%B8%AF&destination=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4+%E4%B8%8B%E9%96%A2+Karato+Market&travelmode=walking", "mode": "walking"}}, {"type": "move", "text": "↓【關門連絡船｜10:50→10:55】", "direction": null}, {"type": "event", "time": "", "text": "唐戶市場（下關）", "places": [{"id": "karato-market", "label": "唐戶市場・唐戶食堂", "query": "唐戸市場 下関 Karato Market", "url": "https://www.google.com/maps/search/?api=1&query=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4+%E4%B8%8B%E9%96%A2+Karato+Market", "category": "spot"}]}], "afternoon": [{"type": "event", "time": "11:45–12:20", "text": "赤間神宮（唐戶市場步行約7分）", "places": [{"id": "akama-shrine", "label": "赤間神宮", "query": "赤間神宮 下関 Akama Shrine", "url": "https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E9%96%93%E7%A5%9E%E5%AE%AE+%E4%B8%8B%E9%96%A2+Akama+Shrine", "category": "spot"}, {"id": "karato-market", "label": "唐戶市場・唐戶食堂", "query": "唐戸市場 下関 Karato Market", "url": "https://www.google.com/maps/search/?api=1&query=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4+%E4%B8%8B%E9%96%A2+Karato+Market", "category": "spot"}]}, {"type": "move", "text": "↓【步行回唐戶棧橋｜約10分】", "direction": {"label": "步行導航：唐戶市場・唐戶食堂 → 伽哩本舖 門司港RETRO店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4+%E4%B8%8B%E9%96%A2+Karato+Market&destination=%E4%BC%BD%E5%93%A9%E6%9C%AC%E8%88%97+%E9%96%80%E5%8F%B8%E6%B8%AF%E3%83%AC%E3%83%88%E3%83%AD%E5%BA%97&travelmode=walking", "mode": "walking"}}, {"type": "move", "text": "↓【關門連絡船｜12:40→12:45】", "direction": null}, {"type": "event", "time": "", "text": "門司港", "places": []}, {"type": "move", "text": "↓【步行｜約2分】", "direction": {"label": "步行導航：唐戶市場・唐戶食堂 → 伽哩本舖 門司港RETRO店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4+%E4%B8%8B%E9%96%A2+Karato+Market&destination=%E4%BC%BD%E5%93%A9%E6%9C%AC%E8%88%97+%E9%96%80%E5%8F%B8%E6%B8%AF%E3%83%AC%E3%83%88%E3%83%AD%E5%BA%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "12:50–13:30", "text": "伽哩本舖門司港RETRO店", "places": [{"id": "curry-honpo-mojiko", "label": "伽哩本舖 門司港RETRO店", "query": "伽哩本舗 門司港レトロ店", "url": "https://www.google.com/maps/search/?api=1&query=%E4%BC%BD%E5%93%A9%E6%9C%AC%E8%88%97+%E9%96%80%E5%8F%B8%E6%B8%AF%E3%83%AC%E3%83%88%E3%83%AD%E5%BA%97", "category": "food"}]}, {"type": "move", "text": "↓【步行至門司港站→JR｜13:48→14:01】", "direction": {"label": "步行導航：伽哩本舖 門司港RETRO店 → 小倉站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E4%BC%BD%E5%93%A9%E6%9C%AC%E8%88%97+%E9%96%80%E5%8F%B8%E6%B8%AF%E3%83%AC%E3%83%88%E3%83%AD%E5%BA%97&destination=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "小倉站", "places": [{"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}, {"type": "move", "text": "↓【步行｜約10分】", "direction": {"label": "步行導航：小倉站 → 旦過市場", "url": "https://www.google.com/maps/dir/?api=1&origin=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station&destination=%E6%97%A6%E9%81%8E%E5%B8%82%E5%A0%B4+%E5%B0%8F%E5%80%89+Tanga+Market&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "14:15–14:55", "text": "旦過市場", "places": [{"id": "tanga-market", "label": "旦過市場", "query": "旦過市場 小倉 Tanga Market", "url": "https://www.google.com/maps/search/?api=1&query=%E6%97%A6%E9%81%8E%E5%B8%82%E5%A0%B4+%E5%B0%8F%E5%80%89+Tanga+Market", "category": "spot"}]}, {"type": "move", "text": "↓【步行｜約5–10分】", "direction": {"label": "步行導航：旦過市場 → 魚町銀天街", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%97%A6%E9%81%8E%E5%B8%82%E5%A0%B4+%E5%B0%8F%E5%80%89+Tanga+Market&destination=%E9%AD%9A%E7%94%BA%E9%8A%80%E5%A4%A9%E8%A1%97+%E5%B0%8F%E5%80%89&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "15:00–16:10", "text": "魚町銀天街", "places": [{"id": "uomachi-gintengai", "label": "魚町銀天街", "query": "魚町銀天街 小倉", "url": "https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E7%94%BA%E9%8A%80%E5%A4%A9%E8%A1%97+%E5%B0%8F%E5%80%89", "category": "shop"}]}, {"type": "move", "text": "↓【步行｜Google Maps約13分；850m】", "direction": {"label": "步行導航：魚町銀天街 → 小倉麗嘉皇家飯店", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%AD%9A%E7%94%BA%E9%8A%80%E5%A4%A9%E8%A1%97+%E5%B0%8F%E5%80%89&destination=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "16:25", "text": "1人先回小倉飯店；3人留在魚町／小倉站周邊", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}, {"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}], "evening": [{"type": "event", "time": "", "text": "1人：香港回程", "places": []}, {"type": "event", "time": "16:25", "text": "小倉飯店取行李", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}]}, {"type": "event", "time": "17:05", "text": "小倉飯店", "places": [{"id": "hotel-kokura", "label": "小倉麗嘉皇家飯店", "query": "RIHGA Royal Hotel Kokura 小倉麗嘉皇家酒店", "url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97", "category": "hotel"}]}, {"type": "move", "text": "↓【步行｜Google Maps約4分；270m】", "direction": {"label": "步行導航：小倉麗嘉皇家飯店 → 小倉站", "url": "https://www.google.com/maps/dir/?api=1&origin=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97&destination=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "", "text": "小倉站", "places": [{"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}, {"type": "move", "text": "↓【山陽新幹線自由席｜17:29→17:45】", "direction": null}, {"type": "event", "time": "", "text": "博多", "places": []}, {"type": "move", "text": "↓【地下鐵＋免費國際線接駁｜約35–40分】", "direction": null}, {"type": "event", "time": "18:25前", "text": "到福岡機場國際線／20:55 UO695", "places": [{"id": "fukuoka-airport", "label": "福岡機場", "query": "福岡機場 國際線航廈 Fukuoka Airport International Terminal", "url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E6%A9%9F%E5%A0%B4+%E5%9C%8B%E9%9A%9B%E7%B7%9A%E8%88%AA%E5%BB%88+Fukuoka+Airport+International+Terminal", "category": "transit"}]}, {"type": "event", "time": "", "text": "3人：台北回程\n晚餐後取回行李", "places": []}, {"type": "move", "text": "↓【步行｜約4分】", "direction": {"label": "步行導航：福岡機場 → 小倉站", "url": "https://www.google.com/maps/dir/?api=1&origin=%E7%A6%8F%E5%B2%A1%E6%A9%9F%E5%A0%B4+%E5%9C%8B%E9%9A%9B%E7%B7%9A%E8%88%AA%E5%BB%88+Fukuoka+Airport+International+Terminal&destination=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station&travelmode=walking", "mode": "walking"}}, {"type": "event", "time": "約20:15", "text": "前往小倉站巴士中心8號乘車處", "places": [{"id": "kokura-station", "label": "小倉站", "query": "小倉駅 Kokura Station", "url": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%80%89%E9%A7%85+Kokura+Station", "category": "transit"}]}, {"type": "move", "text": "↓【機場巴士｜主案採約20:35班次；約21:10–21:20到達】", "direction": null}, {"type": "event", "time": "21:20前", "text": "到北九州機場／23:50 7G801", "places": [{"id": "kitakyushu-airport", "label": "北九州機場", "query": "北九州機場 Kitakyushu Airport", "url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%B9%9D%E5%B7%9E%E6%A9%9F%E5%A0%B4+Kitakyushu+Airport", "category": "transit"}]}, {"type": "event", "time": "", "text": "備案：改搭較早班次；1/13班次出發前覆核", "places": []}]}, "luggage": "退房後寄放小倉飯店\n1人16:25先回飯店取行李；3人晚餐後取回", "notes": ["九州鐵道紀念館1/13休館，不安排", "唐戶市場1/13（週三）普通營業、無馬關街；唐戶食堂 08:00–13:00", "關門連絡船成人¥400／程；冬季可能因強風或濃霧停航", "門司港往返（JR＋渡輪）：約¥5,920／4人", "1人福岡機場：¥2,420", "3人北九州機場：¥2,130", "魚町銀天街→小倉飯店：Google Maps步行約13分／850m", "小倉飯店→小倉站：Google Maps步行約4分／270m", "機場巴士不設預約；主案約20:35班次；1/13班次出發前覆核"]}], "sakurajima_backup": {"title": "1月6日（三）惡劣天氣自駕備案｜鹿兒島＋櫻島活火山環島", "subtitle": "生效條件：阿蘇高山路段因大雪封閉、九州道人吉〜蝦野段通行、鹿兒島低地晴天。本頁為獨立研究頁，不連動總覽預算及支出表；其他工作表未修改；總預算仍以阿蘇案計（本頁D區列差額）。查證日期：2026-12-25（來源見各區）。", "decisions": [{"scenario": "①阿蘇封路／大雪，但E3人吉〜蝦野段通行、低地晴", "criteria": "JARTIC＋JMA＋鹿兒島市天氣預報", "action": "走主案（見B區時間表）"}, {"scenario": "②九州道人吉〜蝦野段雪封／雪鏈管制", "criteria": "JARTIC（E3上下行）", "action": "改天草五橋＋松島：全程海平面不受雪影響，熊本站→大矢野約1小時；追加油資約¥2,500"}, {"scenario": "③櫻島噴火警戒升至Level 4/5", "criteria": "JMA櫻島火山情報（2026-12-25為Level 3）", "action": "取消渡島；視天氣改天草或熊本市內"}, {"scenario": "④全區豪雨／租車公司禁止出發", "criteria": "租車行現場判斷", "action": "不取車改熊本市內（熊本城＋城彩苑＋溫泉）；當日取消租車賠基本費50%約¥6,160（ニッポンレンタカー官網）"}], "timeline": [{"time": "08:00–08:15", "activity": "ニッポンレンタカー熊本駅新幹線口取車（S級緊湊車）", "transport_cost": "租車¥12,320未付", "note": "確認STUDLESS冬胎；無ETC卡", "places": [{"id": "nippon-rentacar-kumamoto", "label": "Nippon Rent-A-Car 熊本站新幹線口", "query": "Nippon Rent-A-Car Kumamoto Station Shinkansen Exit", "url": "https://www.google.com/maps/search/?api=1&query=Nippon+Rent-A-Car+Kumamoto+Station+Shinkansen+Exit", "category": "rental"}], "direction": null}, {"time": "08:15–11:05", "activity": "熊本IC→九州道→鹿児島IC→中央站／港周邊", "transport_cost": "高速¥4,350（現金，無ETC同價）；車程2h06m＋SA休息", "note": "山江SA休息；便利店早餐車上食用", "places": [], "direction": null}, {"time": "11:30–12:30", "activity": "午餐：とんかつ川久（中央站徒歩4分）", "transport_cost": "上黒豚ロースカツ¥2,700", "note": "週三營業（火休）；不接受當日預約→11:30開店直入；備案見F區", "places": [{"id": "tonkatsu-kawakyu", "label": "とんかつ川久", "query": "とんかつ川久 鹿児島", "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B7%9D%E4%B9%85+%E9%B9%BF%E5%85%90%E5%B3%B6", "category": "food"}], "direction": null}, {"time": "12:45–13:00", "activity": "鹿児島港→櫻島渡輪（連車）", "transport_cost": "免預約", "note": "同乘者隨車，可上客室看火山", "places": [{"id": "kagoshima-port", "label": "鹿兒島港 櫻島渡輪碼頭", "query": "鹿児島港 桜島フェリーターミナル", "url": "https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF+%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB", "category": "transit"}], "direction": {"label": "自駕導航：とんかつ川久 → 鹿兒島港 櫻島渡輪碼頭", "url": "https://www.google.com/maps/dir/?api=1&origin=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B7%9D%E4%B9%85+%E9%B9%BF%E5%85%90%E5%B3%B6&destination=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF+%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&travelmode=driving", "mode": "driving"}}, {"time": "13:05", "activity": "桜島港下船→收費站繳費", "transport_cost": "車¥1,700–2,350（按車長，含司機）＋乘客¥250×3", "note": "兩程都在櫻島港繳費", "places": [{"id": "sakurajima-port", "label": "櫻島港", "query": "桜島港 フェリーターミナル", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E5%B3%B6%E6%B8%AF+%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB", "category": "transit"}], "direction": {"label": "自駕導航：鹿兒島港 櫻島渡輪碼頭 → 櫻島港", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF+%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&destination=%E6%A1%9C%E5%B3%B6%E6%B8%AF+%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&travelmode=driving", "mode": "driving"}}, {"time": "13:20–13:50", "activity": "湯之平展望所（373m，免費）", "transport_cost": "港→約11分車程", "note": "Level 3下正常開放（火口2.5km外）", "places": [{"id": "yunohira-observatory", "label": "湯之平展望所", "query": "湯之平展望所 桜島", "url": "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6", "category": "spot"}], "direction": {"label": "自駕導航：櫻島港 → 湯之平展望所", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%A1%9C%E5%B3%B6%E6%B8%AF+%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&destination=%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"time": "14:10–14:30", "activity": "有村溶岩展望所（免費）", "transport_cost": "沿海岸線南下", "note": "1914年大正大噴發熔岩原", "places": [{"id": "arimura-lava", "label": "有村溶岩展望所", "query": "有村溶岩展望所 桜島", "url": "https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E6%9D%91%E6%BA%B6%E5%B2%A9%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6", "category": "spot"}], "direction": {"label": "自駕導航：湯之平展望所 → 有村溶岩展望所", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6&destination=%E6%9C%89%E6%9D%91%E6%BA%B6%E5%B2%A9%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"time": "14:40–15:00", "activity": "黑神埋没鳥居（免費）", "transport_cost": "對面有停車場", "note": "3m鳥居被火山灰埋至僅剩頂端", "places": [{"id": "kurokami-torii", "label": "黑神埋没鳥居", "query": "黒神埋没鳥居 桜島", "url": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%A5%9E%E5%9F%8B%E6%B2%A1%E9%B3%A5%E5%B1%85+%E6%A1%9C%E5%B3%B6", "category": "spot"}], "direction": {"label": "自駕導航：有村溶岩展望所 → 黑神埋没鳥居", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%9C%89%E6%9D%91%E6%BA%B6%E5%B2%A9%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6&destination=%E9%BB%92%E7%A5%9E%E5%9F%8B%E6%B2%A1%E9%B3%A5%E5%B1%85+%E6%A1%9C%E5%B3%B6&travelmode=driving", "mode": "driving"}}, {"time": "15:10–15:40", "activity": "熔岩渚公園足湯（免費，全長100m）", "transport_cost": "港旁", "note": "9:00–日沒；出發前確認維修日", "places": [{"id": "nagisa-footbath", "label": "熔岩渚公園足湯", "query": "桜島溶岩なぎさ公園足湯", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E5%B3%B6%E6%BA%B6%E5%B2%A9%E3%81%AA%E3%81%8E%E3%81%95%E5%85%AC%E5%9C%92%E8%B6%B3%E6%B9%AF", "category": "spot"}], "direction": {"label": "自駕導航：黑神埋没鳥居 → 熔岩渚公園足湯", "url": "https://www.google.com/maps/dir/?api=1&origin=%E9%BB%92%E7%A5%9E%E5%9F%8B%E6%B2%A1%E9%B3%A5%E5%B1%85+%E6%A1%9C%E5%B3%B6&destination=%E6%A1%9C%E5%B3%B6%E6%BA%B6%E5%B2%A9%E3%81%AA%E3%81%8E%E3%81%95%E5%85%AC%E5%9C%92%E8%B6%B3%E6%B9%AF&travelmode=driving", "mode": "driving"}}, {"time": "15:45–16:00", "activity": "櫻島港→渡輪返回鹿児島港", "transport_cost": "上船前繳費", "note": "桜島港乘船30秒前截止，提早排隊", "places": [{"id": "kagoshima-port", "label": "鹿兒島港 櫻島渡輪碼頭", "query": "鹿児島港 桜島フェリーターミナル", "url": "https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF+%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB", "category": "transit"}, {"id": "sakurajima-port", "label": "櫻島港", "query": "桜島港 フェリーターミナル", "url": "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E5%B3%B6%E6%B8%AF+%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB", "category": "transit"}], "direction": {"label": "自駕導航：熔岩渚公園足湯 → 鹿兒島港 櫻島渡輪碼頭", "url": "https://www.google.com/maps/dir/?api=1&origin=%E6%A1%9C%E5%B3%B6%E6%BA%B6%E5%B2%A9%E3%81%AA%E3%81%8E%E3%81%95%E5%85%AC%E5%9C%92%E8%B6%B3%E6%B9%AF&destination=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF+%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&travelmode=driving", "mode": "driving"}}, {"time": "16:10–16:30", "activity": "鹿児島市內加滿油", "transport_cost": "油費約¥4,500（全程約370km）", "note": "還車須滿油；市內站16:30後陸續關", "places": [], "direction": null}, {"time": "16:30–18:50", "activity": "九州道北上回熊本", "transport_cost": "高速¥4,350", "note": "1人駕駛：SA每90分休息", "places": [], "direction": null}, {"time": "18:50–19:20", "activity": "熊本站租車行還車", "transport_cost": "20:00死線", "note": "緩衝約40分；延誤逾30分→當場砍黑神或足湯", "places": [{"id": "kumamoto-station", "label": "熊本站", "query": "熊本駅 Kumamoto Station", "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E9%A7%85+Kumamoto+Station", "category": "transit"}], "direction": null}, {"time": "19:30–20:15", "activity": "還車後步行／市電至下通（可先回飯店放東西）", "transport_cost": "市電¥200", "note": "", "places": [], "direction": null}, {"time": "20:30–22:00", "activity": "晚餐：(未規劃)", "transport_cost": "4人", "note": "與11:30豬排相隔9小時；飯後步行回熊本住宿", "places": [{"id": "hotel-kumamoto", "label": "CANDEO HOTELS 熊本新市街", "query": "CANDEO HOTELS 熊本新市街", "url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97", "category": "hotel"}], "direction": null}], "ferry": [{"item": "運航", "detail": "年中無休；2025/10起營運時間改04:00–23:30（原24小時）；航程約15分（天候不佳約20分）"}, {"item": "繳費", "detail": "兩程都在櫻島港：去程＝下船後收費站；回程＝上船前收費站；現金／刷卡／交通系IC／ラピカ"}, {"item": "車費", "detail": "按車検證車長：3–4m ¥1,700（Swift 3.86m）／4–5m ¥2,350（Fit 4.04m）；含司機1人"}, {"item": "乘客", "detail": "大人¥250／人；隨車同乘，隨車輛於櫻島港收費站一併繳"}, {"item": "班距", "detail": "白天約15分一班（出發前查官方時刻表；本項未逐時確認）"}], "costs": [{"item": "租車（08:00–20:00，S級）", "jpy": 12320, "note": "未付；冬胎；安心コース＋CDW＋ECO", "is_total": false}, {"item": "高速（¥4,350×2）", "jpy": 8700, "note": "熊本IC↔鹿児島IC；現金與ETC同價", "is_total": false}, {"item": "櫻島渡輪（車＋乘客）", "jpy": 6200, "note": "車¥2,350×2＋乘客¥250×3×2；若配Swift（3.86m）為¥3,400＋¥1,500＝¥4,900", "is_total": false}, {"item": "油資", "jpy": 4500, "note": "約370km；還車前市內加滿", "is_total": false}, {"item": "合計（按Fit車級）", "jpy": 31720, "note": "¥31,720；若配Swift合計¥30,920；vs阿蘇案¥17,320，追加約¥14,400（≈TWD 3,024 @匯率0.21）", "is_total": true}], "spots": [{"name": "湯之平展望所", "highlight": "標高373m，一般人可達最高點；近望南岳山體＋360度錦江灣", "open_fee": "免費、24小時；Level 3下開放（火口2.5km外）", "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6"}, {"name": "有村溶岩展望所", "highlight": "1914年大正大噴發熔岩原步道，近看持續冒煙的南岳", "open_fee": "免費、24小時", "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E6%9D%91%E6%BA%B6%E5%B2%A9%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6"}, {"name": "黑神埋没鳥居", "highlight": "3m高鳥居被火山灰掩埋至僅剩頂端", "open_fee": "免費、24小時；對面停車場", "map_url": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%A5%9E%E5%9F%8B%E6%B2%A1%E9%B3%A5%E5%B1%85+%E6%A1%9C%E5%B3%B6"}, {"name": "熔岩渚公園足湯", "highlight": "全長約100m日本最大級足湯，海景＋天然溫泉", "open_fee": "免費、9:00–日沒、無休（偶有維修日，出發前查公告）", "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E5%B3%B6%E6%BA%B6%E5%B2%A9%E3%81%AA%E3%81%8E%E3%81%95%E5%85%AC%E5%9C%92%E8%B6%B3%E6%B9%AF"}], "tonkatsu": [{"name": "とんかつ川久（主案）", "rating": "3.67", "reviews": 2238, "note": "2026-12-25｜とんかつ百名店2026；中央站徒歩4分；週三11:30–14:30／17:00–21:30（火休）；不接受當日預約→11:30開店直入", "excluded": false, "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B7%9D%E4%B9%85+%E9%B9%BF%E5%85%90%E5%B3%B6"}, {"name": "黒かつ亭 中央駅本店（備1）", "rating": "3.49", "reviews": 721, "note": "2026-12-25｜とんかつ百名店2017；中央站東口徒歩7分；11:00–15:30／17:00–22:00；可預約050-5872-8493；時段最保險", "excluded": false, "map_url": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E3%81%8B%E3%81%A4%E4%BA%AD+%E4%B8%AD%E5%A4%AE%E9%A7%85%E6%9C%AC%E5%BA%97+%E9%B9%BF%E5%85%90%E5%B3%B6"}, {"name": "かごしま黒豚 六白亭（備2）", "rating": "3.50", "reviews": 455, "note": "2026-12-25｜中央站徒歩3分；無休；午市約11:00–14:30", "excluded": false, "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%94%E3%81%97%E3%81%BE%E9%BB%92%E8%B1%9A+%E5%85%AD%E7%99%BD%E4%BA%AD+%E9%B9%BF%E5%85%90%E5%B3%B6"}, {"name": "（排除）黒豚料理 あぢもり", "rating": "3.68", "reviews": 1188, "note": "2026-12-25｜評分最高但週三定休；亦因15:45撞全城午休而調整為先午餐", "excluded": true, "map_url": null}], "checklist": [{"id": "bk-chk-1", "item": "E3人吉〜蝦野段路況", "detail": "JARTIC：雪封／雪鏈管制（本方案最大風險）", "timing": "1/6 06:30"}, {"id": "bk-chk-2", "item": "櫻島噴火警戒", "detail": "JMA（2026-12-25為Level 3；升至4/5取消渡島）", "timing": "1/6 06:30"}, {"id": "bk-chk-3", "item": "鹿兒島市天氣", "detail": "降水／風速／積雪；鋒面全區風雨時展望所價值低", "timing": "1/6 06:30"}, {"id": "bk-chk-4", "item": "渡輪班距時刻表", "detail": "鹿児島市船舶局官方時刻表", "timing": "出發前"}, {"id": "bk-chk-5", "item": "足湯維修日", "detail": "かごしま市観光ナビ公告（例2026/6/10全日休）", "timing": "出發前"}, {"id": "bk-chk-6", "item": "實際車型車長", "detail": "車検證：Swift 3.86m→¥1,700／Fit 4.04m→¥2,350", "timing": "1/6 取車時"}, {"id": "bk-chk-7", "item": "豬排店1/6營業", "detail": "官網／電話確認週三營業與新年無關休", "timing": "出發前"}, {"id": "bk-chk-8", "item": "租車當日取消費", "detail": "已確認：基本費50%約¥6,160（官網2026-12-25）", "timing": "—"}], "safety": ["1人駕駛全天約6小時＋冬天夜路：SA每90分休息；感到疲勞即縮短停留或砍景點，安全優先於行程。", "火山灰飄落時：擋風玻璃先噴水再開雨刷，切勿乾刷（刮傷玻璃歸責租車方）。", "湯之平若有明顯降灰或空振廣播，勿久留，依現場指示撤離。", "20:00還車死線：北上途中延誤逾30分，立即取消黑神或足湯補時。", "桜島港乘船30秒前截止，回程提早排隊；渡輪遇暴風雨可能減班或停航。", "加油在鹿児島市內16:30前完成；站家營業至19:00–20:00，越晚選擇越少。"]}, "transport": {"summary": [{"label": "採用方案", "value": "五日券"}, {"label": "通票效期", "value": "1/5–1/9"}, {"label": "全程單買（JPY）", "value": 194137}, {"label": "採用方案（JPY）", "value": 107777}, {"label": "節省（JPY）", "value": 86360}, {"label": "採用方案（TWD）", "value": 22633.17}, {"label": "JR車票與劃位總表", "value": null}, {"label": "日期／路段", "value": "列車"}], "booking": [{"label": "KRP Reservation No.", "value": "已取得（完整號碼不寫入Excel）"}, {"label": "付費提前預約", "value": "已訂並付款｜由布2號、由布院之森4號｜12/5 09:00台港時間"}, {"label": "免費指定席", "value": "4／6次｜1/4於別府站窗口辦理；剩餘2次未分配"}, {"label": "1/4辦理地點", "value": "別府站｜兌換PASS、領取線上預約票、辦理6次免費指定席"}, {"label": "行李尺寸", "value": "4件，每件三邊約140cm；不屬強制預約特大行李"}, {"label": "座位", "value": "辦理時間"}], "flights": [{"airline": "星悅航空", "details": "7G800｜1/4 台北 03:00 → 北九州 06:15\n7G801｜1/13 北九州 23:50 → 台北 01:30\n3人", "status": "已付"}, {"airline": "香港快運", "details": "UO866｜1/4 香港 02:55 → 福岡 07:10\nUO695｜1/13 福岡 20:55 → 香港 23:55\n1人", "status": "已付"}], "rentals": [{"name": "Nippon Rent-A-Car 熊本站新幹線口", "details": "1/6｜08:00取車、20:00前還車｜冬胎｜安心コース＋CDW＋ECO", "note": "固定租車款；油費、停車、火口道路另付", "status": "已付", "map_url": "https://www.google.com/maps/search/?api=1&query=Nippon+Rent-A-Car+Kumamoto+Station+Shinkansen+Exit"}, {"name": "Sky Rent-A-Car 博多站分店", "details": "1/11｜08:00取車、20:00前還車｜S級緊湊車（Fit／Swift等）｜免責補償＋安心補償Wide｜無ETC卡", "note": "事前線上付款；高速費、油費另付", "status": "已付", "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97+Sky+Rental+Store"}], "jr_tickets": [{"date_key": "1/4", "date_route": "1/4｜北九州機場→朽網→別府（3人）", "train": "機場巴士＋Sonic 1號", "pass_pay": "PASS外／另購", "seat": "Sonic自由席", "timing": "06:52巴士；07:24列車", "quota": 0, "luggage": "公共行李區", "status": "主方案；錯過改走小倉", "source": "北九州機場、JR九州"}, {"date_key": "1/4", "date_route": "1/4｜福岡機場國際線→博多→別府（1人）", "train": "西鐵機場巴士＋Sonic 11號", "pass_pay": "PASS外／另購", "seat": "Sonic自由席", "timing": "08:20／08:40巴士；09:21列車", "quota": 0, "luggage": "巴士行李艙＋列車公共行李區", "status": "當天購買；08:20主案、08:40備案；2027/1/4待查", "source": "西鐵、JR九州"}, {"date_key": "1/5", "date_route": "1/5｜別府→大分", "train": "JR普通車", "pass_pay": "PASS涵蓋", "seat": "普通車", "timing": "07:48→08:04", "quota": 0, "luggage": "一般行李", "status": "直接乘車；08:20轉乘由布2號", "source": "JR九州"}, {"date_key": "1/5", "date_route": "1/5｜大分→由布院", "train": "由布2號", "pass_pay": "KRP線上付費", "seat": "指定席", "timing": "12/5 09:00（台港）", "quota": 0, "luggage": "09:06由布院站寄放4件行李；15:00取回", "status": "已訂付款；不占免費指定席", "source": "JR九州PASS Online Booking"}, {"date_key": "1/5", "date_route": "1/5｜由布院→久留米", "train": "由布院之森4號", "pass_pay": "KRP線上付費", "seat": "全車指定席", "timing": "12/5 09:00（台港）", "quota": 0, "luggage": "15:00取回4件行李後攜帶上車；公共行李區", "status": "已訂付款；不占免費指定席", "source": "JR九州PASS Online Booking"}, {"date_key": "1/5", "date_route": "1/5｜久留米→熊本", "train": "SAKURA 411", "pass_pay": "PASS涵蓋", "seat": "指定席", "timing": "1/4別府站窗口；17:54→18:14", "quota": 1, "luggage": "要求附帶行李放置處座位", "status": "已核對；別府站辦理；填行李座位需求", "source": "JR九州"}, {"date_key": "1/6", "date_route": "1/6｜熊本站→阿蘇山區→熊本站", "train": "ニッポンレンタカー コンパクト級", "pass_pay": "PASS外／另購", "seat": "自駕", "timing": "08:00取車；20:00前還車", "quota": 0, "luggage": "大行李留在熊本飯店", "status": "已採用；租車未付", "source": "ニッポンレンタカー／阿蘇市（2026-11-13確認）"}, {"date_key": "1/7", "date_route": "1/7｜熊本→新鳥栖", "train": "九州新幹線", "pass_pay": "PASS涵蓋", "seat": "指定席", "timing": "1/4別府站窗口", "quota": 1, "luggage": "要求附帶行李放置處座位", "status": "別府站辦理；填行李座位需求", "source": "JR九州"}, {"date_key": "1/7", "date_route": "1/7｜新鳥栖→長崎", "train": "接力海鷗＋海鷗", "pass_pay": "PASS涵蓋", "seat": "連續轉乘指定席", "timing": "1/4別府站窗口", "quota": 1, "luggage": "接力海鷗公共行李區；海鷗要求行李座位", "status": "別府站辦理；填海鷗行李座位需求", "source": "JR九州"}, {"date_key": "1/8", "date_route": "1/8｜長崎↔豪斯登堡", "train": "Sea Side Liner", "pass_pay": "PASS涵蓋", "seat": "普通／快速車", "timing": "無指定席", "quota": 0, "luggage": "大行李留在長崎飯店", "status": "班次已確認；當天乘車", "source": "JR九州"}, {"date_key": "1/9", "date_route": "1/9｜長崎→博多", "train": "海鷗＋接力海鷗", "pass_pay": "PASS涵蓋", "seat": "連續轉乘指定席", "timing": "1/4別府站窗口", "quota": 1, "luggage": "11:20長崎站寄放4件行李；17:20–17:35取回並進站；海鷗要求行李座位；接力海鷗公共行李區", "status": "別府站辦理；填海鷗行李座位需求", "source": "JR九州"}, {"date_key": "1/11", "date_route": "1/11｜福岡→糸島→久山→福岡", "train": "Sky Rent a Car S級緊湊車", "pass_pay": "PASS外／另購", "seat": "地下鐵＋自駕", "timing": "07:10出發；08:00取車；20:00前還車", "quota": 0, "luggage": "大行李留在福岡飯店", "status": "已採用；租車已付", "source": "Sky Rent a Car／福岡市地下鐵（2026-11-14確認）"}, {"date_key": "1/12", "date_route": "1/12｜博多→小倉", "train": "山陽新幹線", "pass_pay": "PASS外／另購", "seat": "自由席", "timing": "12/12起可預約", "quota": 0, "luggage": "自由席；大行李放置於車端空間", "status": "退房後寄放；17:45–17:50取回；18:18乘車", "source": "JR西日本"}, {"date_key": "1/13", "date_route": "1/13｜小倉↔門司港", "train": "JR", "pass_pay": "PASS外／IC卡", "seat": "普通／快速", "timing": "不需劃位", "quota": 0, "luggage": "大行李留在小倉飯店", "status": "當天乘車", "source": "JR九州"}, {"date_key": "1/13", "date_route": "1/13｜小倉→博多→福岡機場國際線（1人）", "train": "山陽新幹線＋地下鐵＋免費接駁巴士", "pass_pay": "PASS外／另購", "seat": "新幹線自由席", "timing": "不需劃位", "quota": 0, "luggage": "140cm行李；國內線轉免費接駁", "status": "當天購票；17:05飯店出發（17:29新幹線）", "source": "JR西日本、福岡市地下鐵、福岡機場"}], "jr_pass_covered": [{"item": "1/5（二）｜別府→大分→由布院→久留米→熊本JR單買估算", "unit": 9420, "qty": 4, "times": 1, "coverage": "JR Pass涵蓋", "pay": "JR Pass涵蓋", "single_jpy": 37680, "adopted_jpy": 0, "note": "由布院後最快實用接法；非別府直達熊本最快"}, {"item": "1/7（四）｜熊本至長崎JR網路票", "unit": 7170, "qty": 4, "times": 1, "coverage": "JR Pass涵蓋", "pay": "JR Pass涵蓋", "single_jpy": 28680, "adopted_jpy": 0, "note": "九州新幹線→Relay海鷗→西九州新幹線；最快約2小時04分；轉乘2次"}, {"item": "1/8（五）｜長崎往返豪斯登堡JR單買估算", "unit": 1500, "qty": 4, "times": 2, "coverage": "JR Pass涵蓋", "pay": "JR Pass涵蓋", "single_jpy": 12000, "adopted_jpy": 0, "note": "JR快速經早岐方向；約1小時30分；最快JR接法"}, {"item": "1/9（六）｜長崎至博多JR網路票", "unit": 4500, "qty": 4, "times": 1, "coverage": "JR Pass涵蓋", "pay": "JR Pass涵蓋", "single_jpy": 18000, "adopted_jpy": 0, "note": "西九州新幹線＋Relay海鷗；最快約1小時20分"}], "jr_pass_addons": [{"item": "1/5（二）｜由布2號KRP提前劃位", "unit": 1000, "qty": 4, "times": 1, "coverage": "已訂並付款（預約附加費）", "pay": "已訂並付款（預約附加費）", "single_jpy": 0, "adopted_jpy": 4000, "note": "2026/12/5 09:00（台港）付費預約；不計入6次免費指定席"}, {"item": "1/5（二）｜由布院之森4號KRP提前劃位", "unit": 1500, "qty": 4, "times": 1, "coverage": "已訂並付款（預約附加費）", "pay": "已訂並付款（預約附加費）", "single_jpy": 0, "adopted_jpy": 6000, "note": "2026/12/5 09:00（台港）付費預約；不計入6次免費指定席"}, {"item": "1/5（二）｜北部九州JR五日券", "unit": 0, "qty": 4, "times": 1, "coverage": "已另行購買", "pay": "已另行購買", "single_jpy": 0, "adopted_jpy": 0, "note": "Trip.com購買HKD3,028.56／4人，另列於總預算"}], "other_by_day": [{"date_key": "1/4", "date_label": "1/4（一）", "items": [{"item": "原三人：北九州機場→朽網→別府", "unit": 4760, "qty": 3, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 14280, "adopted_jpy": 14280, "note": "主方案：機場巴士06:52→07:09；Sonic 1號自由席07:24→08:33；正常票價¥4,760／人。錯過時改走小倉備案"}, {"item": "第四位：福岡機場→博多→別府", "unit": 6760, "qty": 1, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 6760, "adopted_jpy": 6760, "note": "西鐵機場巴士IC優惠¥380＋博多→別府Sonic正常自由席¥6,380；巴士約15–25分；08:20主案、08:40備案；2027/1/4待查"}, {"item": "別府市區巴士預留", "unit": 1000, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 4000, "adopted_jpy": 4000, "note": "1/4：23號別府駅前→北石垣¥270＋5號地藏湯前→別府駅西口約¥520＝約¥790／人；預留¥1,000／人；2027平日班次待覆核"}]}, {"date_key": "1/6", "date_label": "1/6（三）", "items": [{"item": "熊本站→阿蘇山區→熊本站租車", "unit": 17320, "qty": 1, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 17320, "adopted_jpy": 17320, "note": "租車¥12,320（未付）＋油費預留¥3,500＋草千里停車／火口道路¥1,500；冬胎；安心コース＋CDW＋ECO；不租ETC卡"}]}, {"date_key": "1/7", "date_label": "1/7（四）", "items": [{"item": "熊本市區交通預留", "unit": 800, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 3200, "adopted_jpy": 3200, "note": "每人當日預留"}]}, {"date_key": "1/9", "date_label": "1/9（六）", "items": [{"item": "市區電車／地鐵｜1/9長崎", "unit": 150, "qty": 4, "times": 3, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 1800, "adopted_jpy": 1800, "note": "長崎市電單程3段；4人¥1,800"}, {"item": "長崎站大型／特大型置物櫃", "unit": 1000, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 4000, "adopted_jpy": 4000, "note": "大型¥800／件、特大型¥1,000／件；按4件特大型預留¥4,000；東口客滿改西口"}]}, {"date_key": "1/10", "date_label": "1/10（日）", "items": [{"item": "福岡市區交通預留", "unit": 640, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 2560, "adopted_jpy": 2560, "note": "主日聚會及市區移動；Residence Hotel Hakata 20→Komeda步行約3分；Komeda→西鉄福岡（天神）→雑餉隈→步行約5分；約30分、¥300"}]}, {"date_key": "1/11", "date_label": "1/11（一）", "items": [{"item": "糸島／久山：地下鐵＋租車＋高速費／油費", "unit": 10387, "qty": 1, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 10387, "adopted_jpy": 10387, "note": "地下鐵¥1,680（¥210×4人×往返）＋租車¥4,707（已付；S級緊湊車；免責補償＋安心補償Wide；ETC車載器有／ETC卡無）＋高速費／油費預留¥4,000；高速費以現金支付；Costco久山加油後前往Full Full 天神店取預訂麵包，再回Residence Hotel Hakata 20放置購物品，最後到Sky Rent a Car還車；20:00前還車；無雪胎"}]}, {"date_key": "1/12", "date_label": "1/12（二）", "items": [{"item": "市區電車／地鐵＋西鉄｜1/12太宰府往返", "unit": 1590, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 6360, "adopted_jpy": 6360, "note": "1/12太宰府往返：博多↔天神（地下鐵）＋西鉄福岡（天神）↔二日市↔太宰府；¥1,590／人，4人¥6,360；單程約45–50分；去程前田屋午餐後出發、17:00離開太宰府"}, {"item": "（併入1/12市區電車／地鐵＋西鉄）", "unit": 0, "qty": 0, "times": 0, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 0, "adopted_jpy": 0, "note": "（併入1/12市區電車／地鐵＋西鉄行）"}, {"item": "博多至小倉山陽新幹線自由席", "unit": 2160, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 8640, "adopted_jpy": 8640, "note": "太宰府返回博多站取行李，再搭山陽新幹線至小倉；五日券效期1/5–1/9，1/12超出效期需另購"}, {"item": "博多站大型／特大型置物櫃", "unit": 1000, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 4000, "adopted_jpy": 4000, "note": "退房後寄放行李；大型¥800／件、特大型¥1,000／件；按4件特大型預留¥4,000；置物櫃客滿時，10:30後改人工寄物"}]}, {"date_key": "1/13", "date_label": "1/13（三）", "items": [{"item": "小倉往返門司港JR", "unit": 340, "qty": 4, "times": 2, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 2720, "adopted_jpy": 2720, "note": "¥340／程；4人來回¥2,720；小倉麗嘉皇家飯店→小倉站步行約4分；10:21小倉→10:35門司港；13:48門司港→14:01小倉；九州鐵道紀念館1/13休館"}, {"item": "1/13｜門司港↔唐戶 關門連絡船", "unit": 400, "qty": 4, "times": 2, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 3200, "adopted_jpy": 3200, "note": "單程約5分、約20分一班；成人¥400，4人來回¥3,200；門司港端碼頭マリンゲートもじ步行約2–3分；10:50→10:55、12:40→12:45；冬季可能因強風或濃霧停航，停航時改JR至下關站"}, {"item": "分流：1人小倉→福岡機場國際線；3人小倉→北九州機場", "unit": 4550, "qty": 1, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 4550, "adopted_jpy": 4550, "note": "1人：16:25飯店取行李，17:05離開飯店，Google Maps步行約4分至小倉站，17:29山陽新幹線自由席→博多17:45＋地下鐵＋免費國際線接駁，目標18:25抵達福岡國際線；3人：晚餐後約20:15前往小倉站巴士中心，主案約20:35機場巴士，目標21:10–21:20抵達；早班保留備案；1/13班次出發前覆核"}]}], "luggage_storage": [{"item": "由布院寄物", "unit": 1000, "qty": 4, "times": 1, "coverage": "另外付款", "pay": "另外付款", "single_jpy": 4000, "adopted_jpy": 4000, "note": "每件估算；實際件數可改；4件行李每件三邊約140cm"}], "totals": {"single_jpy": 194137, "adopted_jpy": 107777, "saved_jpy": 86360, "adopted_twd": 22633}}, "shopping": {"subtitle": "2027/1/4–1/13｜C 欄填打算購買的日圓總額（只填數字，空白不計）；預填為官網或可靠公開參考價，查證日 2026-12-28；查無價者留白。\n超市採買 7 品（已知參考價合計 ¥2,268）不限日期，均已確認全聯／萬家福無售；價格為公開參考價，實際以現場貨架為準。", "total_jpy": 35632, "total_twd": 7483, "groups": [{"group_id": "1/4", "date_key": "1/4", "label": "1/4（一）別府", "items": [{"id": "shop-1", "name": "海地獄｜極樂饅頭", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 650, "note": "極樂饅頭（溫泉蒸饅頭）15個入 650円；官網 umijigoku.co.jp；2026-12-28；現蒸小吃", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C"}, {"id": "shop-2", "name": "岡本屋賣店｜地獄蒸しプリン（地獄蒸布丁）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 495, "note": "地獄蒸しプリン（地獄蒸布丁）1個 450円＋稅（10% 495／8% 486）；官網 jigoku-prin.com；2026-12-28；保存短", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%B2%A1%E6%9C%AC%E5%B1%8B%E5%A3%B2%E5%BA%97+%E5%88%A5%E5%BA%9C+%E6%98%8E%E7%A4%AC"}, {"id": "shop-3", "name": "明礬湯の里｜湯の花（溫泉湯花／入浴劑）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1320, "note": "藥用湯の花（溫泉湯花）8回分 1,320円（稅込）；官網 shop-yunohana.com；2026-12-28；入浴劑非食品", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E7%A4%AC+%E6%B9%AF%E3%81%AE%E9%87%8C+%E5%88%A5%E5%BA%9C"}, {"id": "shop-4", "name": "ざびえる本舗｜ざびえる（大分銘菓 沙維爾奶油豆沙餅）6個入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 918, "note": "大分第一名產；奶油餅皮＋蘭姆葡萄白豆沙；別府站可買；參考價 ¥918（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%96%E3%81%B3%E3%81%88%E3%82%8B%E6%9C%AC%E8%88%97+%E5%88%A5%E5%BA%9C%E9%A7%85"}]}, {"group_id": "1/5", "date_key": "1/5", "label": "1/5（二）由布院／熊本", "items": [{"id": "shop-5", "name": "由布院 Milch｜ケーゼクーヘン（起司蛋糕）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 280, "note": "ケーゼクーヘン（起司蛋糕）1個 280円；官網 milch-japan.co.jp；2026-12-28；保存短", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E7%94%B1%E5%B8%83%E9%99%A2+%E3%83%9F%E3%83%AB%E3%83%92+Milch"}, {"id": "shop-6", "name": "花麹菊家｜ぷりんどら（布丁銅鑼燒）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 950, "note": "ぷりんどら（布丁銅鑼燒）4個入 950円（稅込）；官網 kikuya-oita.net；2026-12-28；冷藏、保存短", "warnings": ["需保冷／冷藏"], "map_url": "https://www.google.com/maps/search/?api=1&query=%E8%8A%B1%E9%BA%B9%E8%8F%8A%E5%AE%B6+%E6%B9%AF%E5%B8%83%E9%99%A2%E5%BA%97"}, {"id": "shop-7", "name": "金賞可樂餅 本店｜金賞コロッケ（金賞可樂餅）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 200, "note": "金賞コロッケ（金賞可樂餅）1個 200円（稅込）；Tabelog 評論；2026-12-28 查證", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E5%B8%83%E9%99%A2+%E9%87%91%E8%B3%9E%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1+%E6%9C%AC%E5%BA%97"}, {"id": "shop-8", "name": "B-speak｜Pロール（生乳蛋糕捲）1本", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 1620, "note": "由布院排隊名店；賞味期僅當天，4人分食剛好；官網 sansou-murata.com 參考價 ¥1,620（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=B-speak+%E6%B9%AF%E5%B8%83%E9%99%A2"}]}, {"group_id": "1/6", "date_key": "1/6", "label": "1/6（三）阿蘇／熊本", "items": [{"id": "shop-9", "name": "ASO MILK FACTORY｜ASOMILK ソフトクリーム（霜淇淋）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 500, "note": "ASOMILK ソフトクリーム（霜淇淋）1個 500円（稅込）；官方 CAFE MENU（asomilkfactory.com）；2026-12-28", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=ASO+MILK+FACTORY+%E9%98%BF%E8%98%87"}, {"id": "shop-10", "name": "お菓子の香梅｜誉の陣太鼓（香梅 譽之陣太鼓）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1534, "note": "誉の陣太鼓（譽之陣太鼓）6個入 1,534円（稅込）；官網 kobai.jp；2026-12-28；常溫", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E8%8F%93%E5%AD%90%E3%81%AE%E9%A6%99%E6%A2%85+%E7%86%8A%E6%9C%AC"}]}, {"group_id": "1/7", "date_key": "1/7", "label": "1/7（四）熊本／長崎", "items": [{"id": "shop-11", "name": "福砂屋 長崎本店｜カステラ（長崎蛋糕）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1566, "note": "カステラ（長崎蛋糕）小切れ0.6号 1本 1,566円（稅込）；官網 fukusaya.co.jp；2026-12-28；常溫", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E7%A0%82%E5%B1%8B+%E9%95%B7%E5%B4%8E%E6%9C%AC%E5%BA%97"}, {"id": "shop-12", "name": "松翁軒 總本店｜カステラ（長崎蛋糕）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1458, "note": "カステラ（長崎蛋糕）0.6号 1本 1,458円（稅込）；官網 shooken-shop.com；2026-12-28；常溫", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E7%BF%81%E8%BB%92+%E6%9C%AC%E5%BA%97+%E9%95%B7%E5%B4%8E"}, {"id": "shop-13", "name": "櫻之馬場城彩苑｜いきなり団子（突然糰子）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 270, "note": "地瓜＋紅豆蒸糰子，逛完熊本城順手吃；參考價 ¥270（くま純店頭參考；城彩苑內為いきなりやわたなべ等；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E3%81%AE%E9%A6%AC%E5%A0%B4+%E5%9F%8E%E5%BD%A9%E8%8B%91+%E7%86%8A%E6%9C%AC"}, {"id": "shop-14", "name": "フジバンビ｜黒糖ドーナツ棒（黑糖甜甜圈棒）12本入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 626, "note": "熊本經典平價伴手禮，分送首選；上下通／熊本站皆有；參考價 ¥626（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%B8%E3%83%90%E3%83%B3%E3%83%93+%E7%86%8A%E6%9C%AC%E9%A7%85"}, {"id": "shop-15", "name": "風雅｜風雅巻き（熊本海苔堅果豆捲）小袋", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 756, "note": "熊本名產海苔捲腰果／花生／芥末豆（非普通海苔）；參考價 ¥756（稅込；2026-12-28）；計入6kg", "warnings": ["計入6kg"], "map_url": "https://www.google.com/maps/search/?api=1&query=%E9%A2%A8%E9%9B%85+%E7%86%8A%E6%9C%AC%E9%A7%85"}]}, {"group_id": "1/8", "date_key": "1/8", "label": "1/8（五）豪斯登堡／長崎", "items": []}, {"group_id": "1/9", "date_key": "1/9", "label": "1/9（六）長崎／福岡", "items": [{"id": "shop-16", "name": "福さ屋 福岡本店｜あごだし辛子めんたい（飛魚高湯辣味明太子）", "carry_type": "帶回（保冷）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1188, "note": "あごだし辛子めんたい（飛魚高湯辣味明太子）90g 1,188円（稅込）；官網 fukusaya.info；2026-12-28；保冷", "warnings": ["需保冷／冷藏"], "map_url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E3%81%95%E5%B1%8B+%E6%9C%AC%E7%A4%BE%E5%A3%B2%E5%BA%97+%E7%A6%8F%E5%B2%A1"}, {"id": "shop-17", "name": "明月堂｜博多通りもん（博多通饅頭）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1500, "note": "博多通りもん（博多通饅頭）8個入 1,500円（稅込）；官網 meigetsudo.co.jp；2026-12-28；常溫", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E6%9C%88%E5%A0%82+%E5%8D%9A%E5%A4%9A%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%B0"}, {"id": "shop-18", "name": "博多ひいらぎ（博多柊）鯛魚燒｜たいやき（鯛魚燒）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 220, "note": "たいやき（鯛魚燒）1個 220円；ARNE 2026-04-17／Tabelog；2026-12-28；現烤", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E3%81%B2%E3%81%84%E3%82%89%E3%81%8E+%E7%A6%8F%E5%B2%A1+%E5%A4%A7%E5%90%8D"}, {"id": "shop-19", "name": "九十九島せんぺい本舗｜九十九島せんぺい（九十九島煎餅）12枚入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1080, "note": "長崎代表銘菓，六角形龜甲花生煎餅；長崎站可買；參考價 ¥1,080（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E5%8D%81%E4%B9%9D%E5%B3%B6%E3%81%9B%E3%82%93%E3%81%BA%E3%81%84+%E9%95%B7%E5%B4%8E%E8%A1%97%E9%81%93%E3%81%8B%E3%82%82%E3%82%81%E5%B8%82%E5%A0%B4"}]}, {"group_id": "1/10", "date_key": "1/10", "label": "1/10（日）福岡", "items": [{"id": "shop-20", "name": "努努雞 博多マイング（博多 Ming 商場）｜手羽中・骨付（雞翅・帶骨）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 1080, "note": "手羽中・骨付（雞翅・帶骨）箱詰（中）1,080円（稅込）；官網 e-yumeyume.jp；2026-12-28；冷凍保冷；禽肉製品禁帶回台灣", "warnings": ["禽肉禁帶回台", "需保冷／冷藏"], "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%8A%AA%E5%8A%AA%E9%B6%8F+%E5%8D%9A%E5%A4%9A%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%B0"}, {"id": "shop-21", "name": "石村萬盛堂｜鶴乃子（蛋黃豆沙夾心菓子）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1382, "note": "鶴乃子（蛋黃豆沙夾心菓子）8個入（丸箱）1,382円（稅込）；官網 ishimura.co.jp；2026-12-28；常溫", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E6%9D%91%E8%90%AC%E7%9B%9B%E5%A0%82+%E5%8D%9A%E5%A4%9A%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%B0"}, {"id": "shop-22", "name": "Sugar Butter Tree 阪急｜シュガーバターサンドの木（糖霜奶油夾心酥）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 680, "note": "シュガーバターサンドの木 7個入 680円（稅込；官網 sugarbuttertree.jp；2026-12-28）；優先買福岡限定甘王草莓口味", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%A5%E3%82%AC%E3%83%BC%E3%83%90%E3%82%BF%E3%83%BC%E3%81%AE%E6%9C%A8+%E5%8D%9A%E5%A4%9A%E9%98%AA%E6%80%A5"}, {"id": "shop-23", "name": "福太郎 天神TERRA店｜めんべい あごだし（飛魚高湯明太子仙貝）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 860, "note": "めんべい あごだし（飛魚高湯明太子仙貝）2枚×8袋 860円（稅込）；官網 fukutaro-shop.com；2026-12-28", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%A4%AA%E9%83%8E+%E5%A4%A9%E7%A5%9E%E3%83%86%E3%83%AB%E3%83%A9%E5%BA%97"}, {"id": "shop-24", "name": "茅乃舍｜茅乃舎だし（經典綜合高湯包）8g×30袋", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 2530, "note": "福岡發源神級高湯包，日本買約台灣半價；博多站 ASty／阪急 B1；參考價 ¥2,530（稅込；2026-12-28）；無肉塊免檢疫，計入6kg", "warnings": ["計入6kg"], "map_url": "https://www.google.com/maps/search/?api=1&query=%E4%B9%85%E5%8E%9F%E6%9C%AC%E5%AE%B6+%E8%8C%85%E4%B9%83%E8%88%8E+%E5%8D%9A%E5%A4%9A%E3%83%87%E3%82%A4%E3%83%88%E3%82%B9"}, {"id": "shop-25", "name": "如水庵｜筑紫もち（筑紫麻糬）6個入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1504, "note": "福岡代表和菓子，黃豆粉麻糬淋黑糖蜜；博多站伴手禮街易買；官網 josuian.jp 參考價 ¥1,504（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%A6%82%E6%B0%B4%E5%BA%B5+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D%E6%9C%AC%E5%BA%97"}, {"id": "shop-26", "name": "PRESS BUTTER SAND｜バターサンド〈あまおう苺〉（甘王草莓夾心餅）5個入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 1377, "note": "九州限定口味；博多站內專櫃可買；官網 buttersand.com 參考價 ¥1,377（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=PRESS+BUTTER+SAND+%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%BA%97"}]}, {"group_id": "1/11", "date_key": "1/11", "label": "1/11（一）糸島／久山", "items": [{"id": "shop-27", "name": "またいちの塩（又市之鹽）工房とったん｜炊塩（炊鹽）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 540, "note": "炊塩（炊鹽）540円（稅込）；官網 shinzaburo-shoten.shop；2026-12-28；常溫", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%9F%E3%81%84%E3%81%A1%E3%81%AE%E5%A1%A9+%E8%A3%BD%E5%A1%A9%E6%89%80+%E5%B7%A5%E6%88%BF%E3%81%A8%E3%81%A3%E3%81%9F%E3%82%93+%E7%B3%B8%E5%B3%B6"}, {"id": "shop-28", "name": "伊都物語｜のむヨーグルト（糸島飲用優格）150ml", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 205, "note": "糸島在地名物；原味約 ¥205／甘王草莓約 ¥237（伊都菜彩順手喝；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=JA%E7%B3%B8%E5%B3%B6+%E4%BC%8A%E9%83%BD%E8%8F%9C%E5%BD%A9+ITOSAISAI+Farmer%27s+Market"}, {"id": "shop-29", "name": "一蘭の森 糸島｜一蘭ラーメン 博多細麺ストレート（一蘭細麵）5食入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 2290, "note": "行程既有站點；亦可留意現場限定單售麵／醬料；官網參考價 ¥2,290（稅込；2026-12-28）；計入6kg", "warnings": ["計入6kg"], "map_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E8%98%AD%E3%81%AE%E6%A3%AE+%E7%B3%B8%E5%B3%B6"}, {"id": "shop-30", "name": "フルフル（Full Full 天神店）｜明太フランス（明太法國麵包）1本", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 500, "note": "行程已排取貨；招牌必買；官方售價 ¥463＋稅（約 ¥500；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=The+Full+Full+%E5%A4%A9%E7%A5%9E+%E7%A6%8F%E5%B2%A1"}]}, {"group_id": "1/12", "date_key": "1/12", "label": "1/12（二）太宰府／小倉", "items": [{"id": "shop-31", "name": "梅枝餅 かさの家（傘之家）｜梅ヶ枝餅（梅枝餅）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 180, "note": "梅ヶ枝餅（梅枝餅）1個 180円（稅込）；官網 kasanoya.raku-uru.jp 5個入 900円；2026-12-28；現烤", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%95%E3%81%AE%E5%AE%B6+%E5%A4%AA%E5%AE%B0%E5%BA%9C"}, {"id": "shop-32", "name": "天山 本店｜あまおういちご大福最中（甘王草莓大福最中）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 650, "note": "あまおういちご大福最中（甘王草莓大福最中）650円～（稅込）；福岡縣觀光連盟 crossroadfukuoka.jp；2026-12-28；季節限定", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E5%B1%B1+%E6%9C%AC%E5%BA%97+%E5%A4%AA%E5%AE%B0%E5%BA%9C"}, {"id": "shop-33", "name": "Shiroya 小倉店（シロヤ）｜サニーパン（Shiroya 招牌餐包）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": false, "jpy": 160, "note": "サニーパン（Shiroya 招牌餐包）1個 160円（一般日）；日經 nikkei.com 2025-09；金土日 150円；2026-12-28 查證", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%AD%E3%83%A4+%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC+%E5%B0%8F%E5%80%89%E5%BA%97"}, {"id": "shop-34", "name": "AMANBERRY｜アマンベリー（福岡限定草莓奶油捲餅）5個入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 783, "note": "博多阪急 B1 全日本唯一實體店，極熱門常早完售（配合 1/12 上午逛博多站）；參考價 ¥783（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=AMANBERRY+%E5%8D%9A%E5%A4%9A%E9%98%AA%E6%80%A5"}]}, {"group_id": "1/13", "date_key": "1/13", "label": "1/13（三）下關（唐戶）／門司港／小倉／機場", "items": [{"id": "shop-35", "name": "グランダジュール｜ねじチョコ（世界遺產螺絲造型巧克力）5個入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 648, "note": "北九州話題伴手禮，螺絲與螺帽可真轉緊；門司港／小倉站有售；參考價 ¥648（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%80%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB+%E5%B0%8F%E5%80%89"}, {"id": "shop-36", "name": "下關｜ふぐ煎餅（河豚仙貝）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": null, "note": "下關／唐戶市場代表海味仙貝，水產加工免檢疫，計入6kg；價格現場確認（留白不計入）", "warnings": ["計入6kg"], "map_url": "https://www.google.com/maps/search/?api=1&query=%E5%94%90%E6%88%B8%E5%B8%82%E5%A0%B4+%E4%B8%8B%E9%96%A2+Karato+Market"}, {"id": "shop-37", "name": "湖月堂｜栗饅頭（小倉老舖栗饅頭）5個入", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": false, "jpy": 864, "note": "小倉創業代表銘菓，逛魚町銀天街順路可買；官網 kogetsudo-online.shop 參考價 ¥864（稅込；2026-12-28）", "warnings": [], "map_url": "https://www.google.com/maps/search/?api=1&query=%E6%B9%96%E6%9C%88%E5%A0%82+%E6%9C%AC%E5%BA%97+%E5%B0%8F%E5%80%89"}]}, {"group_id": "supermarket", "date_key": "supermarket", "label": "超市採買（九州各超市皆有，不限日期）", "items": [{"id": "shop-38", "name": "フンドーキン 青柚子こしょう（青柚子胡椒）30g 軟管", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": true, "jpy": 378, "note": "¥378 官網參考價（shop.fundokin.co.jp；2026-12-28）；約55g；常溫未開封、開封後冷藏；全植物性免檢疫，計入6kg；膏狀託運、夾鏈袋直立收納", "warnings": ["計入6kg", "須託運", "需保冷／冷藏"], "map_url": null}, {"id": "shop-39", "name": "フンドーキン 九州そだち麦（九州產大麥味噌）1kg 袋", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": true, "jpy": 664, "note": "¥664 官網參考價（shop.fundokin.co.jp；2026-12-28）；約1.05kg 較重，建議福岡／小倉再買；常溫未開封、開封後冷藏；植物性免檢疫，計入6kg；夾鏈袋＋硬盒託運", "warnings": ["計入6kg", "須託運", "需保冷／冷藏"], "map_url": null}, {"id": "shop-40", "name": "フンドーキン あまくておいしい醤油（甘口美味醬油）200ml 密封瓶", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": true, "jpy": 362, "note": "¥362 官網參考價（shop.fundokin.co.jp；2026-12-28）；含瓶約350–400g，建議福岡／小倉再買；未開封常溫；加工調味液免檢疫（含小麥、大豆），計入6kg；氣泡紙＋夾鏈袋託運防破", "warnings": ["計入6kg", "須託運"], "map_url": null}, {"id": "shop-41", "name": "アウトドアスパイス ほりにし（堀西戶外萬用香料粉）100g", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": true, "jpy": 864, "note": "20種以上香料，煎肉／烤菜／炒飯百搭；參考價 ¥864（稅込；2026-12-28）；瓶裝託運，計入6kg", "warnings": ["計入6kg", "須託運"], "map_url": null}, {"id": "shop-42", "name": "ヴェルデ（Verde）吐司抹醬（明太子／大蒜／草莓奶油）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": true, "jpy": null, "note": "折斷擠出式吐司抹醬，日本超市高人氣平價好物；膏狀託運防壓，價格現場確認（留白不計入）；全聯／萬家福皆無", "warnings": ["須託運"], "map_url": null}, {"id": "shop-43", "name": "日本原裝 磯燒帆立貝柱（干貝糖）", "carry_type": "帶回（常溫）", "is_carry": true, "is_eat_now": false, "is_supermarket": true, "jpy": null, "note": "水產加工免檢疫，計入6kg；日本超市／唐吉訶德價差大，價格依包裝現場確認（留白不計入）；全聯／萬家福皆無", "warnings": ["計入6kg"], "map_url": null}, {"id": "shop-44", "name": "Calbee｜ポテトチップス 九州しょうゆ（九州醬油洋芋片）", "carry_type": "日本現吃", "is_carry": false, "is_eat_now": true, "is_supermarket": true, "jpy": null, "note": "九州限定人氣零食，體積大建議當地現吃；價格現場確認（留白不計入）；全聯／萬家福皆無", "warnings": [], "map_url": null}]}]}, "budget": {"jpy_rate": 0.21, "hkd_rate": 4.1, "settings": [{"label": "人數", "value": 4}, {"label": "日圓匯率（TWD／JPY）", "value": 0.21}, {"label": "北部九州JR五日券（JPY／人）", "value": 16000}, {"label": "餐飲預算（TWD／日）", "value": 4000}, {"label": "旅遊日數", "value": 10}], "kpis": {"total_budget_twd": 166034, "per_person_budget_twd": 41509, "confirmed_total_twd": 103522.73, "confirmed_per_person_twd": 25880.68, "paid_twd": 103319.54, "unpaid_confirmed_twd": 203.2, "unpaid_detail": "別府龜之井沐浴稅（1/4到店）"}, "hotels": [{"checkin": "1/4", "checkout": "1/5", "city": "別府", "area": "別府站附近", "nights": 1, "budget_night": 4000, "budget_subtotal": 4000, "actual_twd": 4186, "diff_twd": 186, "name": "別府龜之井飯店", "status": "已付", "note": "標準四人房｜JPY 19,931｜沐浴稅 HKD 49.56 到店付款", "map_url": "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu"}, {"checkin": "1/5", "checkout": "1/7", "city": "熊本", "area": "熊本市中心", "nights": 2, "budget_night": 4000, "budget_subtotal": 8000, "actual_twd": 10174, "diff_twd": 2174, "name": "CANDEO HOTELS 熊本新市街", "status": "已付", "note": "豪華和洋式客房（邊間）｜JPY 48,447", "map_url": "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97"}, {"checkin": "1/7", "checkout": "1/9", "city": "長崎", "area": "大浦天主堂附近", "nights": 2, "budget_night": 4000, "budget_subtotal": 8000, "actual_twd": 8437, "diff_twd": 437, "name": "FAV LUX NAGASAKI", "status": "已付", "note": "豪華單室套房｜HKD 2,057.84", "map_url": "https://www.google.com/maps/search/?api=1&query=FAV+LUX+NAGASAKI"}, {"checkin": "1/9", "checkout": "1/12", "city": "福岡", "area": "博多站附近", "nights": 3, "budget_night": 4000, "budget_subtotal": 12000, "actual_twd": 16976, "diff_twd": 4976, "name": "Residence Hotel Hakata 20", "status": "已付", "note": "高級房（兩床）｜HKD 4,140.49", "map_url": "https://www.google.com/maps/search/?api=1&query=Residence+Hotel+Hakata+20+Fukuoka"}, {"checkin": "1/12", "checkout": "1/13", "city": "小倉", "area": "小倉站新幹線口附近", "nights": 1, "budget_night": 4000, "budget_subtotal": 4000, "actual_twd": 5692, "diff_twd": 1692, "name": "小倉麗嘉皇家飯店", "status": "已付", "note": "豪華房（含4人早餐）｜HKD 1,388.18", "map_url": "https://www.google.com/maps/search/?api=1&query=RIHGA+Royal+Hotel+Kokura+%E5%B0%8F%E5%80%89%E9%BA%97%E5%98%89%E7%9A%87%E5%AE%B6%E9%85%92%E5%BA%97"}], "hotel_totals": {"nights": 9, "budget_subtotal": 36000, "actual_twd": 45464, "diff_twd": 9464}, "full_budget": [{"item": "交通及寄物", "twd": 22633, "basis": "採用交通方案×匯率", "is_highlight": false}, {"item": "住宿", "twd": 36000, "basis": "9晚×每晚預算", "is_highlight": false}, {"item": "餐飲", "twd": 40000, "basis": "每日預算×10日", "is_highlight": false}, {"item": "香港來回機票", "twd": 8900, "basis": "1張", "is_highlight": false}, {"item": "台灣來回機票（3張）", "twd": 24969, "basis": "3張合計", "is_highlight": false}, {"item": "豪斯登堡1日護照＋JR五日券", "twd": 18272, "basis": "JR Pass：Trip.com HKD3,028.56；豪斯登堡：Klook HKD1,428", "is_highlight": false}, {"item": "其他景點門票", "twd": 4000, "basis": "估算", "is_highlight": false}, {"item": "住宿稅", "twd": 1260, "basis": "估算", "is_highlight": false}, {"item": "零食", "twd": 10000, "basis": "全程估算", "is_highlight": false}, {"item": "總預算", "twd": 166034, "basis": "不含購物、溫泉、臨時計程車", "is_highlight": true}, {"item": "每人平均", "twd": 41509, "basis": "總預算÷4人", "is_highlight": true}], "daily_confirmed": [{"date_key": "1/4", "date_label": "1/4", "lodging": "別府", "hotel_twd": 4186, "local_twd": 203, "pass_twd": 36008, "total_twd": 40397, "is_total": false}, {"date_key": "1/5", "date_label": "1/5", "lodging": "熊本①", "hotel_twd": 5087, "local_twd": 0, "pass_twd": 12417, "total_twd": 17504, "is_total": false}, {"date_key": "1/6", "date_label": "1/6", "lodging": "熊本②", "hotel_twd": 5087, "local_twd": 2587, "pass_twd": 0, "total_twd": 7674, "is_total": false}, {"date_key": "1/7", "date_label": "1/7", "lodging": "長崎①", "hotel_twd": 4219, "local_twd": 0, "pass_twd": 0, "total_twd": 4219, "is_total": false}, {"date_key": "1/8", "date_label": "1/8", "lodging": "長崎②", "hotel_twd": 4219, "local_twd": 5855, "pass_twd": 0, "total_twd": 10073, "is_total": false}, {"date_key": "1/9", "date_label": "1/9", "lodging": "福岡①", "hotel_twd": 5659, "local_twd": 0, "pass_twd": 0, "total_twd": 5659, "is_total": false}, {"date_key": "1/10", "date_label": "1/10", "lodging": "福岡②", "hotel_twd": 5659, "local_twd": 0, "pass_twd": 0, "total_twd": 5659, "is_total": false}, {"date_key": "1/11", "date_label": "1/11", "lodging": "福岡③", "hotel_twd": 5659, "local_twd": 988, "pass_twd": 0, "total_twd": 6647, "is_total": false}, {"date_key": "1/12", "date_label": "1/12", "lodging": "小倉", "hotel_twd": 5692, "local_twd": 0, "pass_twd": 0, "total_twd": 5692, "is_total": false}, {"date_key": "1/13", "date_label": "1/13", "lodging": "機上", "hotel_twd": 0, "local_twd": 0, "pass_twd": 0, "total_twd": 0, "is_total": false}, {"date_key": "total", "date_label": "合計", "lodging": "", "hotel_twd": 45464, "local_twd": 9634, "pass_twd": 48425, "total_twd": 103523, "is_total": true}], "notes": ["五日券效期1/5–1/9。由布2號及由布院之森4號已付款；現行主要 JR 時刻已核對，1/7、1/8早班、1/9及1/12仍於可訂位或出發前再核對。", "口徑：確定支出＝支出頁已付＋未付且已有金額。", "每日表：住宿按每晚實付；機票、SIM、JR Pass等一次性票證記使用首日；租車、豪斯登堡、沐浴稅記發生單日。"], "expenses": [{"section": "機票", "subtotal_twd": 34435.9, "items": [{"item": "星悅航空\n7G800｜1/4 台北 03:00 → 北九州 06:15\n7G801｜1/13 北九州 23:50 → 台北 01:30\n3人", "currency": "HKD", "orig_amount": 6174.0, "twd": 25313.4, "status": "已付", "note": ""}, {"item": "香港快運\nUO866｜1/4 香港 02:55 → 福岡 07:10\nUO695｜1/13 福岡 20:55 → 香港 23:55\n1人", "currency": "HKD", "orig_amount": 2225.0, "twd": 9122.5, "status": "已付", "note": ""}]}, {"section": "住宿", "subtotal_twd": 45464.07, "items": [{"item": "別府龜之井飯店\n1/4–1/5｜1晚｜標準四人房", "currency": "JPY", "orig_amount": 19931.0, "twd": 4185.51, "status": "已付", "note": ""}, {"item": "CANDEO HOTELS 熊本新市街\n1/5–1/7｜2晚｜豪華和洋式客房（邊間）", "currency": "JPY", "orig_amount": 48447.0, "twd": 10173.87, "status": "已付", "note": ""}, {"item": "FAV LUX NAGASAKI\n1/7–1/9｜2晚｜豪華單室套房", "currency": "HKD", "orig_amount": 2057.84, "twd": 8437.14, "status": "已付", "note": ""}, {"item": "Residence Hotel Hakata 20\n1/9–1/12｜3晚｜高級房（兩床）", "currency": "HKD", "orig_amount": 4140.49, "twd": 16976.01, "status": "已付", "note": ""}, {"item": "小倉麗嘉皇家飯店\n1/12–1/13｜1晚｜豪華房（含4人早餐）", "currency": "HKD", "orig_amount": 1388.18, "twd": 5691.54, "status": "已付", "note": ""}, {"item": "別府龜之井飯店\n沐浴稅（到店付款）", "currency": "HKD", "orig_amount": 49.56, "twd": 203.2, "status": "未付", "note": "到店付款"}]}, {"section": "交通／租車", "subtotal_twd": 15992.77, "items": [{"item": "北部九州JR五日券\nTrip.com｜4位成人", "currency": "HKD", "orig_amount": 3028.56, "twd": 12417.1, "status": "已付", "note": ""}, {"item": "Nippon Rent-A-Car 熊本站新幹線口\n1/6｜08:00取車、20:00前還車｜冬胎｜安心コース＋CDW＋ECO", "currency": "JPY", "orig_amount": 12320.0, "twd": 2587.2, "status": "已付", "note": "固定租車款；油費、停車、火口道路另付"}, {"item": "Sky Rent-A-Car 博多站分店\n1/11｜08:00取車、20:00前還車｜S級緊湊車（Fit／Swift等）｜免責補償＋安心補償Wide｜無ETC卡", "currency": "JPY", "orig_amount": 4707.0, "twd": 988.47, "status": "已付", "note": "事前線上付款；高速費、油費另付"}]}, {"section": "門票／活動", "subtotal_twd": 5854.8, "items": [{"item": "豪斯登堡1日護照\nKlook｜HKD 357／人 × 4人", "currency": "HKD", "orig_amount": 1428.0, "twd": 5854.8, "status": "已付", "note": ""}]}, {"section": "其他支出", "subtotal_twd": 1572.0, "items": [{"item": "SIM卡\n吃到飽／10天｜1張", "currency": "TWD", "orig_amount": 951.0, "twd": 951.0, "status": "已付", "note": ""}, {"item": "SIM卡\n10天｜2張", "currency": "TWD", "orig_amount": 621.0, "twd": 621.0, "status": "已付", "note": ""}]}]}};
+const STORAGE_KEY = "nkyushu_checks_v1";
+
+const ICONS = {
+  pin: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  nav: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>',
+  itinerary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  transport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/><path d="M8 18l-2 3"/><path d="M16 18l2 3"/></svg>',
+  shopping: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  budget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>'
+};
+
+const TABS = [
+  { id: "itinerary", label: "行程", icon: ICONS.itinerary },
+  { id: "transport", label: "交通", icon: ICONS.transport },
+  { id: "shopping", label: "採買", icon: ICONS.shopping },
+  { id: "budget", label: "費用住宿", icon: ICONS.budget }
+];
+
+const state = {
+  tab: "itinerary",
+  dayKey: "1/4",
+  day06Mode: "main",
+  shopFilter: "all",
+  shopQuery: "",
+  checks: loadChecks()
+};
+
+function loadChecks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveChecks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checks));
+  } catch (e) {}
+}
+
+function esc(s) {
+  if (s === null || s === undefined) return "";
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtNum(n, dec = 0) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  return Number(n).toLocaleString("zh-TW", {
+    minimumFractionDigits: dec,
+    maximumFractionDigits: dec
+  });
+}
+
+function renderPlaceChips(places) {
+  if (!places || !places.length) return "";
+  return '<div class="chip-row">' + places.map(p =>
+    `<a class="map-chip" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>${esc(p.label)}</span></a>`
+  ).join("") + "</div>";
+}
+
+function renderDirectionChip(dir) {
+  if (!dir || !dir.url) return "";
+  return `<a class="dir-chip" href="${esc(dir.url)}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(dir.label)}</span></a>`;
+}
+
+function detectInitialState() {
+  const hash = location.hash.replace(/^#/, "");
+  const params = new URLSearchParams(hash);
+  const t = params.get("tab");
+  if (t && TABS.some(x => x.id === t)) state.tab = t;
+
+  const d = params.get("day");
+  if (d && TRIP_DATA.days.some(x => x.date_key === d)) {
+    state.dayKey = d;
+  } else {
+    const now = new Date();
+    const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const match = TRIP_DATA.days.find(x => x.iso_date === iso);
+    state.dayKey = match ? match.date_key : TRIP_DATA.days[0].date_key;
+  }
+
+  if (params.get("mode") === "backup") state.day06Mode = "backup";
+}
+
+function syncHash() {
+  const p = new URLSearchParams();
+  p.set("tab", state.tab);
+  if (state.tab === "itinerary") {
+    p.set("day", state.dayKey);
+    if (state.dayKey === "1/6" && state.day06Mode === "backup") p.set("mode", "backup");
+  }
+  history.replaceState(null, "", "#" + p.toString());
+}
+
+function renderNav() {
+  document.getElementById("desktop-nav").innerHTML = TABS.map(t =>
+    `<button type="button" class="dnav-btn ${state.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}</button>`
+  ).join("");
+  document.getElementById("bottom-nav").innerHTML = TABS.map(t =>
+    `<button type="button" class="bnav-btn ${state.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.icon}<span>${t.label}</span></button>`
+  ).join("");
+  document.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.tab = btn.dataset.tab;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  });
+}
+
+function renderDayStrip() {
+  const wrap = document.getElementById("day-strip-wrap");
+  wrap.classList.toggle("hidden", state.tab !== "itinerary");
+  const strip = document.getElementById("day-strip");
+  strip.innerHTML = TRIP_DATA.days.map(d => {
+    const shortCity = d.city.split("／")[0];
+    const isActive = d.date_key === state.dayKey;
+    const cls = `day-pill ${isActive ? "active" : ""} ${d.date_key === "1/6" ? "has-backup" : ""}`;
+    return `<button type="button" class="${cls}" data-day="${esc(d.date_key)}" role="tab" aria-selected="${isActive}">
+      <span class="dp-date">${esc(d.date_key)}（${esc(d.weekday)}）</span>
+      <span class="dp-city">${esc(shortCity)}</span>
+    </button>`;
+  }).join("");
+  strip.querySelectorAll("[data-day]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.dayKey = btn.dataset.day;
+      if (state.dayKey !== "1/6") state.day06Mode = "main";
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  });
+  const activeEl = strip.querySelector(".day-pill.active");
+  if (activeEl && activeEl.scrollIntoView) {
+    activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
+function renderMeal(title, meal) {
+  if (!meal || !meal.text) return "";
+  return `<div class="meal-card">
+    <div class="meal-hd">🍽 ${esc(title)}</div>
+    <div class="tl-text">${esc(meal.text)}</div>
+    ${renderPlaceChips(meal.places)}
+  </div>`;
+}
+
+function renderSectionBlocks(label, blocks, dayKey) {
+  if (!blocks || !blocks.length) return "";
+  let html = `<div class="section-hd"><span>${esc(label)}</span></div><div class="tl-wrap">`;
+  for (const b of blocks) {
+    if (b.type === "move") {
+      html += `<div class="tl-move">
+        <div class="tl-move-line">${esc(b.text)}</div>
+        ${renderDirectionChip(b.direction)}
+      </div>`;
+    } else {
+      const showDazaifu = dayKey === "1/12" && (b.text.includes("太宰府天滿宮") || b.text.includes("已標注甜點店"));
+      html += `<div class="tl-event">
+        ${b.time ? `<div class="tl-time">${esc(b.time)}</div>` : ""}
+        <div class="tl-text">${esc(b.text)}</div>
+        ${renderPlaceChips(b.places)}
+        ${showDazaifu ? renderDazaifuBox() : ""}
+      </div>`;
+    }
+  }
+  html += "</div>";
+  return html;
+}
+
+function renderDazaifuBox() {
+  const list = TRIP_DATA.dazaifu_desserts || [];
+  if (!list.length) return "";
+  return `<div class="dazaifu-box">
+    <div class="dazaifu-title">🍓 太宰府已標註甜點／散步點（來自你的地圖清單）</div>
+    ${renderPlaceChips(list)}
+  </div>`;
+}
+
+function renderShopRow(item) {
+  const checked = !!state.checks[item.id];
+  const priceStr = item.jpy !== null ? `¥${fmtNum(item.jpy)}` : "現場確認";
+  const typeBadge = item.is_eat_now
+    ? `<span class="badge badge-warn">${esc(item.carry_type)}</span>`
+    : `<span class="badge badge-ice">${esc(item.carry_type)}</span>`;
+  const warnBadges = (item.warnings || []).map(w =>
+    `<span class="badge badge-danger">${esc(w)}</span>`
+  ).join("");
+  return `<div class="check-item ${checked ? "checked" : ""}">
+    <input type="checkbox" class="ci-box" data-check="${esc(item.id)}" ${checked ? "checked" : ""} aria-label="勾選 ${esc(item.name)}">
+    <div class="ci-body">
+      <div class="ci-top">
+        <div class="ci-name">${esc(item.name)}</div>
+        <div class="ci-price">${esc(priceStr)}</div>
+      </div>
+      <div class="ci-tags">${typeBadge}${warnBadges}</div>
+      ${item.note ? `<div class="ci-note">${esc(item.note)}</div>` : ""}
+      ${item.map_url ? `<div class="chip-row"><a class="map-chip" href="${esc(item.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>店家地圖</span></a></div>` : ""}
+    </div>
+  </div>`;
+}
+
+function renderSakurajimaBackup() {
+  const bk = TRIP_DATA.sakurajima_backup;
+  let html = `<div class="card" style="background:#FFFBEB;border-color:#FDE68A;">
+    <div class="card-title" style="color:#92400E;">🌋 ${esc(bk.title)}</div>
+    <div class="muted" style="color:#78350F;">${esc(bk.subtitle)}</div>
+  </div>`;
+
+  html += `<details class="box" open><summary>A｜決策樹（當天 07:00 判定）</summary><div class="box-body">`;
+  for (const d of bk.decisions) {
+    html += `<div class="tr-card">
+      <div class="tr-route">${esc(d.scenario)}</div>
+      <div class="tr-meta"><div><strong>依據：</strong>${esc(d.criteria)}</div><div><strong>行動：</strong>${esc(d.action)}</div></div>
+    </div>`;
+  }
+  html += `</div></details>`;
+
+  html += `<div class="section-hd"><span>B｜時間表（先午餐、後環島）</span></div><div class="tl-wrap">`;
+  for (const row of bk.timeline) {
+    html += `<div class="tl-event">
+      ${row.time ? `<div class="tl-time">${esc(row.time)}</div>` : ""}
+      <div class="tl-text"><strong>${esc(row.activity)}</strong>${row.transport_cost ? `\n交通／費用：${esc(row.transport_cost)}` : ""}${row.note ? `\n備註：${esc(row.note)}` : ""}</div>
+      ${renderPlaceChips(row.places)}
+      ${row.direction ? `<div class="chip-row">${renderDirectionChip(row.direction)}</div>` : ""}
+    </div>`;
+  }
+  html += `</div>`;
+
+  html += `<details class="box"><summary>C｜櫻島渡輪重點</summary><div class="box-body"><table class="kv-table"><tbody>`;
+  for (const f of bk.ferry) {
+    html += `<tr><th style="width:76px;">${esc(f.item)}</th><td>${esc(f.detail)}</td></tr>`;
+  }
+  html += `</tbody></table></div></details>`;
+
+  html += `<details class="box"><summary>D｜費用估算（JPY，不連動總覽預算）</summary><div class="box-body"><table class="kv-table"><thead><tr><th>項目</th><th class="num">JPY</th><th>說明</th></tr></thead><tbody>`;
+  for (const c of bk.costs) {
+    html += `<tr class="${c.is_total ? "total-row" : ""}"><td>${esc(c.item)}</td><td class="num">¥${fmtNum(c.jpy)}</td><td>${esc(c.note)}</td></tr>`;
+  }
+  html += `</tbody></table></div></details>`;
+
+  html += `<details class="box"><summary>E｜櫻島景點要點</summary><div class="box-body">`;
+  for (const s of bk.spots) {
+    html += `<div class="tr-card">
+      <div class="tr-head"><div class="tr-route">${esc(s.name)}</div></div>
+      <div class="tr-meta"><div>${esc(s.highlight)}</div><div class="muted">${esc(s.open_fee)}</div></div>
+      ${s.map_url ? `<div class="chip-row"><a class="map-chip" href="${esc(s.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>地圖</span></a></div>` : ""}
+    </div>`;
+  }
+  html += `</div></details>`;
+
+  html += `<details class="box"><summary>F｜黑豚豬排候選（Tabelog）</summary><div class="box-body">`;
+  for (const t of bk.tonkatsu) {
+    const bdg = t.excluded ? '<span class="badge badge-danger">排除</span>' : `<span class="badge badge-ok">★ ${esc(t.rating)}（${fmtNum(t.reviews)}則）</span>`;
+    html += `<div class="tr-card">
+      <div class="tr-head"><div class="tr-route">${esc(t.name)}</div>${bdg}</div>
+      <div class="muted">${esc(t.note)}</div>
+      ${t.map_url ? `<div class="chip-row"><a class="map-chip" href="${esc(t.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>地圖</span></a></div>` : ""}
+    </div>`;
+  }
+  html += `</div></details>`;
+
+  html += `<details class="box" open><summary>G｜出發前檢查清單（可打勾）</summary><div class="box-body">`;
+  for (const ck of bk.checklist) {
+    const isChecked = !!state.checks[ck.id];
+    html += `<div class="check-item ${isChecked ? "checked" : ""}">
+      <input type="checkbox" class="ci-box" data-check="${esc(ck.id)}" ${isChecked ? "checked" : ""}>
+      <div class="ci-body">
+        <div class="ci-top"><div class="ci-name">${esc(ck.item)}</div><span class="badge badge-ice">${esc(ck.timing)}</span></div>
+        <div class="ci-note">${esc(ck.detail)}</div>
+      </div>
+    </div>`;
+  }
+  html += `</div></details>`;
+
+  html += `<details class="box" open><summary>H｜安全與實戰提醒</summary><div class="box-body"><ul class="note-list">` +
+    bk.safety.map(s => `<li>${esc(s)}</li>`).join("") + `</ul></div></details>`;
+
+  return html;
+}
+
+function renderItinerary() {
+  const container = document.getElementById("view-itinerary");
+  const day = TRIP_DATA.days.find(d => d.date_key === state.dayKey) || TRIP_DATA.days[0];
+  let html = "";
+
+  if (day.date_key === "1/6") {
+    html += `<div class="mode-toggle">
+      <button type="button" class="mode-btn ${state.day06Mode === "main" ? "active" : ""}" data-d6="main">🏔 阿蘇自駕（主案）</button>
+      <button type="button" class="mode-btn backup ${state.day06Mode === "backup" ? "active" : ""}" data-d6="backup">🌋 鹿兒島＋櫻島（備案）</button>
+    </div>`;
+  }
+
+  if (day.date_key === "1/6" && state.day06Mode === "backup") {
+    html += renderSakurajimaBackup();
+    container.innerHTML = html;
+    bindItineraryEvents(container);
+    return;
+  }
+
+  const hotelHtml = day.hotel
+    ? `<div>${esc(day.hotel.name)} <span class="badge badge-ok">${esc(day.hotel.status)}</span></div>
+       <div style="font-size:12px;color:#E2E8F0;margin-top:2px;">${esc(day.hotel.room_note)}</div>
+       ${day.hotel.map_url ? `<a class="hero-map" href="${esc(day.hotel.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>飯店導航</span></a>` : ""}`
+    : `<div>${esc(day.lodging_short || "無")}</div>`;
+
+  html += `<div class="card day-hero">
+    <div class="day-hero-top">
+      <div>
+        <h1>${esc(day.date_label)}</h1>
+        <div class="day-hero-city">📍 ${esc(day.city)}</div>
+      </div>
+      <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">Day ${TRIP_DATA.days.indexOf(day) + 1} / ${TRIP_DATA.days.length}</span>
+    </div>
+    <div class="day-meta-grid">
+      <div class="day-meta-box"><strong>🏨 今晚住宿</strong>${hotelHtml}</div>
+      <div class="day-meta-box"><strong>🧳 行李安排</strong><div style="white-space:pre-line;">${esc(day.luggage || "—")}</div></div>
+    </div>
+  </div>`;
+
+  if (day.notes && day.notes.length) {
+    html += `<details class="box"><summary>⚠️ 預約與當日注意事項（${day.notes.length} 則）</summary><div class="box-body">
+      <ul class="note-list">${day.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+    </div></details>`;
+  }
+
+  html += renderMeal("早餐", day.meals.breakfast);
+  html += renderSectionBlocks("上午行程", day.sections.morning, day.date_key);
+  html += renderMeal("午餐", day.meals.lunch);
+  html += renderSectionBlocks("下午行程", day.sections.afternoon, day.date_key);
+  html += renderMeal("晚餐", day.meals.dinner);
+  html += renderSectionBlocks("晚上行程", day.sections.evening, day.date_key);
+
+  // Day-linked Shopping Drawer
+  const dayShopGroup = TRIP_DATA.shopping.groups.find(g => g.date_key === day.date_key);
+  if (dayShopGroup && dayShopGroup.items.length) {
+    const doneCnt = dayShopGroup.items.filter(i => state.checks[i.id]).length;
+    html += `<details class="box"><summary>🛍 當日伴手禮與小吃（已買 ${doneCnt}/${dayShopGroup.items.length}）</summary><div class="box-body">
+      ${dayShopGroup.items.map(renderShopRow).join("")}
+    </div></details>`;
+  }
+
+  // Day-linked Transport Drawer
+  const dayJr = TRIP_DATA.transport.jr_tickets.filter(t => t.date_key === day.date_key);
+  const dayOther = TRIP_DATA.transport.other_by_day.find(g => g.date_key === day.date_key);
+  const trCount = dayJr.length + (dayOther ? dayOther.items.length : 0);
+  if (trCount > 0) {
+    html += `<details class="box"><summary>🚆 當日交通與寄物重點（${trCount} 筆）</summary><div class="box-body">`;
+    for (const t of dayJr) {
+      html += `<div class="tr-card">
+        <div class="tr-head"><div class="tr-route">${esc(t.date_route)}</div>${statusBadge(t.status)}</div>
+        <div class="tr-meta">
+          <div><strong>列車／方式：</strong>${esc(t.train)}（${esc(t.seat)}｜${esc(t.pass_pay)}）</div>
+          <div><strong>時間／辦理：</strong>${esc(t.timing)}</div>
+          ${t.luggage ? `<div><strong>行李：</strong>${esc(t.luggage)}</div>` : ""}
+        </div>
+      </div>`;
+    }
+    if (dayOther) {
+      for (const o of dayOther.items) {
+        if (!o.adopted_jpy && !o.single_jpy) continue;
+        html += `<div class="tr-card">
+          <div class="tr-head"><div class="tr-route">${esc(o.item)}</div><span class="badge badge-ice">¥${fmtNum(o.adopted_jpy)}</span></div>
+          ${o.note ? `<div class="muted">${esc(o.note)}</div>` : ""}
+        </div>`;
+      }
+    }
+    html += `</div></details>`;
+  }
+
+  container.innerHTML = html;
+  bindItineraryEvents(container);
+}
+
+function bindItineraryEvents(container) {
+  container.querySelectorAll("[data-d6]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.day06Mode = btn.dataset.d6;
+      renderAll();
+    });
+  });
+  bindCheckboxes(container);
+}
+
+function statusBadge(text) {
+  const s = String(text || "");
+  if (s.includes("已訂") || s.includes("已付") || s.includes("已核對") || s.includes("已採用")) {
+    return `<span class="badge badge-ok">${esc(s)}</span>`;
+  }
+  if (s.includes("別府站") || s.includes("待查") || s.includes("未付") || s.includes("覆核")) {
+    return `<span class="badge badge-warn">${esc(s)}</span>`;
+  }
+  return `<span class="badge badge-gray">${esc(s || "—")}</span>`;
+}
+
+function renderTransport() {
+  const tr = TRIP_DATA.transport;
+  let html = "";
+
+  html += `<div class="section-hd"><span>✈️ 航班與租車快查</span></div><div class="grid-2">`;
+  for (const f of tr.flights) {
+    html += `<div class="card">
+      <div class="card-title"><span>✈️ ${esc(f.airline)}</span>${statusBadge(f.status)}</div>
+      <div class="tl-text" style="font-size:13.5px;">${esc(f.details)}</div>
+    </div>`;
+  }
+  for (const r of tr.rentals) {
+    html += `<div class="card">
+      <div class="card-title"><span>🚗 ${esc(r.name)}</span>${statusBadge(r.status)}</div>
+      <div class="tl-text" style="font-size:13.5px;">${esc(r.details)}</div>
+      ${r.note ? `<div class="muted" style="margin-top:4px;">${esc(r.note)}</div>` : ""}
+      ${r.map_url ? `<div class="chip-row"><a class="map-chip" href="${esc(r.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>租車行地圖</span></a></div>` : ""}
+    </div>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="card">
+    <div class="card-title"><span>🎫 JR 五日券與 1/4 別府站窗口待辦</span><span class="badge badge-ok">省 ¥${fmtNum(tr.totals.saved_jpy)}</span></div>
+    <table class="kv-table"><tbody>`;
+  for (const b of tr.booking) {
+    html += `<tr><th style="width:125px;">${esc(b.label)}</th><td>${esc(b.value)}</td></tr>`;
+  }
+  html += `</tbody></table></div>`;
+
+  html += `<div class="section-hd"><span>🚆 全程車票與劃位清單（${tr.jr_tickets.length} 段）</span></div>`;
+  for (const t of tr.jr_tickets) {
+    html += `<div class="tr-card">
+      <div class="tr-head"><div class="tr-route">${esc(t.date_route)}</div>${statusBadge(t.pass_pay)}</div>
+      <div class="tr-meta">
+        <div><strong>列車：</strong>${esc(t.train)}｜<strong>座位：</strong>${esc(t.seat)}${Number(t.quota) > 0 ? ` <span class="badge badge-ice">占免費指定席 ${t.quota} 次</span>` : ""}</div>
+        <div><strong>辦理／班次：</strong>${esc(t.timing)}</div>
+        <div><strong>行李：</strong>${esc(t.luggage)}</div>
+        <div><strong>狀態：</strong>${esc(t.status)}</div>
+      </div>
+    </div>`;
+  }
+
+  html += `<details class="box"><summary>🧳 行李寄放與 JR PASS 以外交通明細</summary><div class="box-body">`;
+  for (const g of tr.other_by_day) {
+    html += `<div class="section-hd" style="margin-top:8px;"><span>${esc(g.date_label)}</span></div>`;
+    for (const o of g.items) {
+      if (!o.adopted_jpy && !o.single_jpy) continue;
+      html += `<div class="tr-card">
+        <div class="tr-head"><div class="tr-route">${esc(o.item)}</div><span class="badge badge-ice">¥${fmtNum(o.adopted_jpy)}</span></div>
+        <div class="muted">${esc(o.note)}</div>
+      </div>`;
+    }
+  }
+  if (tr.luggage_storage.length) {
+    html += `<div class="section-hd" style="margin-top:8px;"><span>行李寄放</span></div>`;
+    for (const l of tr.luggage_storage) {
+      html += `<div class="tr-card">
+        <div class="tr-head"><div class="tr-route">${esc(l.item)}</div><span class="badge badge-ice">¥${fmtNum(l.adopted_jpy)}</span></div>
+        <div class="muted">${esc(l.note)}</div>
+      </div>`;
+    }
+  }
+  html += `</div></details>`;
+
+  html += `<details class="box"><summary>💰 單買 vs JR 五日券費用比較（省 ¥${fmtNum(tr.totals.saved_jpy)}）</summary><div class="box-body">
+    <table class="kv-table"><thead><tr><th>項目</th><th class="num">單買 JPY</th><th class="num">採用 JPY</th></tr></thead><tbody>`;
+  for (const c of [...tr.jr_pass_covered, ...tr.jr_pass_addons]) {
+    html += `<tr><td>${esc(c.item)}<div class="muted">${esc(c.coverage)}</div></td><td class="num">¥${fmtNum(c.single_jpy)}</td><td class="num">¥${fmtNum(c.adopted_jpy)}</td></tr>`;
+  }
+  html += `<tr class="total-row"><td>全程合計（約 NT$${fmtNum(tr.totals.adopted_twd)}）</td><td class="num">¥${fmtNum(tr.totals.single_jpy)}</td><td class="num">¥${fmtNum(tr.totals.adopted_jpy)}</td></tr>`;
+  html += `</tbody></table></div></details>`;
+
+  document.getElementById("view-transport").innerHTML = html;
+}
+
+function renderShopping() {
+  const shop = TRIP_DATA.shopping;
+  const allItems = shop.groups.flatMap(g => g.items);
+  const boughtItems = allItems.filter(i => state.checks[i.id]);
+  const boughtJpy = boughtItems.reduce((s, i) => s + (i.jpy || 0), 0);
+  const rate = TRIP_DATA.meta.jpy_rate || 0.21;
+
+  const filters = [
+    { id: "all", label: `全部 (${allItems.length})` },
+    { id: "todo", label: `待買 (${allItems.length - boughtItems.length})` },
+    { id: "done", label: `已買 (${boughtItems.length})` },
+    { id: "carry", label: "帶回台灣" },
+    { id: "eat", label: "日本現吃" },
+    { id: "supermarket", label: "超市採買" }
+  ];
+
+  let html = `<div class="card">
+    <div class="card-title">
+      <span>🛍 伴手禮與超市採買</span>
+      <button type="button" class="reset-btn" id="btn-reset-shop">重設勾選</button>
+    </div>
+    <div class="shop-stats">
+      <div class="stat-box"><div class="stat-label">已買進度</div><div class="stat-val">${boughtItems.length} / ${allItems.length}</div><div class="stat-sub">本機瀏覽器自動保存</div></div>
+      <div class="stat-box"><div class="stat-label">已買金額</div><div class="stat-val">¥${fmtNum(boughtJpy)}</div><div class="stat-sub">約 NT$${fmtNum(Math.round(boughtJpy * rate))}</div></div>
+      <div class="stat-box"><div class="stat-label">清單參考總計</div><div class="stat-val">¥${fmtNum(shop.total_jpy)}</div><div class="stat-sub">約 NT$${fmtNum(shop.total_twd)}</div></div>
+      <div class="stat-box"><div class="stat-label">尚未購參考額</div><div class="stat-val">¥${fmtNum(Math.max(0, shop.total_jpy - boughtJpy))}</div><div class="stat-sub">不含現場定價品項</div></div>
+    </div>
+    <input type="search" class="search-input" id="shop-search" placeholder="搜尋店名、品項、關鍵字（如 草莓、明太子、超市）..." value="${esc(state.shopQuery)}">
+    <div class="filter-bar">${filters.map(f =>
+      `<button type="button" class="f-pill ${state.shopFilter === f.id ? "active" : ""}" data-sf="${f.id}">${esc(f.label)}</button>`
+    ).join("")}</div>
+  </div>`;
+
+  const q = state.shopQuery.trim().toLowerCase();
+  let matchedTotal = 0;
+
+  for (const g of shop.groups) {
+    const items = g.items.filter(item => {
+      if (state.shopFilter === "todo" && state.checks[item.id]) return false;
+      if (state.shopFilter === "done" && !state.checks[item.id]) return false;
+      if (state.shopFilter === "carry" && !item.is_carry) return false;
+      if (state.shopFilter === "eat" && !item.is_eat_now) return false;
+      if (state.shopFilter === "supermarket" && !item.is_supermarket) return false;
+      if (q && !(item.name + " " + item.note + " " + g.label).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (!items.length) continue;
+    matchedTotal += items.length;
+    html += `<div class="section-hd"><span>${esc(g.label)}</span><span>${items.length} 項</span></div>`;
+    html += items.map(renderShopRow).join("");
+  }
+
+  if (!matchedTotal) {
+    html += `<div class="card muted" style="text-align:center;padding:24px;">沒有符合條件的採買項目</div>`;
+  }
+
+  const container = document.getElementById("view-shopping");
+  container.innerHTML = html;
+
+  container.querySelectorAll("[data-sf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.shopFilter = btn.dataset.sf;
+      renderShopping();
+    });
+  });
+  const searchEl = document.getElementById("shop-search");
+  if (searchEl) {
+    searchEl.addEventListener("input", e => {
+      state.shopQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      renderShopping();
+      const el2 = document.getElementById("shop-search");
+      if (el2) { el2.focus(); el2.setSelectionRange(pos, pos); }
+    });
+  }
+  const resetBtn = document.getElementById("btn-reset-shop");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      if (confirm("確定要清除所有已勾選的採買紀錄嗎？")) {
+        for (const item of allItems) delete state.checks[item.id];
+        saveChecks();
+        renderShopping();
+      }
+    });
+  }
+  bindCheckboxes(container);
+}
+
+function renderBudget() {
+  const b = TRIP_DATA.budget;
+  const k = b.kpis;
+  let html = "";
+
+  html += `<div class="kpi-grid">
+    <div class="kpi-card hl"><div class="kpi-label">總預算（4人）</div><div class="kpi-val">NT$${fmtNum(k.total_budget_twd)}</div><div class="kpi-sub">每人約 NT$${fmtNum(k.per_person_budget_twd)}</div></div>
+    <div class="kpi-card"><div class="kpi-label">確定支出合計</div><div class="kpi-val">NT$${fmtNum(k.confirmed_total_twd)}</div><div class="kpi-sub">每人約 NT$${fmtNum(k.confirmed_per_person_twd)}</div></div>
+    <div class="kpi-card"><div class="kpi-label">已付確定支出</div><div class="kpi-val">NT$${fmtNum(k.paid_twd)}</div><div class="kpi-sub">含機票、住宿、票券、SIM</div></div>
+    <div class="kpi-card"><div class="kpi-label">待付（已確定）</div><div class="kpi-val">NT$${fmtNum(k.unpaid_confirmed_twd)}</div><div class="kpi-sub">${esc(k.unpaid_detail)}</div></div>
+  </div>`;
+
+  html += `<div class="section-hd"><span>🏨 住宿總覽（9 晚｜5 間飯店）</span><span>實付 NT$${fmtNum(b.hotel_totals.actual_twd)}</span></div><div class="grid-2">`;
+  for (const h of b.hotels) {
+    html += `<div class="card">
+      <div class="card-title"><span>${esc(h.name)}</span>${statusBadge(h.status)}</div>
+      <div class="tr-meta">
+        <div><strong>日期：</strong>${esc(h.checkin)} – ${esc(h.checkout)}（${h.nights} 晚｜${esc(h.city)}・${esc(h.area)}）</div>
+        <div><strong>實付：</strong>NT$${fmtNum(h.actual_twd)}（預算 NT$${fmtNum(h.budget_subtotal)}）</div>
+        ${h.note ? `<div class="muted">${esc(h.note)}</div>` : ""}
+      </div>
+      ${h.map_url ? `<div class="chip-row"><a class="map-chip" href="${esc(h.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>飯店 Google Maps</span></a></div>` : ""}
+    </div>`;
+  }
+  html += `</div>`;
+
+  html += `<details class="box"><summary>📊 完整預算構成（4人合計 NT$${fmtNum(k.total_budget_twd)}）</summary><div class="box-body">
+    <table class="kv-table"><thead><tr><th>項目</th><th class="num">金額 (TWD)</th><th>計算基礎</th></tr></thead><tbody>`;
+  for (const row of b.full_budget) {
+    html += `<tr class="${row.is_highlight ? "total-row" : ""}"><td>${esc(row.item)}</td><td class="num">${fmtNum(row.twd)}</td><td class="muted">${esc(row.basis)}</td></tr>`;
+  }
+  html += `</tbody></table></div></details>`;
+
+  html += `<details class="box"><summary>📅 每日確定支出拆分（1/4–1/13）</summary><div class="box-body">
+    <table class="kv-table"><thead><tr><th>日期</th><th>住宿地</th><th class="num">住宿</th><th class="num">當地／票證</th><th class="num">當日合計</th></tr></thead><tbody>`;
+  for (const d of b.daily_confirmed) {
+    const other = (d.local_twd || 0) + (d.pass_twd || 0);
+    html += `<tr class="${d.is_total ? "total-row" : ""}"><td>${esc(d.date_label)}</td><td>${esc(d.lodging)}</td><td class="num">${fmtNum(d.hotel_twd)}</td><td class="num">${other ? fmtNum(other) : "—"}</td><td class="num">${fmtNum(d.total_twd)}</td></tr>`;
+  }
+  html += `</tbody></table></div></details>`;
+
+  html += `<details class="box"><summary>🧾 已付／待付明細（公開脫敏版）</summary><div class="box-body">`;
+  for (const sec of b.expenses) {
+    html += `<div class="section-hd" style="margin-top:8px;"><span>${esc(sec.section)}</span><span>小計 NT$${fmtNum(sec.subtotal_twd)}</span></div>`;
+    for (const it of sec.items) {
+      html += `<div class="tr-card">
+        <div class="tr-head"><div class="tr-route" style="white-space:pre-line;">${esc(it.item)}</div>${statusBadge(it.status)}</div>
+        <div class="tr-meta">
+          <div>${it.orig_amount ? `${esc(it.currency)} ${fmtNum(it.orig_amount, 2)} → ` : ""}<strong>NT$${fmtNum(it.twd, 2)}</strong></div>
+          ${it.note ? `<div class="muted">${esc(it.note)}</div>` : ""}
+        </div>
+      </div>`;
+    }
+  }
+  html += `</div></details>`;
+
+  if (b.notes && b.notes.length) {
+    html += `<div class="card"><div class="card-title">📝 備註</div><ul class="note-list">` +
+      b.notes.map(n => `<li>${esc(n)}</li>`).join("") + `</ul></div>`;
+  }
+
+  document.getElementById("view-budget").innerHTML = html;
+}
+
+function bindCheckboxes(root) {
+  root.querySelectorAll("[data-check]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const id = cb.dataset.check;
+      if (cb.checked) state.checks[id] = true;
+      else delete state.checks[id];
+      saveChecks();
+      if (state.tab === "shopping") renderShopping();
+      else if (state.tab === "itinerary") renderItinerary();
+    });
+  });
+}
+
+function renderAll() {
+  syncHash();
+  renderNav();
+  renderDayStrip();
+  document.getElementById("view-itinerary").classList.toggle("hidden", state.tab !== "itinerary");
+  document.getElementById("view-transport").classList.toggle("hidden", state.tab !== "transport");
+  document.getElementById("view-shopping").classList.toggle("hidden", state.tab !== "shopping");
+  document.getElementById("view-budget").classList.toggle("hidden", state.tab !== "budget");
+
+  if (state.tab === "itinerary") renderItinerary();
+  else if (state.tab === "transport") renderTransport();
+  else if (state.tab === "shopping") renderShopping();
+  else if (state.tab === "budget") renderBudget();
+}
+
+function init() {
+  document.getElementById("hdr-title").textContent = TRIP_DATA.meta.title;
+  document.getElementById("hdr-sub").textContent = TRIP_DATA.meta.subtitle;
+  document.getElementById("hdr-map-list").href = TRIP_DATA.meta.list_url;
+  document.getElementById("footer-meta").textContent = `資料來源：北九州10天9夜_四人版.xlsx｜最後同步：${TRIP_DATA.meta.generated_at}`;
+
+  document.getElementById("btn-backup-jump").addEventListener("click", () => {
+    state.tab = "itinerary";
+    state.dayKey = "1/6";
+    state.day06Mode = "backup";
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  detectInitialState();
+  renderAll();
+}
+
+init();
+</script>
+</body>
+</html>
