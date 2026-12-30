@@ -1088,7 +1088,7 @@ const BEPPU_DAY1_STOPS = [
 const beppuMapState = {
   map: null,
   tileLayer: null,
-  tileStyle: "voyager",
+  tileStyle: "gsi",
   markers: [],
   baseLine: null,
   activeLine: null,
@@ -1164,14 +1164,17 @@ function applyBeppuTileLayer() {
   if (beppuMapState.tileLayer) {
     beppuMapState.map.removeLayer(beppuMapState.tileLayer);
   }
-  const url = beppuMapState.tileStyle === "positron"
-    ? "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-  beppuMapState.tileLayer = window.L.tileLayer(url, {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
-    subdomains: "abcd",
-    maxZoom: 19,
-  }).addTo(beppuMapState.map);
+  if (beppuMapState.tileStyle === "osm") {
+    beppuMapState.tileLayer = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(beppuMapState.map);
+  } else {
+    beppuMapState.tileLayer = window.L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
+      maxZoom: 18,
+    }).addTo(beppuMapState.map);
+  }
 }
 
 function fitBeppuView(scope) {
@@ -1289,7 +1292,7 @@ function renderBeppuMapCard() {
       <div class="bmap-top-actions">
         <button type="button" class="bmap-btn" id="bmap-view-city" title="聚焦別府市區 11 站">別府市區</button>
         <button type="button" class="bmap-btn" id="bmap-view-all" title="顯示含北九州機場全路線">全路線</button>
-        <button type="button" class="bmap-btn" id="bmap-style-btn" title="切換 CartoDB 底圖風格">${beppuMapState.tileStyle === "voyager" ? "底圖：Voyager" : "底圖：Positron"}</button>
+        <button type="button" class="bmap-btn" id="bmap-style-btn" title="切換底圖風格">${beppuMapState.tileStyle === "gsi" ? "底圖：日本淡色" : "底圖：OSM 街景"}</button>
         <button type="button" class="bmap-btn" id="bmap-toggle-btn">${beppuMapState.expanded ? "收合地圖" : "展開地圖"}</button>
       </div>
     </div>
@@ -1411,9 +1414,9 @@ function initBeppuMap() {
   const styleBtn = document.getElementById("bmap-style-btn");
   if (styleBtn) {
     styleBtn.addEventListener("click", () => {
-      beppuMapState.tileStyle = beppuMapState.tileStyle === "voyager" ? "positron" : "voyager";
+      beppuMapState.tileStyle = beppuMapState.tileStyle === "gsi" ? "osm" : "gsi";
       applyBeppuTileLayer();
-      styleBtn.textContent = beppuMapState.tileStyle === "voyager" ? "底圖：Voyager" : "底圖：Positron";
+      styleBtn.textContent = beppuMapState.tileStyle === "gsi" ? "底圖：日本淡色" : "底圖：OSM 街景";
     });
   }
 
