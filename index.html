@@ -1305,6 +1305,62 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   color: #fff;
 }
 
+/* Calendar (.ics) Export Button & Toast */
+.day-hero-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ics-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background .15s, transform .12s;
+}
+.ics-btn:hover { background: rgba(255, 255, 255, 0.28); }
+.ics-btn:active { transform: scale(0.96); }
+.ics-btn.warm {
+  border-color: #F59E0B;
+  background: #FEF3C7;
+  color: #92400E;
+}
+.ics-btn.warm:hover { background: #FDE68A; }
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tab-h) + 20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(16px);
+  z-index: 95;
+  background: #0F2542;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(15, 37, 66, 0.35);
+  max-width: calc(100vw - 28px);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.app-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 @media (min-width: 768px) {
   .day-meta-grid { grid-template-columns: repeat(2, 1fr); }
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -1372,6 +1428,8 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
           <span class="hdr-menu-label-desktop">更多 ▾</span>
         </button>
         <div class="hdr-dropdown" id="hdr-dropdown" role="menu">
+          <button type="button" class="hdr-dd-item" id="btn-dd-ics-day" role="menuitem">📅 匯出當日提醒至行事曆 (.ics)</button>
+          <button type="button" class="hdr-dd-item" id="btn-dd-ics-all" role="menuitem">🗓 匯出全部 10 天行事曆 (.ics)</button>
           <button type="button" class="hdr-dd-item" id="btn-backup-jump" role="menuitem">🌋 1/6 鹿兒島＋櫻島備案</button>
           <a class="hdr-dd-item" id="hdr-map-list" href="#" target="_blank" rel="noopener noreferrer" role="menuitem">📍 Google 地圖清單 ↗</a>
           <a class="hdr-dd-item" id="hdr-sheet-link" href="https://docs.google.com/spreadsheets/d/1vZ51kpLsy-6Nb6duNC-lC9xWXqZXECefRz-JHNqmGV4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" role="menuitem">📊 Google 試算表 ↗</a>
@@ -1394,6 +1452,7 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   <div class="footer-meta" id="footer-meta"></div>
 </main>
 
+<div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
 <button type="button" class="mobile-map-fab hidden" id="mobile-map-fab" aria-label="切換地圖與列表檢視">🗺 地圖</button>
 <nav class="bottom-nav" id="bottom-nav" aria-label="手機主分頁"></nav>
 
@@ -2673,6 +2732,291 @@ function fmtNum(n, dec = 0) {
   });
 }
 
+/* ===== iCalendar (.ics) 行程提醒匯出（Asia/Tokyo, VALARM -15m） ===== */
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("app-toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
+}
+
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+
+function addDaysIso(isoDate, deltaDays) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  return `${dt.getUTCFullYear()}${pad2(dt.getUTCMonth() + 1)}${pad2(dt.getUTCDate())}`;
+}
+
+function parseTimeRange(str, defaultDurMin = 35) {
+  if (!str) return null;
+  const s = String(str);
+  const rangeMatch = s.match(/(\d{1,2}):(\d{2})\s*(?:[–—~～→\-]|->)\s*(\d{1,2}):(\d{2})/);
+  if (rangeMatch) {
+    const sh = Number(rangeMatch[1]), sm = Number(rangeMatch[2]);
+    const eh = Number(rangeMatch[3]), em = Number(rangeMatch[4]);
+    if (sh <= 23 && sm <= 59 && eh <= 23 && em <= 59) {
+      const startMin = sh * 60 + sm;
+      const endMin = eh * 60 + em;
+      return { sh, sm, eh, em, nextDay: endMin <= startMin };
+    }
+  }
+  const singleMatch = s.match(/(\d{1,2}):(\d{2})/);
+  if (singleMatch) {
+    const sh = Number(singleMatch[1]), sm = Number(singleMatch[2]);
+    if (sh <= 23 && sm <= 59) {
+      const total = sh * 60 + sm + defaultDurMin;
+      const nextDay = total >= 1440;
+      const mod = total % 1440;
+      return { sh, sm, eh: Math.floor(mod / 60), em: mod % 60, nextDay };
+    }
+  }
+  return null;
+}
+
+function extractDayCalendarEvents(day) {
+  if (!day || !day.iso_date) return [];
+  const events = [];
+  const seen = new Set();
+  const iso = day.iso_date;
+
+  for (const sec of ["morning", "afternoon", "evening"]) {
+    const blocks = (day.sections && day.sections[sec]) || [];
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (b.type === "move") {
+        const tr = parseTimeRange(b.text, 30);
+        if (!tr) continue;
+        const clean = formatCompactMoveText(b.text);
+        const modePart = clean.split(" · ")[0] || clean;
+        const nextEv = blocks[i + 1] && blocks[i + 1].type === "event" ? blocks[i + 1] : null;
+        const destLabel = nextEv && nextEv.places && nextEv.places.length
+          ? nextEv.places[0].label
+          : (nextEv ? String(nextEv.text || "").split("\n")[0].trim() : "");
+        const summary = destLabel ? `🚌 ${modePart}（→ ${destLabel}）` : `🚌 ${modePart}`;
+        const key = `${iso}-${tr.sh}:${tr.sm}-${summary}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        const descLines = [`交通移動：${clean}`];
+        if (b.direction && b.direction.url) {
+          descLines.push(`路線導航：${b.direction.url}`);
+        }
+        if (nextEv && nextEv.places && nextEv.places.length) {
+          nextEv.places.forEach(p => {
+            if (p.url) descLines.push(`目的地 Google 地圖（${p.label}）：${p.url}`);
+          });
+        }
+        events.push({
+          iso,
+          tr,
+          summary,
+          location: destLabel || day.city,
+          description: descLines.join("\n"),
+        });
+      } else {
+        const hasTimeField = !!(b.time && /\d{1,2}:\d{2}/.test(b.time));
+        const timeSource = hasTimeField ? b.time : b.text;
+        const tr = parseTimeRange(timeSource, 45);
+        if (!tr) continue;
+
+        const lines = String(b.text || "").split("\n").map(x => x.trim()).filter(Boolean);
+        const title = lines[0] || (b.places && b.places[0] ? b.places[0].label : "行程");
+        const key = `${iso}-${tr.sh}:${tr.sm}-${title}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        const loc = b.places && b.places.length ? b.places.map(p => p.label).join(" / ") : day.city;
+        const descLines = [`行程內容：${String(b.text || "").trim()}`];
+        if (i > 0 && blocks[i - 1].type === "move") {
+          descLines.push(`前段交通：${formatCompactMoveText(blocks[i - 1].text)}`);
+        }
+        if (b.places && b.places.length) {
+          b.places.forEach(p => {
+            if (p.url) descLines.push(`Google 地圖（${p.label}）：${p.url}`);
+          });
+        }
+        events.push({
+          iso,
+          tr,
+          summary: title,
+          location: loc,
+          description: descLines.join("\n"),
+        });
+      }
+    }
+  }
+  return events;
+}
+
+function extractBackupCalendarEvents() {
+  const bk = TRIP_DATA.sakurajima_backup;
+  if (!bk || !bk.timeline) return [];
+  const iso = "2027-01-06";
+  const events = [];
+  for (const row of bk.timeline) {
+    const tr = parseTimeRange(row.time, 30);
+    if (!tr) continue;
+    const loc = row.places && row.places.length ? row.places.map(p => p.label).join(" / ") : "鹿兒島・櫻島";
+    const descLines = [`行程：${row.activity}`];
+    if (row.transport_cost) descLines.push(`交通／費用：${row.transport_cost}`);
+    if (row.note) descLines.push(`備註：${row.note}`);
+    if (row.direction && row.direction.url) descLines.push(`自駕導航：${row.direction.url}`);
+    if (row.places && row.places.length) {
+      row.places.forEach(p => {
+        if (p.url) descLines.push(`Google 地圖（${p.label}）：${p.url}`);
+      });
+    }
+    events.push({
+      iso,
+      tr,
+      summary: `🌋 ${row.activity}`,
+      location: loc,
+      description: descLines.join("\n"),
+    });
+  }
+  return events;
+}
+
+function escapeIcsText(text) {
+  return String(text || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\n/g, "\\n");
+}
+
+function foldIcsLine(line) {
+  const encoder = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+  if (!encoder) return line;
+  const out = [];
+  let cur = "";
+  let curBytes = 0;
+  for (const ch of line) {
+    const b = encoder.encode(ch).length;
+    const limit = out.length === 0 ? 75 : 74;
+    if (curBytes + b > limit) {
+      out.push(cur);
+      cur = ch;
+      curBytes = b;
+    } else {
+      cur += ch;
+      curBytes += b;
+    }
+  }
+  if (cur) out.push(cur);
+  return out.join("\r\n ");
+}
+
+function buildIcsContent(calName, events) {
+  const now = new Date();
+  const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
+
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Kyushu Trip//Itinerary Reminder//ZH",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:${escapeIcsText(calName)}`,
+    "X-WR-TIMEZONE:Asia/Tokyo",
+    "BEGIN:VTIMEZONE",
+    "TZID:Asia/Tokyo",
+    "X-LIC-LOCATION:Asia/Tokyo",
+    "BEGIN:STANDARD",
+    "TZOFFSETFROM:+0900",
+    "TZOFFSETTO:+0900",
+    "TZNAME:JST",
+    "DTSTART:19700101T000000",
+    "END:STANDARD",
+    "END:VTIMEZONE",
+  ];
+
+  events.forEach((ev, idx) => {
+    const startDate = addDaysIso(ev.iso, 0);
+    const endDate = addDaysIso(ev.iso, ev.tr.nextDay ? 1 : 0);
+    const dtStart = `${startDate}T${pad2(ev.tr.sh)}${pad2(ev.tr.sm)}00`;
+    const dtEnd = `${endDate}T${pad2(ev.tr.eh)}${pad2(ev.tr.em)}00`;
+    const uid = `kyushu-${startDate}-${pad2(ev.tr.sh)}${pad2(ev.tr.sm)}-${idx + 1}@kyushu-trip`;
+
+    lines.push("BEGIN:VEVENT");
+    lines.push(`UID:${uid}`);
+    lines.push(`DTSTAMP:${dtStamp}`);
+    lines.push(`DTSTART;TZID=Asia/Tokyo:${dtStart}`);
+    lines.push(`DTEND;TZID=Asia/Tokyo:${dtEnd}`);
+    lines.push(`SUMMARY:${escapeIcsText(ev.summary)}`);
+    if (ev.location) lines.push(`LOCATION:${escapeIcsText(ev.location)}`);
+    if (ev.description) lines.push(`DESCRIPTION:${escapeIcsText(ev.description)}`);
+    lines.push("BEGIN:VALARM");
+    lines.push("ACTION:DISPLAY");
+    lines.push("TRIGGER:-PT15M");
+    lines.push(`DESCRIPTION:${escapeIcsText("15 分鐘後開始：" + ev.summary)}`);
+    lines.push("END:VALARM");
+    lines.push("END:VEVENT");
+  });
+
+  lines.push("END:VCALENDAR");
+  return lines.map(foldIcsLine).join("\r\n") + "\r\n";
+}
+
+function downloadIcsFile(filename, content) {
+  const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function exportCurrentDayIcs() {
+  if (state.dayKey === "1/6" && state.day06Mode === "backup") {
+    const events = extractBackupCalendarEvents();
+    if (!events.length) {
+      showToast("此行程沒有可匯出的明確時間項目");
+      return;
+    }
+    const content = buildIcsContent("北九州 1/6 鹿兒島＋櫻島備案", events);
+    downloadIcsFile("kyushu-2027-01-06-sakurajima-backup.ics", content);
+    showToast(`✅ 已匯出 1/6 櫻島備案共 ${events.length} 筆提醒（日本時間，前 15 分通知）`);
+    return;
+  }
+
+  const day = TRIP_DATA.days.find(d => d.date_key === state.dayKey) || TRIP_DATA.days[0];
+  const events = extractDayCalendarEvents(day);
+  if (!events.length) {
+    showToast(`${day.date_label} 沒有可匯出的明確時間項目`);
+    return;
+  }
+  const calName = `北九州 ${day.date_label} ${day.city}`;
+  const content = buildIcsContent(calName, events);
+  downloadIcsFile(`kyushu-${day.iso_date}.ics`, content);
+  showToast(`✅ 已匯出 ${day.date_label} 共 ${events.length} 筆提醒（日本時間，前 15 分通知）`);
+}
+
+function exportAllDaysIcs() {
+  const allEvents = [];
+  for (const day of TRIP_DATA.days) {
+    allEvents.push(...extractDayCalendarEvents(day));
+  }
+  if (!allEvents.length) {
+    showToast("找不到可匯出的明確時間行程");
+    return;
+  }
+  const content = buildIcsContent("北九州 10天9夜（2027/1/4–1/13）", allEvents);
+  downloadIcsFile("kyushu-trip-2027-all-days.ics", content);
+  showToast(`✅ 已匯出全部 10 天共 ${allEvents.length} 筆提醒（日本時間，前 15 分通知）`);
+}
+
 function renderPlaceChips(places) {
   if (!places || !places.length) return "";
   return '<div class="chip-row">' + places.map(p =>
@@ -2885,7 +3229,10 @@ function renderSakurajimaBackup() {
   const bk = TRIP_DATA.sakurajima_backup;
   const backupDay = { date_key: "1/6-backup", date_label: "1/6（三）", city: "鹿兒島＋櫻島（備案）" };
   let leftHtml = `<div class="card" style="background:#FFFBEB;border-color:#FDE68A;padding:10px 12px;">
-    <div class="card-title" style="color:#92400E;margin-bottom:4px;">🌋 ${esc(bk.title)}</div>
+    <div class="card-title" style="color:#92400E;margin-bottom:4px;">
+      <span>🌋 ${esc(bk.title)}</span>
+      <button type="button" class="ics-btn warm" id="btn-export-day-ics" title="匯出備案行程提醒至行事曆 (.ics)">📅 匯出 .ics</button>
+    </div>
     <div class="muted" style="color:#78350F;font-size:12px;">${esc(bk.subtitle)}</div>
   </div>`;
 
@@ -3014,7 +3361,10 @@ function renderItinerary() {
         <h1>${esc(day.date_label)}</h1>
         <span class="day-hero-city">📍 ${esc(day.city)}</span>
       </div>
-      <span class="day-hero-sum-right">🏨 住宿 &amp; 行李 <span class="chev">▾</span></span>
+      <div class="day-hero-actions">
+        <button type="button" class="ics-btn" id="btn-export-day-ics" title="匯出當日行程提醒至行事曆 (.ics)">📅 匯出 .ics</button>
+        <span class="day-hero-sum-right">🏨 住宿 &amp; 行李 <span class="chev">▾</span></span>
+      </div>
     </summary>
     <div class="day-hero-body">
       <div class="day-meta-grid">
@@ -3093,6 +3443,15 @@ function renderItinerary() {
 }
 
 function bindItineraryEvents(container) {
+  const icsBtn = container.querySelector("#btn-export-day-ics");
+  if (icsBtn) {
+    icsBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      exportCurrentDayIcs();
+    });
+  }
+
   container.querySelectorAll("[data-d6]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.day06Mode = btn.dataset.d6;
@@ -3505,6 +3864,22 @@ function init() {
       setTimeout(() => beppuMapState.map && beppuMapState.map.invalidateSize(), 120);
     }
   });
+
+  const ddIcsDay = document.getElementById("btn-dd-ics-day");
+  if (ddIcsDay) {
+    ddIcsDay.addEventListener("click", () => {
+      closeMenu();
+      exportCurrentDayIcs();
+    });
+  }
+
+  const ddIcsAll = document.getElementById("btn-dd-ics-all");
+  if (ddIcsAll) {
+    ddIcsAll.addEventListener("click", () => {
+      closeMenu();
+      exportAllDaysIcs();
+    });
+  }
 
   document.getElementById("btn-wish-jump").addEventListener("click", () => {
     closeMenu();
