@@ -1346,7 +1346,126 @@ const PLACE_COORDS = {
   "tanga-market": [33.8813, 130.8794, 16],
   "uomachi-gintengai": [33.8835, 130.8785, 16],
   "gyorantei-kokura": [33.8861, 130.8807, 16],
+  // 1/6 鹿兒島＋櫻島備案
+  "tonkatsu-kawakyu": [31.5821, 130.5422, 16],
+  "kagoshima-port": [31.5965, 130.5628, 15],
+  "sakurajima-port": [31.5922, 130.5999, 15],
+  "yunohira-observatory": [31.5914, 130.6299, 14],
+  "arimura-lava": [31.5538, 130.6788, 14],
+  "kurokami-torii": [31.5846, 130.7054, 14],
+  "nagisa-footbath": [31.5888, 130.5968, 15],
 };
+
+const SAKURAJIMA_BACKUP_STOPS = [
+  {
+    placeId: "nippon-rentacar-kumamoto",
+    name: "Nippon Rent-A-Car 熊本站新幹線口（取車）",
+    shortName: "熊本取車",
+    lat: 32.7907,
+    lng: 130.6881,
+    zoom: 15,
+    time: "08:00–08:15",
+    transport: "08:15 上九州道南下鹿兒島（約 2h06m＋山江SA休息｜高速 ¥4,350）",
+    note: "確認 STUDLESS 冬胎；無 ETC 卡；便利店早餐車上食用",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Nippon+Rent-A-Car+Kumamoto+Station+Shinkansen+Exit",
+  },
+  {
+    placeId: "tonkatsu-kawakyu",
+    name: "とんかつ川久（黑豚豬排午餐）",
+    shortName: "とんかつ川久",
+    lat: 31.5821,
+    lng: 130.5422,
+    zoom: 16,
+    time: "11:30–12:30",
+    transport: "鹿兒島中央站徒步 4 分（九州道南下約 2.5–3 小時含休息）",
+    note: "上黑豚里肌豬排 ¥2,700｜週三營業，不接受當日預約→11:30 開店直入",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B7%9D%E4%B9%85+%E9%B9%BF%E5%85%90%E5%B3%B6",
+  },
+  {
+    placeId: "kagoshima-port",
+    name: "鹿兒島港 櫻島渡輪碼頭",
+    shortName: "鹿兒島港",
+    lat: 31.5965,
+    lng: 130.5628,
+    zoom: 15,
+    time: "12:45–13:00",
+    transport: "連車搭乘櫻島渡輪（免預約，航程約 15 分）",
+    note: "同乘者隨車上船，可至客室甲板欣賞櫻島活火山",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF+%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
+  },
+  {
+    placeId: "sakurajima-port",
+    name: "櫻島港（下船繳費）",
+    shortName: "櫻島港",
+    lat: 31.5922,
+    lng: 130.5999,
+    zoom: 15,
+    time: "13:05",
+    transport: "下船收費站繳費（車 ¥1,700–2,350＋乘客 ¥250×3）",
+    note: "去回兩程渡輪費皆於櫻島港繳費",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E5%B3%B6%E6%B8%AF+%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
+  },
+  {
+    placeId: "yunohira-observatory",
+    name: "湯之平展望所（海拔 373m）",
+    shortName: "湯之平展望所",
+    lat: 31.5914,
+    lng: 130.6299,
+    zoom: 14,
+    time: "13:20–13:50",
+    transport: "櫻島港自駕約 11 分",
+    note: "免費；警戒 Level 3 下正常開放（距火口 2.5km），近距離眺望北岳山壁與錦江灣",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6",
+  },
+  {
+    placeId: "arimura-lava",
+    name: "有村溶岩展望所",
+    shortName: "有村溶岩展望所",
+    lat: 31.5538,
+    lng: 130.6788,
+    zoom: 14,
+    time: "14:10–14:30",
+    transport: "沿櫻島海岸線自駕南下",
+    note: "免費；1914 年大正大噴發熔岩原步道，近看持續冒煙的南岳",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E6%9D%91%E6%BA%B6%E5%B2%A9%E5%B1%95%E6%9C%9B%E6%89%80+%E6%A1%9C%E5%B3%B6",
+  },
+  {
+    placeId: "kurokami-torii",
+    name: "黑神埋没鳥居",
+    shortName: "黑神埋没鳥居",
+    lat: 31.5846,
+    lng: 130.7054,
+    zoom: 14,
+    time: "14:40–15:00",
+    transport: "自駕前往東岸（對面有免費停車場）",
+    note: "高 3m 的鳥居被火山灰掩埋至僅剩頂端；若延誤逾 30 分可優先省略",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E7%A5%9E%E5%9F%8B%E6%B2%A1%E9%B3%A5%E5%B1%85+%E6%A1%9C%E5%B3%B6",
+  },
+  {
+    placeId: "nagisa-footbath",
+    name: "熔岩渚公園足湯（全長 100m）",
+    shortName: "熔岩渚足湯",
+    lat: 31.5888,
+    lng: 130.5968,
+    zoom: 15,
+    time: "15:10–15:40",
+    transport: "返回櫻島港旁；15:45 搭渡輪返鹿兒島港（16:00）",
+    note: "日本最大級海景天然足湯（免費）；出發前確認無維修休園",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%A1%9C%E5%B3%B6%E6%BA%B6%E5%B2%A9%E3%81%AA%E3%81%8E%E3%81%95%E5%85%AC%E5%9C%92%E8%B6%B3%E6%B9%AF",
+  },
+  {
+    placeId: "hotel-kumamoto",
+    name: "熊本站還車 → CANDEO HOTELS 熊本新市街",
+    shortName: "返熊本還車",
+    lat: 32.7988,
+    lng: 130.7063,
+    zoom: 15,
+    time: "18:50–20:15",
+    transport: "16:10 鹿兒島市內加滿油 → 16:30 九州道北上 → 18:50 熊本站還車（20:00 死線）",
+    note: "高速 ¥4,350；還車後搭市電至下通晚餐並返回飯店",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=CANDEO+HOTELS+%E7%86%8A%E6%9C%AC%E6%96%B0%E5%B8%82%E8%A1%97",
+  },
+];
 
 const BEPPU_DAY1_STOPS = [
   {
@@ -1651,9 +1770,12 @@ function fitBeppuView(scope) {
   if (!beppuMapState.map || !window.L) return;
   const stops = beppuMapState.stops || [];
   if (!stops.length) return;
-  const subset = (scope === "city" && beppuMapState.dayKey === "1/4" && stops.length > 1)
-    ? stops.slice(1)
-    : stops;
+  let subset = stops;
+  if (scope === "city" && beppuMapState.dayKey === "1/4" && stops.length > 1) {
+    subset = stops.slice(1);
+  } else if (scope === "city" && beppuMapState.dayKey === "1/6-backup" && stops.length > 2) {
+    subset = stops.slice(1, stops.length - 1);
+  }
   const bounds = window.L.latLngBounds(subset.map(s => [s.lat, s.lng]));
   beppuMapState.map.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
 }
@@ -1760,15 +1882,22 @@ function togglePlayBeppuRoute() {
 
 function renderBeppuMapCard(day, stops) {
   if (!stops || !stops.length) return "";
-  const dayOptions = TRIP_DATA.days.map(d =>
-    `<option value="${esc(d.date_key)}" ${d.date_key === day.date_key ? "selected" : ""}>${esc(d.date_label)} ${esc(d.city)}</option>`
-  ).join("");
+  const isBackup = day && day.date_key === "1/6-backup";
+  const dayOptions = TRIP_DATA.days.map(d => {
+    const opt = `<option value="${esc(d.date_key)}" ${!isBackup && d.date_key === day.date_key ? "selected" : ""}>${esc(d.date_label)} ${esc(d.city)}</option>`;
+    if (d.date_key === "1/6") {
+      return opt + `<option value="1/6-backup" ${isBackup ? "selected" : ""}>1/6（三）🌋 鹿兒島＋櫻島（備案）</option>`;
+    }
+    return opt;
+  }).join("");
   const pillsHtml = stops.map((s, i) =>
     `<button type="button" class="bmap-stop-pill" data-bmap-pill="${i}"><span class="num">${i + 1}</span><span>${esc(s.shortName)}</span></button>`
   ).join("");
   const cityBtnHtml = day.date_key === "1/4"
     ? `<button type="button" class="bmap-btn" id="bmap-view-city" title="聚焦別府市區 11 站">別府市區</button>`
-    : "";
+    : isBackup
+      ? `<button type="button" class="bmap-btn" id="bmap-view-city" title="聚焦鹿兒島與櫻島環島 7 站">鹿兒島＋櫻島</button>`
+      : "";
   return `<div class="beppu-map-card" id="beppu-map-card">
     <div class="bmap-top">
       <div class="bmap-title">
@@ -1804,7 +1933,13 @@ function initBeppuMap(day, stops) {
   const daySelect = document.getElementById("bmap-day-select");
   if (daySelect) {
     daySelect.addEventListener("change", () => {
-      state.dayKey = daySelect.value;
+      if (daySelect.value === "1/6-backup") {
+        state.dayKey = "1/6";
+        state.day06Mode = "backup";
+      } else {
+        state.dayKey = daySelect.value;
+        if (daySelect.value === "1/6") state.day06Mode = "main";
+      }
       renderAll();
     });
   }
@@ -1862,7 +1997,7 @@ function initBeppuMap(day, stops) {
     return marker;
   });
 
-  fitBeppuView(beppuMapState.dayKey === "1/4" ? "city" : "all");
+  fitBeppuView((beppuMapState.dayKey === "1/4" || beppuMapState.dayKey === "1/6-backup") ? "city" : "all");
 
   const playBtn = document.getElementById("bmap-play-btn");
   if (playBtn) playBtn.addEventListener("click", togglePlayBeppuRoute);
@@ -1900,7 +2035,7 @@ function initBeppuMap(day, stops) {
       highlightItineraryCards(-1);
       const statusEl = document.getElementById("bmap-status");
       if (statusEl) statusEl.textContent = `共 ${beppuMapState.stops.length} 站｜點擊標記或下方行程連動`;
-      fitBeppuView(beppuMapState.dayKey === "1/4" ? "city" : "all");
+      fitBeppuView((beppuMapState.dayKey === "1/4" || beppuMapState.dayKey === "1/6-backup") ? "city" : "all");
     });
   }
 
@@ -2532,10 +2667,13 @@ function renderShopRow(item) {
 
 function renderSakurajimaBackup() {
   const bk = TRIP_DATA.sakurajima_backup;
+  const backupDay = { date_key: "1/6-backup", date_label: "1/6（三）", city: "鹿兒島＋櫻島（備案）" };
   let html = `<div class="card" style="background:#FFFBEB;border-color:#FDE68A;">
     <div class="card-title" style="color:#92400E;">🌋 ${esc(bk.title)}</div>
     <div class="muted" style="color:#78350F;">${esc(bk.subtitle)}</div>
   </div>`;
+
+  html += renderBeppuMapCard(backupDay, SAKURAJIMA_BACKUP_STOPS);
 
   html += `<details class="box" open><summary>A｜決策樹（當天 07:00 判定）</summary><div class="box-body">`;
   for (const d of bk.decisions) {
@@ -2548,11 +2686,26 @@ function renderSakurajimaBackup() {
 
   html += `<div class="section-hd"><span>B｜時間表（先午餐、後環島）</span></div><div class="tl-wrap">`;
   for (const row of bk.timeline) {
-    html += `<div class="tl-event">
-      ${row.time ? `<div class="tl-time">${esc(row.time)}</div>` : ""}
-      <div class="tl-text"><strong>${esc(row.activity)}</strong>${row.transport_cost ? `\n交通／費用：${esc(row.transport_cost)}` : ""}${row.note ? `\n備註：${esc(row.note)}` : ""}</div>
-      ${renderPlaceChips(row.places)}
-      ${row.direction ? `<div class="chip-row">${renderDirectionChip(row.direction)}</div>` : ""}
+    const stopIdx = findDayStopIndex(row.places, SAKURAJIMA_BACKUP_STOPS);
+    const linkedAttr = stopIdx >= 0 ? ` data-map-stop="${stopIdx}"` : "";
+    const linkedCls = stopIdx >= 0 ? " map-linked" : "";
+    const leftBadge = stopIdx >= 0 ? `<span class="tl-num">#${stopIdx + 1}</span>` : `<span class="tl-dot"></span>`;
+    const timeHtml = row.time ? `<span class="tl-time-sm">${esc(row.time)}</span>` : "";
+    const details = [row.transport_cost, row.note].filter(Boolean).join(" · ");
+    if (row.direction && row.direction.url) {
+      html += `<div class="tl-move">
+        <a class="tl-move-pill" href="${esc(row.direction.url)}" target="_blank" rel="noopener noreferrer">↓ ${esc(row.direction.label)} ↗</a>
+      </div>`;
+    }
+    html += `<div class="tl-event${linkedCls}"${linkedAttr}>
+      <div class="tl-row">
+        <div class="tl-left">${leftBadge}${timeHtml}</div>
+        <div class="tl-main">
+          <div class="tl-title-line"><span class="tl-title">${esc(row.activity)}</span></div>
+          ${details ? `<div class="tl-sub">${esc(details)}</div>` : ""}
+        </div>
+        ${renderCompactIcons(stopIdx, row.places)}
+      </div>
     </div>`;
   }
   html += `</div>`;
@@ -2625,6 +2778,7 @@ function renderItinerary() {
     html += renderSakurajimaBackup();
     container.innerHTML = html;
     bindItineraryEvents(container);
+    initBeppuMap({ date_key: "1/6-backup", date_label: "1/6（三）", city: "鹿兒島＋櫻島（備案）" }, SAKURAJIMA_BACKUP_STOPS);
     return;
   }
 
