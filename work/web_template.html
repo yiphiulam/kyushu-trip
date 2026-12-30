@@ -618,7 +618,24 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   color: var(--navy);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bmap-day-select {
+  appearance: auto;
+  border: 1px solid #93C5FD;
+  background: var(--ice-soft);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.bmap-day-select:focus {
+  outline: 2px solid #2563EB;
+  outline-offset: 1px;
 }
 .bmap-top-actions {
   display: flex;
@@ -938,6 +955,111 @@ const state = {
   checks: loadChecks()
 };
 
+const PLACE_COORDS = {
+  // 別府・北九州
+  "kitakyushu-airport": [33.8459, 131.0350, 12],
+  "kusami-station": [33.7939, 130.9481, 14],
+  "beppu-station": [33.2795, 131.5003, 15],
+  "hotel-beppu": [33.2828, 131.5022, 16],
+  "tomonaga-bakery": [33.2847, 131.5097, 16],
+  "beppu-station-market": [33.2767, 131.4991, 16],
+  "suiten-beppu": [33.3052, 131.4943, 15],
+  "workman-beppu": [33.3013, 131.4910, 15],
+  "amamichaya-beppu": [33.3105, 131.4866, 15],
+  "umijigoku": [33.3168, 131.4687, 16],
+  "oniishibozu": [33.3153, 131.4696, 16],
+  "myoban-yunosato": [33.3177, 131.4537, 16],
+  "toyotsune-beppu": [33.2798, 131.5070, 16],
+  "youme-beppu": [33.2763, 131.5077, 16],
+  "donki-beppu": [33.2835, 131.5044, 16],
+  // 由布院
+  "yufuin-station": [33.2626, 131.3551, 15],
+  "yufumabushi-shin-ekimae": [33.2625, 131.3556, 16],
+  "kinrin-lake": [33.2667, 131.3692, 16],
+  "yunotsubo-street": [33.2653, 131.3593, 16],
+  "floral-village": [33.2674, 131.3653, 16],
+  // 熊本・阿蘇
+  "kumamoto-station": [32.7900, 130.6889, 15],
+  "hotel-kumamoto": [32.7988, 130.7063, 16],
+  "kamitori-shimotori": [32.8032, 130.7089, 16],
+  "mimura-kumamoto": [32.7995, 130.7080, 16],
+  "nippon-rentacar-kumamoto": [32.7907, 130.6881, 16],
+  "michinoeki-ozu": [32.8809, 130.8911, 14],
+  "aso-milk-factory": [32.9761, 131.0510, 15],
+  "imakin-shokudo": [32.9749, 131.0392, 16],
+  "meshi-no-yamaichi": [32.9750, 131.0395, 16],
+  "nakamura-aso": [32.9356, 131.0815, 15],
+  "daikanbo": [32.9964, 131.0672, 14],
+  "aso-shrine": [32.9478, 131.1160, 15],
+  "aso-natural-icecream": [32.9482, 131.1152, 16],
+  "kusasenri": [32.8851, 131.0535, 14],
+  "kusasenri-coffee": [32.8848, 131.0528, 15],
+  "aso-funen-park": [32.8800, 131.0875, 14],
+  "costco-kumamoto": [32.7294, 130.7802, 14],
+  "toritei-kumamoto": [32.8000, 130.7056, 16],
+  "ichijusanpachi": [32.8031, 130.7075, 16],
+  "kumamoto-castle": [32.8060, 130.7059, 16],
+  "kato-shrine": [32.8071, 130.7053, 16],
+  "josaien": [32.8044, 130.7028, 16],
+  "katsuretsutei": [32.7986, 130.7059, 16],
+  "sakura-machi": [32.8007, 130.7040, 16],
+  "suizenji": [32.7909, 130.7350, 16],
+  "toichi-kumamoto": [32.8000, 130.7073, 16],
+  "kiddyland-kumamoto": [32.7887, 130.6885, 16],
+  // 長崎・豪斯登堡
+  "hotel-nagasaki": [32.7351, 129.8687, 16],
+  "nagasaki-station": [32.7523, 129.8691, 15],
+  "mcd-nagasaki": [32.7524, 129.8693, 16],
+  "huistenbosch-station": [33.0917, 129.7966, 15],
+  "huistenbosch": [33.0859, 129.7899, 15],
+  "hayama-coffee-nagasaki": [32.7371, 129.8695, 16],
+  "oura-church": [32.7342, 129.8701, 16],
+  "glover-garden": [32.7343, 129.8691, 16],
+  "yakiniku-pure-nagasaki": [32.7420, 129.8747, 16],
+  "shinchi-chinatown": [32.7416, 129.8754, 16],
+  "hamanomachi-nagasaki": [32.7435, 129.8778, 16],
+  "shooken-nagasaki": [32.7488, 129.8799, 16],
+  "peace-park-nagasaki": [32.7760, 129.8634, 16],
+  "atomic-bomb-museum": [32.7725, 129.8644, 16],
+  // 福岡・糸島・太宰府
+  "fukuoka-airport": [33.5857, 130.4424, 14],
+  "hakata-station": [33.5898, 130.4207, 15],
+  "hotel-fukuoka": [33.5869, 130.4058, 16],
+  "kanetora-parco": [33.5909, 130.3986, 16],
+  "komeda-watanabedori": [33.5863, 130.4033, 16],
+  "church-in-fukuoka": [33.5350, 130.4616, 15],
+  "lalaport-fukuoka": [33.5649, 130.4402, 15],
+  "tenjin-underground": [33.5897, 130.3996, 16],
+  "tamatoya-tenjin": [33.5904, 130.3996, 16],
+  "sky-rentacar-hakata": [33.5850, 130.4263, 16],
+  "itosaisai": [33.5560, 130.2283, 14],
+  "ichiran-no-mori": [33.5933, 130.2020, 14],
+  "kakigoya-ebisumaru": [33.5930, 130.1585, 14],
+  "mataichi-tottan": [33.5771, 130.0897, 14],
+  "sakurai-futamigaura": [33.5858, 130.1746, 15],
+  "sakurai-shrine": [33.6283, 130.1920, 15],
+  "palm-tree-swing": [33.6062, 130.2587, 15],
+  "costco-hisayama": [33.6522, 130.4869, 14],
+  "fullfull-tenjin": [33.5910, 130.3970, 16],
+  "mentaiju-nishinakasu": [33.5913, 130.4039, 16],
+  "pain-stock-tenjin": [33.5916, 130.4041, 16],
+  "maedaya-hakata": [33.5892, 130.4166, 16],
+  "dazaifu-station": [33.5190, 130.5314, 16],
+  "dazaifu-tenmangu": [33.5206, 130.5347, 16],
+  // 小倉・門司港・下關
+  "kokura-station": [33.8868, 130.8827, 15],
+  "hotel-kokura": [33.8882, 130.8846, 16],
+  "katana-shokudo-kokura": [33.8834, 130.8820, 16],
+  "mojiko-station": [33.9451, 130.9615, 16],
+  "bananaman-mojiko": [33.9444, 130.9593, 16],
+  "karato-market": [33.9568, 130.9457, 16],
+  "akama-shrine": [33.9597, 130.9485, 16],
+  "curry-honpo-mojiko": [33.9460, 130.9615, 16],
+  "tanga-market": [33.8813, 130.8794, 16],
+  "uomachi-gintengai": [33.8835, 130.8785, 16],
+  "gyorantei-kokura": [33.8861, 130.8807, 16],
+};
+
 const BEPPU_DAY1_STOPS = [
   {
     placeId: "kitakyushu-airport",
@@ -1090,6 +1212,8 @@ const beppuMapState = {
   tileLayer: null,
   tileStyle: "gsi",
   markers: [],
+  stops: [],
+  dayKey: "1/4",
   baseLine: null,
   activeLine: null,
   activeIdx: -1,
@@ -1098,10 +1222,52 @@ const beppuMapState = {
   expanded: true,
 };
 
-function findBeppuStopIndex(places) {
-  if (!places || !places.length) return -1;
+function getDayMapStops(day) {
+  if (!day) return [];
+  if (day.date_key === "1/4") return BEPPU_DAY1_STOPS;
+
+  const stops = [];
+  const seen = new Set();
+  const secLabels = { morning: "上午", afternoon: "下午", evening: "晚上" };
+
+  for (const sec of ["morning", "afternoon", "evening"]) {
+    const blocks = (day.sections && day.sections[sec]) || [];
+    let lastMove = "";
+    for (const b of blocks) {
+      if (b.type === "move") {
+        lastMove = (b.text || "").replace(/^↓/, "").trim();
+        continue;
+      }
+      const places = b.places || [];
+      for (const p of places) {
+        const coords = PLACE_COORDS[p.id];
+        if (!coords || seen.has(p.id)) continue;
+        seen.add(p.id);
+        const rawNote = (b.text || "").replace(/\s+/g, " ").trim();
+        const shortName = p.label.length > 10 ? p.label.slice(0, 10) + "…" : p.label;
+        stops.push({
+          placeId: p.id,
+          name: p.label,
+          shortName,
+          lat: coords[0],
+          lng: coords[1],
+          zoom: coords[2] || 15,
+          time: b.time || secLabels[sec],
+          transport: lastMove || "依當日行程移動",
+          note: rawNote || p.label,
+          mapUrl: p.url || "",
+        });
+      }
+      lastMove = "";
+    }
+  }
+  return stops;
+}
+
+function findDayStopIndex(places, stops) {
+  if (!places || !places.length || !stops || !stops.length) return -1;
   for (const p of places) {
-    const idx = BEPPU_DAY1_STOPS.findIndex(s => s.placeId === p.id);
+    const idx = stops.findIndex(s => s.placeId === p.id);
     if (idx !== -1) return idx;
   }
   return -1;
@@ -1179,7 +1345,11 @@ function applyBeppuTileLayer() {
 
 function fitBeppuView(scope) {
   if (!beppuMapState.map || !window.L) return;
-  const subset = scope === "all" ? BEPPU_DAY1_STOPS : BEPPU_DAY1_STOPS.slice(1);
+  const stops = beppuMapState.stops || [];
+  if (!stops.length) return;
+  const subset = (scope === "city" && beppuMapState.dayKey === "1/4" && stops.length > 1)
+    ? stops.slice(1)
+    : stops;
   const bounds = window.L.latLngBounds(subset.map(s => [s.lat, s.lng]));
   beppuMapState.map.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
 }
@@ -1194,7 +1364,8 @@ function highlightItineraryCards(idx) {
 }
 
 function focusBeppuStop(idx, opts = {}) {
-  if (idx < 0 || idx >= BEPPU_DAY1_STOPS.length) return;
+  const stops = beppuMapState.stops || [];
+  if (idx < 0 || idx >= stops.length) return;
   if (!opts.fromPlay) stopBeppuPlay();
 
   if (!beppuMapState.expanded) {
@@ -1207,7 +1378,7 @@ function focusBeppuStop(idx, opts = {}) {
   }
 
   beppuMapState.activeIdx = idx;
-  const stop = BEPPU_DAY1_STOPS[idx];
+  const stop = stops[idx];
 
   if (beppuMapState.map && window.L) {
     beppuMapState.markers.forEach((m, i) => {
@@ -1216,7 +1387,7 @@ function focusBeppuStop(idx, opts = {}) {
       m.setZIndexOffset(i === idx ? 1000 : i);
     });
     if (beppuMapState.activeLine) {
-      beppuMapState.activeLine.setLatLngs(BEPPU_DAY1_STOPS.slice(0, idx + 1).map(s => [s.lat, s.lng]));
+      beppuMapState.activeLine.setLatLngs(stops.slice(0, idx + 1).map(s => [s.lat, s.lng]));
     }
     const marker = beppuMapState.markers[idx];
     const targetZoom = stop.zoom || 15;
@@ -1238,7 +1409,7 @@ function focusBeppuStop(idx, opts = {}) {
 
   const statusEl = document.getElementById("bmap-status");
   if (statusEl) {
-    statusEl.textContent = `第 ${idx + 1} / ${BEPPU_DAY1_STOPS.length} 站｜${stop.shortName}`;
+    statusEl.textContent = `第 ${idx + 1} / ${stops.length} 站｜${stop.shortName}`;
   }
   document.querySelectorAll(".bmap-stop-pill").forEach((pill, i) => {
     const isAct = i === idx;
@@ -1255,7 +1426,8 @@ function togglePlayBeppuRoute() {
     stopBeppuPlay();
     return;
   }
-  if (!beppuMapState.map) return;
+  const stops = beppuMapState.stops || [];
+  if (!beppuMapState.map || !stops.length) return;
 
   beppuMapState.playing = true;
   const btn = document.getElementById("bmap-play-btn");
@@ -1265,14 +1437,14 @@ function togglePlayBeppuRoute() {
     btn.textContent = "⏸ 暫停播放";
   }
 
-  let nextIdx = beppuMapState.activeIdx >= 0 && beppuMapState.activeIdx < BEPPU_DAY1_STOPS.length - 1
+  let nextIdx = beppuMapState.activeIdx >= 0 && beppuMapState.activeIdx < stops.length - 1
     ? beppuMapState.activeIdx + 1
     : 0;
 
   const step = () => {
     if (!beppuMapState.playing) return;
     focusBeppuStop(nextIdx, { fromPlay: true });
-    if (nextIdx >= BEPPU_DAY1_STOPS.length - 1) {
+    if (nextIdx >= stops.length - 1) {
       beppuMapState.timer = setTimeout(() => stopBeppuPlay(), 3400);
       return;
     }
@@ -1282,16 +1454,26 @@ function togglePlayBeppuRoute() {
   step();
 }
 
-function renderBeppuMapCard() {
-  const pillsHtml = BEPPU_DAY1_STOPS.map((s, i) =>
+function renderBeppuMapCard(day, stops) {
+  if (!stops || !stops.length) return "";
+  const dayOptions = TRIP_DATA.days.map(d =>
+    `<option value="${esc(d.date_key)}" ${d.date_key === day.date_key ? "selected" : ""}>${esc(d.date_label)} ${esc(d.city)}</option>`
+  ).join("");
+  const pillsHtml = stops.map((s, i) =>
     `<button type="button" class="bmap-stop-pill" data-bmap-pill="${i}"><span class="num">${i + 1}</span><span>${esc(s.shortName)}</span></button>`
   ).join("");
+  const cityBtnHtml = day.date_key === "1/4"
+    ? `<button type="button" class="bmap-btn" id="bmap-view-city" title="聚焦別府市區 11 站">別府市區</button>`
+    : "";
   return `<div class="beppu-map-card" id="beppu-map-card">
     <div class="bmap-top">
-      <div class="bmap-title">🗺 1/4 別府互動路線地圖</div>
+      <div class="bmap-title">
+        <span>🗺 互動路線地圖</span>
+        <select class="bmap-day-select" id="bmap-day-select" aria-label="切換行程日期">${dayOptions}</select>
+      </div>
       <div class="bmap-top-actions">
-        <button type="button" class="bmap-btn" id="bmap-view-city" title="聚焦別府市區 11 站">別府市區</button>
-        <button type="button" class="bmap-btn" id="bmap-view-all" title="顯示含北九州機場全路線">全路線</button>
+        ${cityBtnHtml}
+        <button type="button" class="bmap-btn" id="bmap-view-all" title="顯示當日完整路線">全覽路線</button>
         <button type="button" class="bmap-btn" id="bmap-style-btn" title="切換底圖風格">${beppuMapState.tileStyle === "gsi" ? "底圖：日本淡色" : "底圖：OSM 街景"}</button>
         <button type="button" class="bmap-btn" id="bmap-toggle-btn">${beppuMapState.expanded ? "收合地圖" : "展開地圖"}</button>
       </div>
@@ -1302,7 +1484,7 @@ function renderBeppuMapCard() {
         <button type="button" class="bmap-btn" id="bmap-prev-btn" aria-label="上一站">⏮ 上一站</button>
         <button type="button" class="bmap-btn" id="bmap-next-btn" aria-label="下一站">⏭ 下一站</button>
         <button type="button" class="bmap-btn" id="bmap-reset-btn">🔄 重置</button>
-        <div class="bmap-status" id="bmap-status">共 ${BEPPU_DAY1_STOPS.length} 站｜點擊標記或下方行程連動</div>
+        <div class="bmap-status" id="bmap-status">共 ${stops.length} 站｜點擊標記或下方行程連動</div>
       </div>
       <div class="bmap-canvas" id="beppu-route-map"></div>
       <div class="bmap-stops-bar" id="bmap-stops-bar">${pillsHtml}</div>
@@ -1310,10 +1492,21 @@ function renderBeppuMapCard() {
   </div>`;
 }
 
-function initBeppuMap() {
+function initBeppuMap(day, stops) {
   destroyBeppuMap();
+  beppuMapState.stops = stops || [];
+  beppuMapState.dayKey = day ? day.date_key : "1/4";
+
+  const daySelect = document.getElementById("bmap-day-select");
+  if (daySelect) {
+    daySelect.addEventListener("change", () => {
+      state.dayKey = daySelect.value;
+      renderAll();
+    });
+  }
+
   const el = document.getElementById("beppu-route-map");
-  if (!el) return;
+  if (!el || !beppuMapState.stops.length) return;
 
   const toggleBtn = document.getElementById("bmap-toggle-btn");
   if (toggleBtn) {
@@ -1339,7 +1532,7 @@ function initBeppuMap() {
   beppuMapState.map = map;
   applyBeppuTileLayer();
 
-  const allCoords = BEPPU_DAY1_STOPS.map(s => [s.lat, s.lng]);
+  const allCoords = beppuMapState.stops.map(s => [s.lat, s.lng]);
   beppuMapState.baseLine = window.L.polyline(allCoords, {
     color: "#3B82F6",
     weight: 3,
@@ -1353,7 +1546,7 @@ function initBeppuMap() {
     opacity: 0.92,
   }).addTo(map);
 
-  beppuMapState.markers = BEPPU_DAY1_STOPS.map((stop, idx) => {
+  beppuMapState.markers = beppuMapState.stops.map((stop, idx) => {
     const marker = window.L.marker([stop.lat, stop.lng], {
       icon: makeBeppuPinIcon(idx + 1, "idle"),
       zIndexOffset: idx,
@@ -1365,7 +1558,7 @@ function initBeppuMap() {
     return marker;
   });
 
-  fitBeppuView("city");
+  fitBeppuView(beppuMapState.dayKey === "1/4" ? "city" : "all");
 
   const playBtn = document.getElementById("bmap-play-btn");
   if (playBtn) playBtn.addEventListener("click", togglePlayBeppuRoute);
@@ -1373,7 +1566,8 @@ function initBeppuMap() {
   const prevBtn = document.getElementById("bmap-prev-btn");
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
-      const target = beppuMapState.activeIdx > 0 ? beppuMapState.activeIdx - 1 : BEPPU_DAY1_STOPS.length - 1;
+      const n = beppuMapState.stops.length;
+      const target = beppuMapState.activeIdx > 0 ? beppuMapState.activeIdx - 1 : n - 1;
       focusBeppuStop(target);
     });
   }
@@ -1381,7 +1575,8 @@ function initBeppuMap() {
   const nextBtn = document.getElementById("bmap-next-btn");
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
-      const target = beppuMapState.activeIdx < BEPPU_DAY1_STOPS.length - 1 ? beppuMapState.activeIdx + 1 : 0;
+      const n = beppuMapState.stops.length;
+      const target = beppuMapState.activeIdx < n - 1 ? beppuMapState.activeIdx + 1 : 0;
       focusBeppuStop(target);
     });
   }
@@ -1400,8 +1595,8 @@ function initBeppuMap() {
       document.querySelectorAll(".bmap-stop-pill.active").forEach(p => p.classList.remove("active"));
       highlightItineraryCards(-1);
       const statusEl = document.getElementById("bmap-status");
-      if (statusEl) statusEl.textContent = `共 ${BEPPU_DAY1_STOPS.length} 站｜點擊標記或下方行程連動`;
-      fitBeppuView("city");
+      if (statusEl) statusEl.textContent = `共 ${beppuMapState.stops.length} 站｜點擊標記或下方行程連動`;
+      fitBeppuView(beppuMapState.dayKey === "1/4" ? "city" : "all");
     });
   }
 
@@ -1543,9 +1738,9 @@ function renderDayStrip() {
   }
 }
 
-function renderMeal(title, meal, dayKey) {
+function renderMeal(title, meal, dayStops) {
   if (!meal || !meal.text) return "";
-  const stopIdx = dayKey === "1/4" ? findBeppuStopIndex(meal.places) : -1;
+  const stopIdx = findDayStopIndex(meal.places, dayStops);
   const linkedAttr = stopIdx >= 0 ? ` data-map-stop="${stopIdx}"` : "";
   const linkedCls = stopIdx >= 0 ? " map-linked" : "";
   const locateBtn = stopIdx >= 0
@@ -1559,7 +1754,7 @@ function renderMeal(title, meal, dayKey) {
   </div>`;
 }
 
-function renderSectionBlocks(label, blocks, dayKey) {
+function renderSectionBlocks(label, blocks, dayKey, dayStops) {
   if (!blocks || !blocks.length) return "";
   let html = `<div class="section-hd"><span>${esc(label)}</span></div><div class="tl-wrap">`;
   for (const b of blocks) {
@@ -1570,7 +1765,7 @@ function renderSectionBlocks(label, blocks, dayKey) {
       </div>`;
     } else {
       const showDazaifu = dayKey === "1/12" && (b.text.includes("太宰府天滿宮") || b.text.includes("已標注甜點店"));
-      const stopIdx = dayKey === "1/4" ? findBeppuStopIndex(b.places) : -1;
+      const stopIdx = findDayStopIndex(b.places, dayStops);
       const linkedAttr = stopIdx >= 0 ? ` data-map-stop="${stopIdx}"` : "";
       const linkedCls = stopIdx >= 0 ? " map-linked" : "";
       const locateBtn = stopIdx >= 0
@@ -1739,9 +1934,8 @@ function renderItinerary() {
     </div>
   </div>`;
 
-  if (day.date_key === "1/4") {
-    html += renderBeppuMapCard();
-  }
+  const dayStops = getDayMapStops(day);
+  html += renderBeppuMapCard(day, dayStops);
 
   if (day.notes && day.notes.length) {
     html += `<details class="box"><summary>⚠️ 預約與當日注意事項（${day.notes.length} 則）</summary><div class="box-body">
@@ -1749,12 +1943,12 @@ function renderItinerary() {
     </div></details>`;
   }
 
-  html += renderMeal("早餐", day.meals.breakfast, day.date_key);
-  html += renderSectionBlocks("上午行程", day.sections.morning, day.date_key);
-  html += renderMeal("午餐", day.meals.lunch, day.date_key);
-  html += renderSectionBlocks("下午行程", day.sections.afternoon, day.date_key);
-  html += renderMeal("晚餐", day.meals.dinner, day.date_key);
-  html += renderSectionBlocks("晚上行程", day.sections.evening, day.date_key);
+  html += renderMeal("早餐", day.meals.breakfast, dayStops);
+  html += renderSectionBlocks("上午行程", day.sections.morning, day.date_key, dayStops);
+  html += renderMeal("午餐", day.meals.lunch, dayStops);
+  html += renderSectionBlocks("下午行程", day.sections.afternoon, day.date_key, dayStops);
+  html += renderMeal("晚餐", day.meals.dinner, dayStops);
+  html += renderSectionBlocks("晚上行程", day.sections.evening, day.date_key, dayStops);
 
   // Day-linked Shopping Drawer
   const dayShopGroup = TRIP_DATA.shopping.groups.find(g => g.date_key === day.date_key);
@@ -1795,8 +1989,8 @@ function renderItinerary() {
 
   container.innerHTML = html;
   bindItineraryEvents(container);
-  if (day.date_key === "1/4") {
-    initBeppuMap();
+  if (dayStops.length) {
+    initBeppuMap(day, dayStops);
   } else {
     destroyBeppuMap();
   }
