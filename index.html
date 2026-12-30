@@ -1613,22 +1613,38 @@ function buildBeppuPopupHtml(stop, idx) {
   </div>`;
 }
 
+const MAP_TILE_STYLES = {
+  gsi: {
+    label: "底圖：日本淡色",
+    url: "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
+    maxZoom: 18,
+  },
+  std: {
+    label: "底圖：日本標準",
+    url: "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
+    maxZoom: 18,
+  },
+  sat: {
+    label: "底圖：衛星實景",
+    url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（写真）</a>',
+    maxZoom: 18,
+  },
+};
+const MAP_TILE_ORDER = ["gsi", "std", "sat"];
+
 function applyBeppuTileLayer() {
   if (!beppuMapState.map || !window.L) return;
   if (beppuMapState.tileLayer) {
     beppuMapState.map.removeLayer(beppuMapState.tileLayer);
   }
-  if (beppuMapState.tileStyle === "osm") {
-    beppuMapState.tileLayer = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-      maxZoom: 19,
-    }).addTo(beppuMapState.map);
-  } else {
-    beppuMapState.tileLayer = window.L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
-      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
-      maxZoom: 18,
-    }).addTo(beppuMapState.map);
-  }
+  const cfg = MAP_TILE_STYLES[beppuMapState.tileStyle] || MAP_TILE_STYLES.gsi;
+  beppuMapState.tileLayer = window.L.tileLayer(cfg.url, {
+    attribution: cfg.attribution,
+    maxZoom: cfg.maxZoom,
+  }).addTo(beppuMapState.map);
 }
 
 function fitBeppuView(scope) {
@@ -1762,7 +1778,7 @@ function renderBeppuMapCard(day, stops) {
       <div class="bmap-top-actions">
         ${cityBtnHtml}
         <button type="button" class="bmap-btn" id="bmap-view-all" title="顯示當日完整路線">全覽路線</button>
-        <button type="button" class="bmap-btn" id="bmap-style-btn" title="切換底圖風格">${beppuMapState.tileStyle === "gsi" ? "底圖：日本淡色" : "底圖：OSM 街景"}</button>
+        <button type="button" class="bmap-btn" id="bmap-style-btn" title="切換底圖風格">${(MAP_TILE_STYLES[beppuMapState.tileStyle] || MAP_TILE_STYLES.gsi).label}</button>
         <button type="button" class="bmap-btn" id="bmap-toggle-btn">${beppuMapState.expanded ? "收合地圖" : "展開地圖"}</button>
       </div>
     </div>
@@ -1897,9 +1913,10 @@ function initBeppuMap(day, stops) {
   const styleBtn = document.getElementById("bmap-style-btn");
   if (styleBtn) {
     styleBtn.addEventListener("click", () => {
-      beppuMapState.tileStyle = beppuMapState.tileStyle === "gsi" ? "osm" : "gsi";
+      const idx = MAP_TILE_ORDER.indexOf(beppuMapState.tileStyle);
+      beppuMapState.tileStyle = MAP_TILE_ORDER[(idx + 1) % MAP_TILE_ORDER.length];
       applyBeppuTileLayer();
-      styleBtn.textContent = beppuMapState.tileStyle === "gsi" ? "底圖：日本淡色" : "底圖：OSM 街景";
+      styleBtn.textContent = MAP_TILE_STYLES[beppuMapState.tileStyle].label;
     });
   }
 
