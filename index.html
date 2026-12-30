@@ -871,6 +871,174 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25) !important;
 }
 
+/* Wishlist (旅伴許願池) */
+.bmap-pin.wish {
+  background: #7C3AED;
+  font-size: 13px;
+}
+.wish-card {
+  background: var(--card);
+  border: 1px solid #DDD6FE;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.wish-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wish-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #5B21B6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wish-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wish-banner {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wish-form {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #F5F3FF;
+  border: 1px solid #DDD6FE;
+  display: grid;
+  gap: 8px;
+}
+.wish-form.collapsed { display: none; }
+.wish-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.wish-input, .wish-select {
+  width: 100%;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+}
+.wish-input:focus, .wish-select:focus {
+  outline: 2px solid #7C3AED;
+  border-color: #7C3AED;
+}
+.wish-submit {
+  border: none;
+  background: #6D28D9;
+  color: #fff;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.wish-submit:hover { background: #5B21B6; }
+.wish-submit:disabled { opacity: 0.6; cursor: wait; }
+.wish-msg {
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 16px;
+}
+.wish-msg.ok { color: #166534; }
+.wish-msg.err { color: #991B1B; }
+.wish-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.wish-tabs {
+  display: flex;
+  gap: 6px;
+}
+.wish-tab {
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.wish-tab.active {
+  background: #6D28D9;
+  border-color: #6D28D9;
+  color: #fff;
+}
+.wish-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 8px;
+}
+.wish-item {
+  border: 1px solid var(--border);
+  border-left: 4px solid #7C3AED;
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: #fff;
+}
+.wish-item-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.wish-item-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.wish-item-meta {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.wish-item-note {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: #334155;
+  white-space: pre-line;
+}
+.wish-del-btn {
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.wish-del-btn:hover { background: #FEE2E2; color: #991B1B; }
+
 @media (min-width: 768px) {
   .desktop-nav { display: block; }
   .bottom-nav { display: none; }
@@ -893,6 +1061,7 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
       <div class="brand-sub" id="hdr-sub">2027/1/4–1/13｜4位成人</div>
     </div>
     <div class="header-actions">
+      <button type="button" class="hbtn accent" id="btn-wish-jump">＋ 許願</button>
       <button type="button" class="hbtn accent" id="btn-backup-jump">1/6 備案</button>
       <a class="hbtn" id="hdr-map-list" href="#" target="_blank" rel="noopener noreferrer">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1620,6 +1789,369 @@ function initBeppuMap(day, stops) {
       focusBeppuStop(Number(pill.dataset.bmapPill));
     });
   });
+
+  renderWishlistMarkersOnMap();
+}
+
+/* ===== 旅伴許願池（Google Apps Script 串接） ===== */
+// 部署好 Google Apps Script Web App 後，將結尾為 /exec 的網址貼在這裡：
+const WISHLIST_API_URL = "";
+const WISHLIST_LOCAL_KEY = "nkyushu_wishlist_local_v1";
+const WISHLIST_AUTHOR_KEY = "nkyushu_wishlist_author_v1";
+
+const wishlistState = {
+  items: [],
+  loaded: false,
+  loading: false,
+  scope: "day", // "day" | "all"
+  formOpen: false,
+  markers: [],
+  statusText: "",
+  statusType: "",
+};
+
+function loadLocalWishlist() {
+  try {
+    const raw = localStorage.getItem(WISHLIST_LOCAL_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalWishlist(items) {
+  try {
+    localStorage.setItem(WISHLIST_LOCAL_KEY, JSON.stringify(items));
+  } catch (e) {}
+}
+
+function clearWishlistMarkers() {
+  if (beppuMapState.map && wishlistState.markers.length) {
+    wishlistState.markers.forEach(m => beppuMapState.map.removeLayer(m));
+  }
+  wishlistState.markers = [];
+}
+
+function renderWishlistMarkersOnMap() {
+  clearWishlistMarkers();
+  if (!beppuMapState.map || !window.L) return;
+  const curDay = beppuMapState.dayKey;
+  const matching = wishlistState.items.filter(it =>
+    (it.day === curDay || it.day === "不限") &&
+    it.lat !== null && it.lng !== null &&
+    !Number.isNaN(Number(it.lat)) && !Number.isNaN(Number(it.lng))
+  );
+  matching.forEach(it => {
+    const icon = window.L.divIcon({
+      className: "bmap-pin-wrap",
+      html: `<div class="bmap-pin wish" title="旅伴許願">★</div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+      popupAnchor: [0, -16],
+    });
+    const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lng}`;
+    const popup = `<div class="bmap-popup">
+      <div class="bmap-popup-hd">
+        <span class="bmap-popup-num" style="background:#7C3AED;">★</span>
+        <span class="bmap-popup-name">${esc(it.name)}</span>
+      </div>
+      <div class="bmap-popup-row"><strong>🏷 分類：</strong>${esc(it.category)}（${esc(it.day)}）</div>
+      ${it.author ? `<div class="bmap-popup-row"><strong>🙋 提案人：</strong>${esc(it.author)}</div>` : ""}
+      ${it.note ? `<div class="bmap-popup-row"><strong>📝 備註：</strong>${esc(it.note)}</div>` : ""}
+      <a class="bmap-gmaps-btn" style="background:#6D28D9;" href="${esc(navUrl)}" target="_blank" rel="noopener noreferrer">🧭 開啟 Google 地圖導航</a>
+    </div>`;
+    const m = window.L.marker([Number(it.lat), Number(it.lng)], { icon, zIndexOffset: 500 }).addTo(beppuMapState.map);
+    m.bindPopup(popup, { maxWidth: 280 });
+    m._wishId = it.id;
+    wishlistState.markers.push(m);
+  });
+}
+
+function focusWishlistMarker(id) {
+  const target = wishlistState.markers.find(m => m._wishId === id);
+  if (!target || !beppuMapState.map) return;
+  const mapCard = document.getElementById("beppu-map-card");
+  if (mapCard && mapCard.scrollIntoView) {
+    mapCard.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (!beppuMapState.expanded) {
+    beppuMapState.expanded = true;
+    const body = document.getElementById("bmap-body");
+    const toggleBtn = document.getElementById("bmap-toggle-btn");
+    if (body) body.classList.remove("collapsed");
+    if (toggleBtn) toggleBtn.textContent = "收合地圖";
+    setTimeout(() => beppuMapState.map.invalidateSize(), 60);
+  }
+  stopBeppuPlay();
+  const ll = target.getLatLng();
+  beppuMapState.map.flyTo(ll, 15, { duration: 1.0 });
+  beppuMapState.map.once("moveend", () => target.openPopup());
+}
+
+async function geocodeKyushuWish(name, cityHint) {
+  const queries = [cityHint ? `${name} ${cityHint}` : name, `${name} 九州`, name];
+  for (const q of queries) {
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 2500);
+      const r = await fetch("https://msearch.gsi.go.jp/address-search/AddressSearch?q=" + encodeURIComponent(q), { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (!r.ok) continue;
+      const arr = await r.json();
+      for (const item of arr || []) {
+        const [lng, lat] = item.geometry.coordinates;
+        if (lat >= 32.4 && lat <= 34.2 && lng >= 129.5 && lng <= 131.8) {
+          return { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)) };
+        }
+      }
+    } catch (e) {}
+  }
+  return { lat: null, lng: null };
+}
+
+async function fetchWishlist(silent = false) {
+  if (!WISHLIST_API_URL) {
+    wishlistState.items = loadLocalWishlist();
+    wishlistState.loaded = true;
+    refreshWishlistUI();
+    return;
+  }
+  wishlistState.loading = true;
+  if (!silent) refreshWishlistUI();
+  try {
+    const r = await fetch(WISHLIST_API_URL);
+    const data = await r.json();
+    if (data && data.ok && Array.isArray(data.items)) {
+      wishlistState.items = data.items;
+      saveLocalWishlist(data.items);
+    }
+  } catch (e) {
+    if (!wishlistState.loaded) wishlistState.items = loadLocalWishlist();
+  } finally {
+    wishlistState.loaded = true;
+    wishlistState.loading = false;
+    refreshWishlistUI();
+  }
+}
+
+function renderWishlistCard(day) {
+  const dayItems = wishlistState.items.filter(it => it.day === day.date_key || it.day === "不限");
+  const visible = wishlistState.scope === "all" ? wishlistState.items : dayItems;
+  const savedAuthor = (() => { try { return localStorage.getItem(WISHLIST_AUTHOR_KEY) || ""; } catch (e) { return ""; } })();
+  const dayOptions = TRIP_DATA.days.map(d =>
+    `<option value="${esc(d.date_key)}" ${d.date_key === day.date_key ? "selected" : ""}>${esc(d.date_label)} ${esc(d.city)}</option>`
+  ).join("") + `<option value="不限">不限日期／機動</option>`;
+
+  const bannerHtml = !WISHLIST_API_URL
+    ? `<div class="wish-banner">⚙️ <strong>尚未綁定 Google Apps Script 網址</strong>：目前為本機預覽模式（資料暫存於此瀏覽器）。將 <code>work/google_apps_script.gs</code> 部署到你的 Google 試算表並貼回網址後，即可多人即時寫入試算表並同步顯示！</div>`
+    : "";
+
+  const listHtml = wishlistState.loading
+    ? `<div class="muted" style="padding:8px 0;">正在從 Google 試算表同步旅伴許願清單…</div>`
+    : !visible.length
+      ? `<div class="muted" style="padding:8px 0;">目前還沒有新增項目，點右上角「＋ 新增地點／美食」來許願吧！</div>`
+      : visible.map(it => {
+          const mapHref = it.mapUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.name + " 九州"));
+          const hasPin = it.lat !== null && it.lng !== null && (it.day === day.date_key || it.day === "不限");
+          return `<div class="wish-item">
+            <div class="wish-item-hd">
+              <div class="wish-item-name">${esc(it.name)}</div>
+              <button type="button" class="wish-del-btn" data-wish-del="${esc(it.id)}" title="移除此項目">✕</button>
+            </div>
+            <div class="wish-item-meta">
+              <span class="badge badge-ice">${esc(it.day)}</span>
+              <span class="badge badge-warn">${esc(it.category)}</span>
+              ${it.author ? `<span>🙋 ${esc(it.author)}</span>` : ""}
+              ${it.createdAt ? `<span>🕒 ${esc(it.createdAt)}</span>` : ""}
+            </div>
+            ${it.note ? `<div class="wish-item-note">${esc(it.note)}</div>` : ""}
+            <div class="chip-row">
+              <a class="map-chip" href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>Google 地圖</span></a>
+              ${hasPin ? `<button type="button" class="map-locate-btn" data-wish-pin="${esc(it.id)}">★ 在地圖查看</button>` : ""}
+            </div>
+          </div>`;
+        }).join("");
+
+  return `<div class="wish-card" id="wish-card">
+    <div class="wish-top">
+      <div class="wish-title">✨ 旅伴許願池（新增地點／美食）</div>
+      <div class="wish-actions">
+        ${WISHLIST_API_URL ? `<button type="button" class="bmap-btn" id="wish-refresh-btn">🔄 同步</button>` : ""}
+        <button type="button" class="bmap-btn primary" id="wish-toggle-form-btn">${wishlistState.formOpen ? "收合表單" : "＋ 新增地點／美食"}</button>
+      </div>
+    </div>
+    ${bannerHtml}
+    <form class="wish-form ${wishlistState.formOpen ? "" : "collapsed"}" id="wish-form">
+      <div class="wish-row-2">
+        <select class="wish-select" id="wish-day" aria-label="選擇日期">${dayOptions}</select>
+        <select class="wish-select" id="wish-cat" aria-label="選擇分類">
+          <option value="美食餐廳">🍽 美食餐廳</option>
+          <option value="景點逛街">📍 景點逛街</option>
+          <option value="咖啡甜點">☕ 咖啡甜點</option>
+          <option value="購物伴手禮">🛍 購物伴手禮</option>
+          <option value="其他">📌 其他</option>
+        </select>
+      </div>
+      <input type="text" class="wish-input" id="wish-name" placeholder="想去的地點或美食名稱（必填，例如：一蘭拉麵 總本店）" required>
+      <div class="wish-row-2">
+        <input type="text" class="wish-input" id="wish-note" placeholder="備註／想吃的原因／參考連結（選填）">
+        <input type="text" class="wish-input" id="wish-author" value="${esc(savedAuthor)}" placeholder="你的名字／暱稱（選填）">
+      </div>
+      <button type="submit" class="wish-submit" id="wish-submit-btn">${WISHLIST_API_URL ? "➕ 送出並寫入 Google 試算表" : "➕ 新增至許願清單（預覽模式）"}</button>
+      <div class="wish-msg ${esc(wishlistState.statusType)}" id="wish-msg">${esc(wishlistState.statusText)}</div>
+    </form>
+    <div class="wish-filter-bar">
+      <div class="wish-tabs">
+        <button type="button" class="wish-tab ${wishlistState.scope === "day" ? "active" : ""}" data-wish-scope="day">本日相關（${dayItems.length}）</button>
+        <button type="button" class="wish-tab ${wishlistState.scope === "all" ? "active" : ""}" data-wish-scope="all">全部許願（${wishlistState.items.length}）</button>
+      </div>
+      <span class="muted" style="font-size:11.5px;">${WISHLIST_API_URL ? "☁️ 與 Google 試算表同步" : "💾 本機預覽模式"}</span>
+    </div>
+    <div class="wish-list">${listHtml}</div>
+  </div>`;
+}
+
+function bindWishlistEvents(day) {
+  const card = document.getElementById("wish-card");
+  if (!card) return;
+
+  const toggleBtn = document.getElementById("wish-toggle-form-btn");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      wishlistState.formOpen = !wishlistState.formOpen;
+      const form = document.getElementById("wish-form");
+      if (form) form.classList.toggle("collapsed", !wishlistState.formOpen);
+      toggleBtn.textContent = wishlistState.formOpen ? "收合表單" : "＋ 新增地點／美食";
+      if (wishlistState.formOpen) {
+        const inp = document.getElementById("wish-name");
+        if (inp) inp.focus();
+      }
+    });
+  }
+
+  const refreshBtn = document.getElementById("wish-refresh-btn");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => fetchWishlist(false));
+  }
+
+  card.querySelectorAll("[data-wish-scope]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      wishlistState.scope = btn.dataset.wishScope;
+      refreshWishlistUI();
+    });
+  });
+
+  card.querySelectorAll("[data-wish-pin]").forEach(btn => {
+    btn.addEventListener("click", () => focusWishlistMarker(btn.dataset.wishPin));
+  });
+
+  card.querySelectorAll("[data-wish-del]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.wishDel;
+      if (!confirm("確定要移除這筆許願項目嗎？")) return;
+      wishlistState.items = wishlistState.items.filter(x => x.id !== id);
+      saveLocalWishlist(wishlistState.items);
+      refreshWishlistUI();
+      if (WISHLIST_API_URL) {
+        try {
+          await fetch(WISHLIST_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "delete", id })
+          });
+        } catch (e) {}
+      }
+    });
+  });
+
+  const form = document.getElementById("wish-form");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById("wish-name");
+      const dayEl = document.getElementById("wish-day");
+      const catEl = document.getElementById("wish-cat");
+      const noteEl = document.getElementById("wish-note");
+      const authorEl = document.getElementById("wish-author");
+      const submitBtn = document.getElementById("wish-submit-btn");
+      const msgEl = document.getElementById("wish-msg");
+
+      const name = (nameEl.value || "").trim();
+      if (!name) return;
+      const author = (authorEl.value || "").trim();
+      try { if (author) localStorage.setItem(WISHLIST_AUTHOR_KEY, author); } catch (err) {}
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "⏳ 處理與定位中…";
+      if (msgEl) { msgEl.className = "wish-msg"; msgEl.textContent = ""; }
+
+      const selectedDay = dayEl.value || day.date_key;
+      const dayObj = TRIP_DATA.days.find(d => d.date_key === selectedDay);
+      const cityHint = dayObj ? dayObj.city.split("／")[0] : "";
+      const geo = await geocodeKyushuWish(name, cityHint);
+
+      const payload = {
+        day: selectedDay,
+        category: catEl.value || "美食餐廳",
+        name,
+        note: (noteEl.value || "").trim(),
+        author: author || "旅伴",
+        lat: geo.lat,
+        lng: geo.lng
+      };
+
+      if (WISHLIST_API_URL) {
+        try {
+          const r = await fetch(WISHLIST_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const res = await r.json();
+          if (res && res.ok && res.item) {
+            wishlistState.items.push(res.item);
+            saveLocalWishlist(wishlistState.items);
+            wishlistState.statusType = "ok";
+            wishlistState.statusText = `✅ 已新增「${name}」並寫入 Google 試算表！`;
+            refreshWishlistUI();
+            return;
+          }
+          throw new Error((res && res.error) || "試算表寫入失敗");
+        } catch (err) {
+          wishlistState.statusType = "err";
+          wishlistState.statusText = `⚠️ 同步失敗：${err.message || "請檢查網路或 Apps Script 權限"}`;
+          submitBtn.disabled = false;
+          submitBtn.textContent = "➕ 送出並寫入 Google 試算表";
+          if (msgEl) { msgEl.className = "wish-msg err"; msgEl.textContent = wishlistState.statusText; }
+          return;
+        }
+      } else {
+        const now = new Date();
+        const ts = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        const localItem = {
+          id: "local_" + Date.now(),
+          createdAt: ts,
+          ...payload,
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " 九州")
+        };
+        wishlistState.items.push(localItem);
+        saveLocalWishlist(wishlistState.items);
+        wishlistState.statusType = "ok";
+        wishlistState.statusText = `✅ 已新增「${name}」（本機預覽模式；綁定 Apps Script 後將自動寫入 Google 試算表）`;
+        refreshWishlistUI();
+      }
+    });
+  }
+}
+
+function refreshWishlistUI() {
+  const day = TRIP_DATA.days.find(d => d.date_key === state.dayKey) || TRIP_DATA.days[0];
+  const slot = document.getElementById("wish-card-slot");
+  if (slot) {
+    slot.innerHTML = renderWishlistCard(day);
+    bindWishlistEvents(day);
+  }
+  renderWishlistMarkersOnMap();
 }
 
 function loadChecks() {
@@ -1936,6 +2468,7 @@ function renderItinerary() {
 
   const dayStops = getDayMapStops(day);
   html += renderBeppuMapCard(day, dayStops);
+  html += `<div id="wish-card-slot">${renderWishlistCard(day)}</div>`;
 
   if (day.notes && day.notes.length) {
     html += `<details class="box"><summary>⚠️ 預約與當日注意事項（${day.notes.length} 則）</summary><div class="box-body">
@@ -1989,6 +2522,7 @@ function renderItinerary() {
 
   container.innerHTML = html;
   bindItineraryEvents(container);
+  bindWishlistEvents(day);
   if (dayStops.length) {
     initBeppuMap(day, dayStops);
   } else {
@@ -2371,6 +2905,15 @@ function init() {
   document.getElementById("hdr-map-list").href = TRIP_DATA.meta.list_url;
   document.getElementById("footer-meta").textContent = `資料來源：北九州10天9夜_四人版.xlsx｜最後同步：${TRIP_DATA.meta.generated_at}`;
 
+  document.getElementById("btn-wish-jump").addEventListener("click", () => {
+    state.tab = "itinerary";
+    if (state.dayKey === "1/6" && state.day06Mode === "backup") state.day06Mode = "main";
+    wishlistState.formOpen = true;
+    renderAll();
+    const card = document.getElementById("wish-card");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   document.getElementById("btn-backup-jump").addEventListener("click", () => {
     state.tab = "itinerary";
     state.dayKey = "1/6";
@@ -2381,6 +2924,7 @@ function init() {
 
   detectInitialState();
   renderAll();
+  fetchWishlist(true);
 }
 
 init();
