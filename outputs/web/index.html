@@ -1365,6 +1365,91 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   transform: translateX(-50%) translateY(0);
 }
 
+/* Quick-Add Shopping Card */
+.cshop-card {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.cshop-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cshop-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cshop-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.cshop-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cshop-input, .cshop-select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+}
+.cshop-input:focus, .cshop-select:focus {
+  outline: 2px solid #F59E0B;
+  border-color: #F59E0B;
+}
+.cshop-add-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: none;
+  background: #F59E0B;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background .15s, transform .12s;
+}
+.cshop-add-btn:hover { background: #D97706; color: #fff; }
+.cshop-add-btn:active { transform: scale(0.98); }
+.cshop-add-btn:disabled { opacity: 0.6; cursor: wait; }
+.cshop-del-btn {
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+.cshop-del-btn:hover { background: #FEE2E2; color: #991B1B; }
+@media (min-width: 768px) {
+  .cshop-form {
+    grid-template-columns: 165px 1.4fr 125px 1.1fr auto;
+    align-items: center;
+  }
+  .cshop-row { display: contents; }
+}
+
 @media (min-width: 768px) {
   .day-meta-grid { grid-template-columns: repeat(2, 1fr); }
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -2376,6 +2461,78 @@ function initBeppuMap(day, stops) {
 const WISHLIST_API_URL = "";
 const WISHLIST_LOCAL_KEY = "nkyushu_wishlist_local_v1";
 const WISHLIST_AUTHOR_KEY = "nkyushu_wishlist_author_v1";
+const CUSTOM_SHOP_KEY = "nkyushu_custom_shopping_v1";
+
+function loadCustomShopping() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_SHOP_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCustomShopping(items) {
+  try {
+    localStorage.setItem(CUSTOM_SHOP_KEY, JSON.stringify(items));
+  } catch (e) {}
+}
+
+function normalizeCustomShopItem(raw) {
+  const gk = String(raw.groupKey || raw.category || "伴手禮").trim();
+  const isSuper = gk === "超市採買";
+  const isEat = gk === "日本現吃";
+  const isCarry = !isEat;
+  const carryLabel = isSuper ? "超市採買" : isEat ? "日本現吃" : gk === "藥妝" ? "藥妝・帶回" : gk === "伴手禮" ? "伴手禮・帶回" : gk === "其他" ? "新增採買" : `${gk} 新增`;
+  const jpyNum = (raw.jpy !== null && raw.jpy !== undefined && raw.jpy !== "" && !Number.isNaN(Number(raw.jpy))) ? Number(raw.jpy) : null;
+  return {
+    id: String(raw.id || ("cshop_" + Date.now())),
+    groupKey: gk,
+    name: String(raw.name || "").trim(),
+    jpy: jpyNum,
+    carry_type: carryLabel,
+    is_carry: isCarry,
+    is_eat_now: isEat,
+    is_supermarket: isSuper,
+    note: String(raw.note || "").trim(),
+    warnings: [],
+    map_url: "",
+    isCustom: true,
+  };
+}
+
+let customShoppingItems = loadCustomShopping().map(normalizeCustomShopItem);
+
+function getMergedShoppingGroups() {
+  const baseGroups = (TRIP_DATA.shopping.groups || []).map(g => ({
+    ...g,
+    items: [...g.items],
+  }));
+  const extraGroupsMap = new Map();
+
+  for (const rawItem of customShoppingItems) {
+    const item = normalizeCustomShopItem(rawItem);
+    const dayMatch = baseGroups.find(g => g.date_key === item.groupKey);
+    if (dayMatch) {
+      dayMatch.items.unshift(item);
+    } else {
+      const key = `custom-${item.groupKey}`;
+      if (!extraGroupsMap.has(key)) {
+        const dayObj = TRIP_DATA.days.find(d => d.date_key === item.groupKey);
+        const label = dayObj
+          ? `✨ 新增採買｜${dayObj.date_label} ${dayObj.city}`
+          : `✨ 新增採買｜${item.groupKey}`;
+        extraGroupsMap.set(key, {
+          date_key: dayObj ? dayObj.date_key : key,
+          label,
+          items: [],
+        });
+      }
+      extraGroupsMap.get(key).items.unshift(item);
+    }
+  }
+  return [...extraGroupsMap.values(), ...baseGroups];
+}
 
 const wishlistState = {
   items: [],
@@ -2505,6 +2662,13 @@ async function fetchWishlist(silent = false) {
     if (data && data.ok && Array.isArray(data.items)) {
       wishlistState.items = data.items;
       saveLocalWishlist(data.items);
+    }
+    if (data && data.ok && Array.isArray(data.shopping)) {
+      const remoteMap = new Map(data.shopping.map(x => [String(x.id), normalizeCustomShopItem(x)]));
+      const localOnly = customShoppingItems.filter(x => !remoteMap.has(String(x.id)));
+      customShoppingItems = [...remoteMap.values(), ...localOnly];
+      saveCustomShopping(customShoppingItems);
+      if (state.tab === "shopping") renderShopping();
     }
   } catch (e) {
     if (!wishlistState.loaded) wishlistState.items = loadLocalWishlist();
@@ -3246,12 +3410,18 @@ function renderShopRow(item) {
   const warnBadges = (item.warnings || []).map(w =>
     `<span class="badge badge-danger">${esc(w)}</span>`
   ).join("");
+  const delBtn = item.isCustom
+    ? `<button type="button" class="cshop-del-btn" data-cshop-del="${esc(item.id)}" title="移除自訂項目" aria-label="移除 ${esc(item.name)}">✕</button>`
+    : "";
   return `<div class="check-item ${checked ? "checked" : ""}">
     <input type="checkbox" class="ci-box" data-check="${esc(item.id)}" ${checked ? "checked" : ""} aria-label="勾選 ${esc(item.name)}">
     <div class="ci-body">
       <div class="ci-top">
-        <div class="ci-name">${esc(item.name)}</div>
-        <div class="ci-price">${esc(priceStr)}</div>
+        <div class="ci-name">${esc(item.name)}${item.isCustom ? ' <span class="badge" style="background:#FEF3C7;color:#92400E;margin-left:4px;">自訂</span>' : ""}</div>
+        <div style="display:flex;align-items:center;">
+          <div class="ci-price">${esc(priceStr)}</div>
+          ${delBtn}
+        </div>
       </div>
       <div class="ci-tags">${typeBadge}${warnBadges}</div>
       ${item.note ? `<div class="ci-note">${esc(item.note)}</div>` : ""}
@@ -3425,7 +3595,7 @@ function renderItinerary() {
   leftHtml += `<div id="wish-card-slot" style="margin-top:12px;">${renderWishlistCard(day)}</div>`;
 
   // Day-linked Shopping Drawer
-  const dayShopGroup = TRIP_DATA.shopping.groups.find(g => g.date_key === day.date_key);
+  const dayShopGroup = getMergedShoppingGroups().find(g => g.date_key === day.date_key);
   if (dayShopGroup && dayShopGroup.items.length) {
     const doneCnt = dayShopGroup.items.filter(i => state.checks[i.id]).length;
     leftHtml += `<details class="box"><summary>🛍 當日伴手禮與小吃（已買 ${doneCnt}/${dayShopGroup.items.length}）</summary><div class="box-body">
@@ -3520,6 +3690,28 @@ function bindItineraryEvents(container) {
     });
   });
 
+  container.querySelectorAll("[data-cshop-del]").forEach(btn => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.cshopDel;
+      if (!confirm("確定要移除這筆自訂採買項目嗎？")) return;
+      customShoppingItems = customShoppingItems.filter(x => x.id !== id);
+      delete state.checks[id];
+      saveCustomShopping(customShoppingItems);
+      saveChecks();
+      renderItinerary();
+      if (WISHLIST_API_URL) {
+        try {
+          await fetch(WISHLIST_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "deleteShopping", id }),
+          });
+        } catch (err) {}
+      }
+    });
+  });
+
   bindCheckboxes(container);
 }
 
@@ -3610,11 +3802,13 @@ function renderTransport() {
 }
 
 function renderShopping() {
-  const shop = TRIP_DATA.shopping;
-  const allItems = shop.groups.flatMap(g => g.items);
+  const mergedGroups = getMergedShoppingGroups();
+  const allItems = mergedGroups.flatMap(g => g.items);
   const boughtItems = allItems.filter(i => state.checks[i.id]);
   const boughtJpy = boughtItems.reduce((s, i) => s + (i.jpy || 0), 0);
+  const totalJpy = allItems.reduce((s, i) => s + (i.jpy || 0), 0);
   const rate = TRIP_DATA.meta.jpy_rate || 0.21;
+  const totalTwd = Math.round(totalJpy * rate);
 
   const filters = [
     { id: "all", label: `全部 (${allItems.length})` },
@@ -3625,16 +3819,20 @@ function renderShopping() {
     { id: "supermarket", label: "超市採買" }
   ];
 
+  const dayOpts = TRIP_DATA.days.map(d =>
+    `<option value="${esc(d.date_key)}">${esc(d.date_key)} ${esc(d.city.split("／")[0])}</option>`
+  ).join("");
+
   let html = `<div class="card">
     <div class="card-title">
       <span>🛍 伴手禮與超市採買</span>
       <button type="button" class="reset-btn" id="btn-reset-shop">重設勾選</button>
     </div>
     <div class="shop-stats">
-      <div class="stat-box"><div class="stat-label">已買進度</div><div class="stat-val">${boughtItems.length} / ${allItems.length}</div><div class="stat-sub">本機瀏覽器自動保存</div></div>
+      <div class="stat-box"><div class="stat-label">已買進度</div><div class="stat-val">${boughtItems.length} / ${allItems.length}</div><div class="stat-sub">本機自動保存</div></div>
       <div class="stat-box"><div class="stat-label">已買金額</div><div class="stat-val">¥${fmtNum(boughtJpy)}</div><div class="stat-sub">約 NT$${fmtNum(Math.round(boughtJpy * rate))}</div></div>
-      <div class="stat-box"><div class="stat-label">清單參考總計</div><div class="stat-val">¥${fmtNum(shop.total_jpy)}</div><div class="stat-sub">約 NT$${fmtNum(shop.total_twd)}</div></div>
-      <div class="stat-box"><div class="stat-label">尚未購參考額</div><div class="stat-val">¥${fmtNum(Math.max(0, shop.total_jpy - boughtJpy))}</div><div class="stat-sub">不含現場定價品項</div></div>
+      <div class="stat-box"><div class="stat-label">清單參考總計</div><div class="stat-val">¥${fmtNum(totalJpy)}</div><div class="stat-sub">約 NT$${fmtNum(totalTwd)}</div></div>
+      <div class="stat-box"><div class="stat-label">尚未購參考額</div><div class="stat-val">¥${fmtNum(Math.max(0, totalJpy - boughtJpy))}</div><div class="stat-sub">不含現場定價品項</div></div>
     </div>
     <input type="search" class="search-input" id="shop-search" placeholder="搜尋店名、品項、關鍵字（如 草莓、明太子、超市）..." value="${esc(state.shopQuery)}">
     <div class="filter-bar">${filters.map(f =>
@@ -3642,10 +3840,35 @@ function renderShopping() {
     ).join("")}</div>
   </div>`;
 
+  html += `<div class="cshop-card">
+    <div class="cshop-hd">
+      <div class="cshop-title">➕ 快速新增採買項目</div>
+      <span class="muted" style="font-size:11.5px;">${WISHLIST_API_URL ? "☁️ 同步至試算表" : "💾 自動保存本機"}</span>
+    </div>
+    <form class="cshop-form" id="cshop-form">
+      <select class="cshop-select" id="cshop-cat" aria-label="分類或日期">
+        <optgroup label="依分類">
+          <option value="伴手禮">🎁 伴手禮</option>
+          <option value="超市採買">🛒 超市採買</option>
+          <option value="藥妝">💊 藥妝</option>
+          <option value="日本現吃">🍽 日本現吃</option>
+          <option value="其他">📌 其他</option>
+        </optgroup>
+        <optgroup label="依行程日期">${dayOpts}</optgroup>
+      </select>
+      <input type="text" class="cshop-input" id="cshop-name" placeholder="品項名稱（必填，如：福砂屋蜂蜜蛋糕、阿蘇鮮奶）" required>
+      <div class="cshop-row">
+        <input type="number" inputmode="numeric" min="0" step="1" class="cshop-input" id="cshop-jpy" placeholder="預估 JPY（選填）">
+        <input type="text" class="cshop-input" id="cshop-note" placeholder="備註（如：買2盒）">
+      </div>
+      <button type="submit" class="cshop-add-btn" id="cshop-submit-btn">＋ 新增</button>
+    </form>
+  </div>`;
+
   const q = state.shopQuery.trim().toLowerCase();
   let matchedTotal = 0;
 
-  for (const g of shop.groups) {
+  for (const g of mergedGroups) {
     const items = g.items.filter(item => {
       if (state.shopFilter === "todo" && state.checks[item.id]) return false;
       if (state.shopFilter === "done" && !state.checks[item.id]) return false;
@@ -3667,6 +3890,81 @@ function renderShopping() {
 
   const container = document.getElementById("view-shopping");
   container.innerHTML = html;
+
+  const form = document.getElementById("cshop-form");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById("cshop-name");
+      const catEl = document.getElementById("cshop-cat");
+      const jpyEl = document.getElementById("cshop-jpy");
+      const noteEl = document.getElementById("cshop-note");
+      const btn = document.getElementById("cshop-submit-btn");
+      const name = (nameEl.value || "").trim();
+      if (!name) return;
+
+      const jpyRaw = (jpyEl.value || "").trim();
+      const jpyVal = jpyRaw !== "" && !Number.isNaN(Number(jpyRaw)) ? Math.max(0, Math.round(Number(jpyRaw))) : null;
+      const newItem = normalizeCustomShopItem({
+        id: "cshop_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        groupKey: catEl.value || "伴手禮",
+        name,
+        jpy: jpyVal,
+        note: (noteEl.value || "").trim(),
+      });
+
+      customShoppingItems.unshift(newItem);
+      saveCustomShopping(customShoppingItems);
+      state.shopFilter = "all";
+      state.shopQuery = "";
+
+      if (WISHLIST_API_URL) {
+        if (btn) { btn.disabled = true; btn.textContent = "同步中…"; }
+        try {
+          await fetch(WISHLIST_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "addShopping",
+              id: newItem.id,
+              groupKey: newItem.groupKey,
+              name: newItem.name,
+              jpy: newItem.jpy,
+              note: newItem.note,
+            }),
+          });
+          showToast(`✅ 已新增「${name}」並同步至 Google 試算表！`);
+        } catch (err) {
+          showToast(`✅ 已新增「${name}」（已存於本機；試算表同步稍後重試）`);
+        }
+      } else {
+        showToast(`✅ 已新增「${name}」並自動更新總額`);
+      }
+      renderShopping();
+    });
+  }
+
+  container.querySelectorAll("[data-cshop-del]").forEach(btn => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.cshopDel;
+      if (!confirm("確定要移除這筆自訂採買項目嗎？")) return;
+      customShoppingItems = customShoppingItems.filter(x => x.id !== id);
+      delete state.checks[id];
+      saveCustomShopping(customShoppingItems);
+      saveChecks();
+      renderShopping();
+      if (WISHLIST_API_URL) {
+        try {
+          await fetch(WISHLIST_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "deleteShopping", id }),
+          });
+        } catch (err) {}
+      }
+    });
+  });
 
   container.querySelectorAll("[data-sf]").forEach(btn => {
     btn.addEventListener("click", () => {
