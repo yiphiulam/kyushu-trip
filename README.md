@@ -1,7 +1,8 @@
 # 北九州 10 天 9 夜｜互動行程手冊（Kyushu Trip）
 
-🌐 **線上公開網頁（GitHub Pages）**：https://yiphiulam.github.io/kyushu-trip/  
-📦 **GitHub 專案頁面**：https://github.com/yiphiulam/kyushu-trip
+🌐 **線上公開網頁（Netlify，已上線）**：https://yiphiulam-kyushu-trip.netlify.app  
+📦 **GitHub 專案頁面**：https://github.com/yiphiulam/kyushu-trip  
+📄 **備用連結（GitHub Pages）**：https://yiphiulam.github.io/kyushu-trip/
 
 本專案為「北九州 10 天 9 夜（2027/1/4–1/13｜4 位成人）」打造的行動裝置優先（Mobile-First）互動行程手冊，從行程試算表產出脫敏後的單一自包含靜態網頁，並整合互動路線地圖、行程行事曆提醒匯出、旅伴許願池與伴手禮採買清單。
 
@@ -25,6 +26,7 @@
 ```text
 .
 ├── .github/workflows/pages.yml   # GitHub Actions 自動部署 outputs/web 至 GitHub Pages
+├── netlify.toml                  # Netlify 部署設定（publish = "outputs/web"）
 ├── AGENTS.md                     # 專案協作規範與工作流程說明
 ├── README.md                     # 專案說明與公開網頁連結
 ├── outputs/
