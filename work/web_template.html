@@ -1064,15 +1064,19 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
 .map-locate-btn:hover { background: #FEF3C7; }
 .tl-event.map-linked, .meal-card.map-linked {
   cursor: pointer;
-  transition: border-color .18s, box-shadow .18s, background .18s;
+  transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .18s ease;
 }
 .tl-event.map-linked:hover {
   border-color: #93C5FD;
   box-shadow: 0 2px 8px rgba(23, 54, 93, 0.10);
 }
 .tl-event.map-linked-active, .meal-card.map-linked-active {
-  border-color: #D97706 !important;
-  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25) !important;
+  border-color: #F59E0B !important;
+  background: rgba(255, 251, 235, 0.88) !important;
+  box-shadow: 0 0 0 2.5px rgba(245, 158, 11, 0.50), 0 4px 12px rgba(217, 119, 6, 0.12) !important;
+}
+.tl-event.map-linked-active .tl-num {
+  background: #D97706 !important;
 }
 
 /* Wishlist (旅伴許願池) */
@@ -1386,6 +1390,12 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 18px;
     align-items: start;
+  }
+  .itinerary-list-col {
+    max-height: calc(100vh - 122px);
+    overflow-y: auto;
+    padding: 3px 8px 24px 3px;
+    scrollbar-width: thin;
   }
   .itinerary-map-col,
   .itinerary-map-col.mobile-open {
@@ -2052,12 +2062,37 @@ function fitBeppuView(scope) {
   beppuMapState.map.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
 }
 
-function highlightItineraryCards(idx) {
+function assignItineraryStopIds(container) {
+  if (!container) return;
+  const assigned = new Set();
+  container.querySelectorAll(".tl-event[data-map-stop]").forEach(el => {
+    const idx = el.dataset.mapStop;
+    if (!assigned.has(idx)) {
+      el.id = `itinerary-stop-${idx}`;
+      assigned.add(idx);
+    }
+  });
+  container.querySelectorAll(".meal-card[data-map-stop]").forEach(el => {
+    const idx = el.dataset.mapStop;
+    if (!assigned.has(idx)) {
+      el.id = `itinerary-stop-${idx}`;
+      assigned.add(idx);
+    }
+  });
+}
+
+function highlightItineraryCards(idx, shouldScroll = false) {
   const root = document.getElementById("view-itinerary");
   if (!root) return;
   root.querySelectorAll(".map-linked-active").forEach(el => el.classList.remove("map-linked-active"));
   if (idx >= 0) {
     root.querySelectorAll(`[data-map-stop="${idx}"]`).forEach(el => el.classList.add("map-linked-active"));
+    if (shouldScroll && isDesktopViewport()) {
+      const target = document.getElementById(`itinerary-stop-${idx}`) || root.querySelector(`[data-map-stop="${idx}"]`);
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
   }
 }
 
@@ -2116,7 +2151,7 @@ function focusBeppuStop(idx, opts = {}) {
       pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     }
   });
-  highlightItineraryCards(idx);
+  highlightItineraryCards(idx, !opts.fromList);
 }
 
 function togglePlayBeppuRoute() {
@@ -3459,13 +3494,15 @@ function bindItineraryEvents(container) {
     });
   });
 
+  assignItineraryStopIds(container);
+
   const jumpToStop = (idx) => {
     if (!isDesktopViewport()) {
       state.mobileMapOpen = true;
       syncMobileMapUI(false);
-      setTimeout(() => focusBeppuStop(idx), 100);
+      setTimeout(() => focusBeppuStop(idx, { fromList: true }), 100);
     } else {
-      focusBeppuStop(idx);
+      focusBeppuStop(idx, { fromList: true });
     }
   };
 
