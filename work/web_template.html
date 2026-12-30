@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#17365D">
 <title>北九州 10天9夜｜行程手冊</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 :root {
   --navy: #17365D;
@@ -594,6 +596,264 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   margin-top: 18px;
 }
 
+/* 1/4 Beppu Interactive Route Map */
+.beppu-map-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.bmap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bmap-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bmap-top-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bmap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .12s;
+  font-family: inherit;
+}
+.bmap-btn:hover { background: var(--ice-soft); border-color: #93C5FD; }
+.bmap-btn:active { transform: scale(0.97); }
+.bmap-btn.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.bmap-btn.primary:hover { background: var(--navy-soft); }
+.bmap-btn.playing {
+  background: #D97706;
+  border-color: #D97706;
+  color: #fff;
+}
+.bmap-btn.playing:hover { background: #B45309; }
+.bmap-body { margin-top: 10px; }
+.bmap-body.collapsed { display: none; }
+.bmap-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.bmap-status {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--ice-soft);
+  border: 1px solid #BFDBFE;
+  border-radius: 999px;
+  padding: 4px 10px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bmap-canvas {
+  width: 100%;
+  height: 320px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #E8EEF5;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.bmap-fallback {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bmap-stops-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 2px 2px;
+  scrollbar-width: thin;
+}
+.bmap-stop-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.bmap-stop-pill:hover { background: var(--ice-soft); border-color: #93C5FD; }
+.bmap-stop-pill .num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bmap-stop-pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.bmap-stop-pill.active .num {
+  background: #F59E0B;
+  color: #fff;
+}
+.bmap-pin-wrap { background: transparent; border: none; }
+.bmap-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 6px rgba(15, 37, 66, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+  transition: transform .22s ease, background .22s ease;
+}
+.bmap-pin.visited { background: #2563EB; }
+.bmap-pin.active {
+  background: #D97706;
+  transform: scale(1.24);
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.32), 0 3px 10px rgba(15, 37, 66, 0.45);
+  animation: bmapPulse 1.5s infinite;
+}
+@keyframes bmapPulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55), 0 3px 10px rgba(15, 37, 66, 0.4); }
+  70% { box-shadow: 0 0 0 11px rgba(245, 158, 11, 0), 0 3px 10px rgba(15, 37, 66, 0.4); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 3px 10px rgba(15, 37, 66, 0.4); }
+}
+.bmap-popup {
+  min-width: 210px;
+  max-width: 270px;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: var(--text);
+  line-height: 1.45;
+}
+.bmap-popup-hd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.bmap-popup-num {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bmap-popup-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.bmap-popup-row {
+  font-size: 12px;
+  margin-top: 3px;
+  color: #334155;
+}
+.bmap-popup-row strong { color: var(--navy); }
+.bmap-gmaps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bmap-gmaps-btn:hover { background: var(--navy-soft); }
+.leaflet-popup-content { margin: 11px 13px; }
+.leaflet-popup-content-wrapper { border-radius: 12px; }
+.map-locate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #FCD34D;
+  background: #FFFBEB;
+  color: #92400E;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.map-locate-btn:hover { background: #FEF3C7; }
+.tl-event.map-linked, .meal-card.map-linked {
+  cursor: pointer;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.tl-event.map-linked:hover {
+  border-color: #93C5FD;
+  box-shadow: 0 2px 8px rgba(23, 54, 93, 0.10);
+}
+.tl-event.map-linked-active, .meal-card.map-linked-active {
+  border-color: #D97706 !important;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25) !important;
+}
+
 @media (min-width: 768px) {
   .desktop-nav { display: block; }
   .bottom-nav { display: none; }
@@ -603,6 +863,7 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
   .kpi-grid { grid-template-columns: repeat(4, 1fr); }
   .shop-stats { grid-template-columns: repeat(4, 1fr); }
+  .bmap-canvas { height: 400px; }
 }
 </style>
 </head>
@@ -676,6 +937,492 @@ const state = {
   shopQuery: "",
   checks: loadChecks()
 };
+
+const BEPPU_DAY1_STOPS = [
+  {
+    placeId: "kitakyushu-airport",
+    name: "北九州機場（3人出發）",
+    shortName: "北九州機場",
+    lat: 33.8459,
+    lng: 131.0350,
+    zoom: 12,
+    time: "06:15 抵達",
+    transport: "06:52 機場巴士 → 朽網站 → 07:24 Sonic 1號自由席 → 08:33 別府站",
+    note: "星悅航空 7G800（03:00 台北 → 06:15 北九州機場）；錯過 06:52 巴士改走小倉",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%B9%9D%E5%B7%9E%E6%A9%9F%E5%A0%B4+Kitakyushu+Airport",
+  },
+  {
+    placeId: "beppu-station",
+    name: "別府站（四人會合）",
+    shortName: "別府站",
+    lat: 33.2795,
+    lng: 131.5003,
+    zoom: 15,
+    time: "08:33 抵達／11:40 四人會合",
+    transport: "3人 08:33 抵別府；第4人 09:21 Sonic 11號 → 11:33 抵達別府站閘口會合",
+    note: "會合後先回飯店寄放第4人行李，再於別府駅前⑤搭 12:02 龜之井巴士23號",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%88%A5%E5%BA%9C%E9%A7%85+Beppu+Station",
+  },
+  {
+    placeId: "hotel-beppu",
+    name: "別府龜之井飯店（寄放行李／住宿）",
+    shortName: "別府龜之井飯店",
+    lat: 33.2828,
+    lng: 131.5022,
+    zoom: 16,
+    time: "08:40 寄放／11:45 寄放／晚間入住",
+    transport: "別府站步行約 5 分",
+    note: "標準四人房（已付）；早午兩次寄放行李，晚上回飯店大浴場泡溫泉",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BE%9C%E4%B9%8B%E4%BA%95%E9%85%92%E5%BA%97+%E5%88%A5%E5%BA%9C+Kamenoi+Hotel+Beppu",
+  },
+  {
+    placeId: "tomonaga-bakery",
+    name: "友永麵包屋",
+    shortName: "友永麵包屋",
+    lat: 33.2847,
+    lng: 131.5097,
+    zoom: 16,
+    time: "約 08:50–09:10",
+    transport: "從別府龜之井飯店步行約 15 分",
+    note: "3人外帶人氣老字號麵包當早餐",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%8F%8B%E6%B0%B8%E3%83%91%E3%83%B3%E5%B1%8B+%E5%88%A5%E5%BA%9C",
+  },
+  {
+    placeId: "beppu-station-market",
+    name: "別府站市場",
+    shortName: "別府站市場",
+    lat: 33.2767,
+    lng: 131.4991,
+    zoom: 16,
+    time: "約 09:20–11:20",
+    transport: "從友永麵包屋步行約 10 分",
+    note: "於別府站市場附近吃早餐、輕鬆逛街，等待 11:40 別府站四人會合",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%B9%E3%81%A3%E3%81%B7%E9%A7%85%E5%B8%82%E5%A0%B4+%E5%88%A5%E5%BA%9C",
+  },
+  {
+    placeId: "suiten-beppu",
+    name: "活魚廻転寿し 水天 別府石垣店",
+    shortName: "水天壽司",
+    lat: 33.3052,
+    lng: 131.4943,
+    zoom: 15,
+    time: "12:25–13:25",
+    transport: "12:02 龜之井巴士23號（別府駅前⑤ → 12:18 北石垣；¥270）→ 步行 2–3 分",
+    note: "午餐｜不能預約；1/4 營業 11:00–15:00（LO 14:30）；午餐御膳停售",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%B4%BB%E9%AD%9A%E5%BB%BB%E8%BB%A2%E5%AF%BF%E3%81%97+%E6%B0%B4%E5%A4%A9+%E5%88%A5%E5%BA%9C%E7%9F%B3%E5%9E%A3%E5%BA%97",
+  },
+  {
+    placeId: "workman-beppu",
+    name: "Workman Plus Beppu",
+    shortName: "Workman Plus",
+    lat: 33.3013,
+    lng: 131.4910,
+    zoom: 15,
+    time: "13:40–14:05",
+    transport: "從水天步行約 13 分（800m）",
+    note: "採購保暖與防風機能衣物",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Workman+Plus+Beppu+%E5%88%A5%E5%BA%9C",
+  },
+  {
+    placeId: "amamichaya-beppu",
+    name: "別府甘味茶屋",
+    shortName: "別府甘味茶屋",
+    lat: 33.3105,
+    lng: 131.4866,
+    zoom: 15,
+    time: "14:25–15:10",
+    transport: "從 Workman Plus 步行約 17 分（1.2km）",
+    note: "下午茶休憩；餐後步行 1 分至「別府綜合廳舍前」搭巴士",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E7%94%98%E5%91%B3%E8%8C%B6%E5%B1%8B+%E5%88%A5%E5%BA%9C+Amamichaya",
+  },
+  {
+    placeId: "umijigoku",
+    name: "海地獄",
+    shortName: "海地獄",
+    lat: 33.3168,
+    lng: 131.4687,
+    zoom: 16,
+    time: "15:35–16:10",
+    transport: "15:24 龜之井巴士24號（別府綜合廳舍前 → 15:32；2027班次待覆核）",
+    note: "別府地獄巡禮代表景點（鈷藍色溫泉池）",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C",
+  },
+  {
+    placeId: "oniishibozu",
+    name: "鬼石坊主地獄",
+    shortName: "鬼石坊主地獄",
+    lat: 33.3153,
+    lng: 131.4696,
+    zoom: 16,
+    time: "16:12–16:35",
+    transport: "從海地獄步行約 1 分",
+    note: "灰色熱泥泉；若行程延誤時可取消此站",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%AC%BC%E7%9F%B3%E5%9D%8A%E4%B8%BB%E5%9C%B0%E7%8D%84+%E5%88%A5%E5%BA%9C",
+  },
+  {
+    placeId: "myoban-yunosato",
+    name: "明礬湯之花 湯の里",
+    shortName: "明礬湯の里",
+    lat: 33.3177,
+    lng: 131.4537,
+    zoom: 16,
+    time: "16:55–17:40",
+    transport: "16:45 龜之井巴士5號 → 16:52 地藏湯前 → 步行 3 分（2027班次待覆核）",
+    note: "參觀湯之花小屋；17:49 地藏湯前搭龜之井巴士5號返別府駅西口（18:17）",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E7%A4%AC+%E6%B9%AF%E3%81%AE%E9%87%8C+%E5%88%A5%E5%BA%9C",
+  },
+  {
+    placeId: "toyotsune-beppu",
+    name: "天丼 とよ常本店",
+    shortName: "天丼 とよ常",
+    lat: 33.2798,
+    lng: 131.5070,
+    zoom: 16,
+    time: "約 18:29",
+    transport: "別府駅西口步行約 12 分；餐後步行 10–15 分返飯店",
+    note: "晚餐｜不接受訂位；出發前致電 0977-22-3274 確認 1/4 營業",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E4%B8%BC+%E3%81%A8%E3%82%88%E5%B8%B8+%E6%9C%AC%E5%BA%97+%E5%88%A5%E5%BA%9C",
+  },
+];
+
+const beppuMapState = {
+  map: null,
+  tileLayer: null,
+  tileStyle: "voyager",
+  markers: [],
+  baseLine: null,
+  activeLine: null,
+  activeIdx: -1,
+  playing: false,
+  timer: null,
+  expanded: true,
+};
+
+function findBeppuStopIndex(places) {
+  if (!places || !places.length) return -1;
+  for (const p of places) {
+    const idx = BEPPU_DAY1_STOPS.findIndex(s => s.placeId === p.id);
+    if (idx !== -1) return idx;
+  }
+  return -1;
+}
+
+function stopBeppuPlay() {
+  beppuMapState.playing = false;
+  if (beppuMapState.timer) {
+    clearTimeout(beppuMapState.timer);
+    beppuMapState.timer = null;
+  }
+  const btn = document.getElementById("bmap-play-btn");
+  if (btn) {
+    btn.classList.remove("playing");
+    btn.classList.add("primary");
+    btn.textContent = "▶ 播放當日路線";
+  }
+}
+
+function destroyBeppuMap() {
+  stopBeppuPlay();
+  if (beppuMapState.map) {
+    beppuMapState.map.remove();
+    beppuMapState.map = null;
+  }
+  beppuMapState.tileLayer = null;
+  beppuMapState.markers = [];
+  beppuMapState.baseLine = null;
+  beppuMapState.activeLine = null;
+  beppuMapState.activeIdx = -1;
+}
+
+function makeBeppuPinIcon(num, mode) {
+  const cls = mode === "active" ? "bmap-pin active" : mode === "visited" ? "bmap-pin visited" : "bmap-pin";
+  return window.L.divIcon({
+    className: "bmap-pin-wrap",
+    html: `<div class="${cls}">${num}</div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -16],
+  });
+}
+
+function buildBeppuPopupHtml(stop, idx) {
+  const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}`;
+  return `<div class="bmap-popup">
+    <div class="bmap-popup-hd">
+      <span class="bmap-popup-num">${idx + 1}</span>
+      <span class="bmap-popup-name">${esc(stop.name)}</span>
+    </div>
+    <div class="bmap-popup-row"><strong>🕒 時間：</strong>${esc(stop.time)}</div>
+    <div class="bmap-popup-row"><strong>🚌 交通：</strong>${esc(stop.transport)}</div>
+    <div class="bmap-popup-row"><strong>📝 備註：</strong>${esc(stop.note)}</div>
+    <a class="bmap-gmaps-btn" href="${esc(navUrl)}" target="_blank" rel="noopener noreferrer">🧭 開啟 Google 地圖導航</a>
+  </div>`;
+}
+
+function applyBeppuTileLayer() {
+  if (!beppuMapState.map || !window.L) return;
+  if (beppuMapState.tileLayer) {
+    beppuMapState.map.removeLayer(beppuMapState.tileLayer);
+  }
+  const url = beppuMapState.tileStyle === "positron"
+    ? "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+    : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  beppuMapState.tileLayer = window.L.tileLayer(url, {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+    subdomains: "abcd",
+    maxZoom: 19,
+  }).addTo(beppuMapState.map);
+}
+
+function fitBeppuView(scope) {
+  if (!beppuMapState.map || !window.L) return;
+  const subset = scope === "all" ? BEPPU_DAY1_STOPS : BEPPU_DAY1_STOPS.slice(1);
+  const bounds = window.L.latLngBounds(subset.map(s => [s.lat, s.lng]));
+  beppuMapState.map.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
+}
+
+function highlightItineraryCards(idx) {
+  const root = document.getElementById("view-itinerary");
+  if (!root) return;
+  root.querySelectorAll(".map-linked-active").forEach(el => el.classList.remove("map-linked-active"));
+  if (idx >= 0) {
+    root.querySelectorAll(`[data-map-stop="${idx}"]`).forEach(el => el.classList.add("map-linked-active"));
+  }
+}
+
+function focusBeppuStop(idx, opts = {}) {
+  if (idx < 0 || idx >= BEPPU_DAY1_STOPS.length) return;
+  if (!opts.fromPlay) stopBeppuPlay();
+
+  if (!beppuMapState.expanded) {
+    beppuMapState.expanded = true;
+    const body = document.getElementById("bmap-body");
+    const toggleBtn = document.getElementById("bmap-toggle-btn");
+    if (body) body.classList.remove("collapsed");
+    if (toggleBtn) toggleBtn.textContent = "收合地圖";
+    if (beppuMapState.map) setTimeout(() => beppuMapState.map.invalidateSize(), 60);
+  }
+
+  beppuMapState.activeIdx = idx;
+  const stop = BEPPU_DAY1_STOPS[idx];
+
+  if (beppuMapState.map && window.L) {
+    beppuMapState.markers.forEach((m, i) => {
+      const mode = i === idx ? "active" : i < idx ? "visited" : "idle";
+      m.setIcon(makeBeppuPinIcon(i + 1, mode));
+      m.setZIndexOffset(i === idx ? 1000 : i);
+    });
+    if (beppuMapState.activeLine) {
+      beppuMapState.activeLine.setLatLngs(BEPPU_DAY1_STOPS.slice(0, idx + 1).map(s => [s.lat, s.lng]));
+    }
+    const marker = beppuMapState.markers[idx];
+    const targetZoom = stop.zoom || 15;
+    const isSameSpot = beppuMapState.map.getCenter().distanceTo([stop.lat, stop.lng]) < 15 && beppuMapState.map.getZoom() === targetZoom;
+    if (isSameSpot) {
+      if (marker) marker.openPopup();
+    } else {
+      beppuMapState.map.flyTo([stop.lat, stop.lng], targetZoom, {
+        duration: opts.instant ? 0.5 : 1.25,
+        easeLinearity: 0.25,
+      });
+      beppuMapState.map.once("moveend", () => {
+        if (beppuMapState.activeIdx === idx && marker && beppuMapState.map) {
+          marker.openPopup();
+        }
+      });
+    }
+  }
+
+  const statusEl = document.getElementById("bmap-status");
+  if (statusEl) {
+    statusEl.textContent = `第 ${idx + 1} / ${BEPPU_DAY1_STOPS.length} 站｜${stop.shortName}`;
+  }
+  document.querySelectorAll(".bmap-stop-pill").forEach((pill, i) => {
+    const isAct = i === idx;
+    pill.classList.toggle("active", isAct);
+    if (isAct && pill.scrollIntoView) {
+      pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  });
+  highlightItineraryCards(idx);
+}
+
+function togglePlayBeppuRoute() {
+  if (beppuMapState.playing) {
+    stopBeppuPlay();
+    return;
+  }
+  if (!beppuMapState.map) return;
+
+  beppuMapState.playing = true;
+  const btn = document.getElementById("bmap-play-btn");
+  if (btn) {
+    btn.classList.remove("primary");
+    btn.classList.add("playing");
+    btn.textContent = "⏸ 暫停播放";
+  }
+
+  let nextIdx = beppuMapState.activeIdx >= 0 && beppuMapState.activeIdx < BEPPU_DAY1_STOPS.length - 1
+    ? beppuMapState.activeIdx + 1
+    : 0;
+
+  const step = () => {
+    if (!beppuMapState.playing) return;
+    focusBeppuStop(nextIdx, { fromPlay: true });
+    if (nextIdx >= BEPPU_DAY1_STOPS.length - 1) {
+      beppuMapState.timer = setTimeout(() => stopBeppuPlay(), 3400);
+      return;
+    }
+    nextIdx += 1;
+    beppuMapState.timer = setTimeout(step, 3400);
+  };
+  step();
+}
+
+function renderBeppuMapCard() {
+  const pillsHtml = BEPPU_DAY1_STOPS.map((s, i) =>
+    `<button type="button" class="bmap-stop-pill" data-bmap-pill="${i}"><span class="num">${i + 1}</span><span>${esc(s.shortName)}</span></button>`
+  ).join("");
+  return `<div class="beppu-map-card" id="beppu-map-card">
+    <div class="bmap-top">
+      <div class="bmap-title">🗺 1/4 別府互動路線地圖</div>
+      <div class="bmap-top-actions">
+        <button type="button" class="bmap-btn" id="bmap-view-city" title="聚焦別府市區 11 站">別府市區</button>
+        <button type="button" class="bmap-btn" id="bmap-view-all" title="顯示含北九州機場全路線">全路線</button>
+        <button type="button" class="bmap-btn" id="bmap-style-btn" title="切換 CartoDB 底圖風格">${beppuMapState.tileStyle === "voyager" ? "底圖：Voyager" : "底圖：Positron"}</button>
+        <button type="button" class="bmap-btn" id="bmap-toggle-btn">${beppuMapState.expanded ? "收合地圖" : "展開地圖"}</button>
+      </div>
+    </div>
+    <div class="bmap-body ${beppuMapState.expanded ? "" : "collapsed"}" id="bmap-body">
+      <div class="bmap-controls">
+        <button type="button" class="bmap-btn primary" id="bmap-play-btn">▶ 播放當日路線</button>
+        <button type="button" class="bmap-btn" id="bmap-prev-btn" aria-label="上一站">⏮ 上一站</button>
+        <button type="button" class="bmap-btn" id="bmap-next-btn" aria-label="下一站">⏭ 下一站</button>
+        <button type="button" class="bmap-btn" id="bmap-reset-btn">🔄 重置</button>
+        <div class="bmap-status" id="bmap-status">共 ${BEPPU_DAY1_STOPS.length} 站｜點擊標記或下方行程連動</div>
+      </div>
+      <div class="bmap-canvas" id="beppu-route-map"></div>
+      <div class="bmap-stops-bar" id="bmap-stops-bar">${pillsHtml}</div>
+    </div>
+  </div>`;
+}
+
+function initBeppuMap() {
+  destroyBeppuMap();
+  const el = document.getElementById("beppu-route-map");
+  if (!el) return;
+
+  const toggleBtn = document.getElementById("bmap-toggle-btn");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      beppuMapState.expanded = !beppuMapState.expanded;
+      const body = document.getElementById("bmap-body");
+      if (body) body.classList.toggle("collapsed", !beppuMapState.expanded);
+      toggleBtn.textContent = beppuMapState.expanded ? "收合地圖" : "展開地圖";
+      if (!beppuMapState.expanded) stopBeppuPlay();
+      else if (beppuMapState.map) setTimeout(() => beppuMapState.map.invalidateSize(), 60);
+    });
+  }
+
+  if (typeof window.L === "undefined") {
+    el.innerHTML = `<div class="bmap-fallback">無法載入 Leaflet 地圖套件（可能處於離線狀態）。仍可使用下方行程的 Google 地圖連結。</div>`;
+    return;
+  }
+
+  const map = window.L.map(el, {
+    scrollWheelZoom: false,
+    zoomControl: true,
+  });
+  beppuMapState.map = map;
+  applyBeppuTileLayer();
+
+  const allCoords = BEPPU_DAY1_STOPS.map(s => [s.lat, s.lng]);
+  beppuMapState.baseLine = window.L.polyline(allCoords, {
+    color: "#3B82F6",
+    weight: 3,
+    opacity: 0.72,
+    dashArray: "7, 7",
+  }).addTo(map);
+
+  beppuMapState.activeLine = window.L.polyline([], {
+    color: "#17365D",
+    weight: 4,
+    opacity: 0.92,
+  }).addTo(map);
+
+  beppuMapState.markers = BEPPU_DAY1_STOPS.map((stop, idx) => {
+    const marker = window.L.marker([stop.lat, stop.lng], {
+      icon: makeBeppuPinIcon(idx + 1, "idle"),
+      zIndexOffset: idx,
+    }).addTo(map);
+    marker.bindPopup(buildBeppuPopupHtml(stop, idx), { maxWidth: 280 });
+    marker.on("click", () => {
+      focusBeppuStop(idx);
+    });
+    return marker;
+  });
+
+  fitBeppuView("city");
+
+  const playBtn = document.getElementById("bmap-play-btn");
+  if (playBtn) playBtn.addEventListener("click", togglePlayBeppuRoute);
+
+  const prevBtn = document.getElementById("bmap-prev-btn");
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      const target = beppuMapState.activeIdx > 0 ? beppuMapState.activeIdx - 1 : BEPPU_DAY1_STOPS.length - 1;
+      focusBeppuStop(target);
+    });
+  }
+
+  const nextBtn = document.getElementById("bmap-next-btn");
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      const target = beppuMapState.activeIdx < BEPPU_DAY1_STOPS.length - 1 ? beppuMapState.activeIdx + 1 : 0;
+      focusBeppuStop(target);
+    });
+  }
+
+  const resetBtn = document.getElementById("bmap-reset-btn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      stopBeppuPlay();
+      beppuMapState.activeIdx = -1;
+      beppuMapState.markers.forEach((m, i) => {
+        m.setIcon(makeBeppuPinIcon(i + 1, "idle"));
+        m.setZIndexOffset(i);
+        m.closePopup();
+      });
+      if (beppuMapState.activeLine) beppuMapState.activeLine.setLatLngs([]);
+      document.querySelectorAll(".bmap-stop-pill.active").forEach(p => p.classList.remove("active"));
+      highlightItineraryCards(-1);
+      const statusEl = document.getElementById("bmap-status");
+      if (statusEl) statusEl.textContent = `共 ${BEPPU_DAY1_STOPS.length} 站｜點擊標記或下方行程連動`;
+      fitBeppuView("city");
+    });
+  }
+
+  const cityBtn = document.getElementById("bmap-view-city");
+  if (cityBtn) cityBtn.addEventListener("click", () => { stopBeppuPlay(); fitBeppuView("city"); });
+
+  const allBtn = document.getElementById("bmap-view-all");
+  if (allBtn) allBtn.addEventListener("click", () => { stopBeppuPlay(); fitBeppuView("all"); });
+
+  const styleBtn = document.getElementById("bmap-style-btn");
+  if (styleBtn) {
+    styleBtn.addEventListener("click", () => {
+      beppuMapState.tileStyle = beppuMapState.tileStyle === "voyager" ? "positron" : "voyager";
+      applyBeppuTileLayer();
+      styleBtn.textContent = beppuMapState.tileStyle === "voyager" ? "底圖：Voyager" : "底圖：Positron";
+    });
+  }
+
+  document.querySelectorAll("[data-bmap-pill]").forEach(pill => {
+    pill.addEventListener("click", () => {
+      focusBeppuStop(Number(pill.dataset.bmapPill));
+    });
+  });
+}
 
 function loadChecks() {
   try {
@@ -793,12 +1540,19 @@ function renderDayStrip() {
   }
 }
 
-function renderMeal(title, meal) {
+function renderMeal(title, meal, dayKey) {
   if (!meal || !meal.text) return "";
-  return `<div class="meal-card">
+  const stopIdx = dayKey === "1/4" ? findBeppuStopIndex(meal.places) : -1;
+  const linkedAttr = stopIdx >= 0 ? ` data-map-stop="${stopIdx}"` : "";
+  const linkedCls = stopIdx >= 0 ? " map-linked" : "";
+  const locateBtn = stopIdx >= 0
+    ? `<div class="chip-row"><button type="button" class="map-locate-btn" data-map-locate="${stopIdx}">🗺 #${stopIdx + 1} 在地圖查看</button></div>`
+    : "";
+  return `<div class="meal-card${linkedCls}"${linkedAttr}>
     <div class="meal-hd">🍽 ${esc(title)}</div>
     <div class="tl-text">${esc(meal.text)}</div>
     ${renderPlaceChips(meal.places)}
+    ${locateBtn}
   </div>`;
 }
 
@@ -813,10 +1567,17 @@ function renderSectionBlocks(label, blocks, dayKey) {
       </div>`;
     } else {
       const showDazaifu = dayKey === "1/12" && (b.text.includes("太宰府天滿宮") || b.text.includes("已標注甜點店"));
-      html += `<div class="tl-event">
+      const stopIdx = dayKey === "1/4" ? findBeppuStopIndex(b.places) : -1;
+      const linkedAttr = stopIdx >= 0 ? ` data-map-stop="${stopIdx}"` : "";
+      const linkedCls = stopIdx >= 0 ? " map-linked" : "";
+      const locateBtn = stopIdx >= 0
+        ? `<div class="chip-row"><button type="button" class="map-locate-btn" data-map-locate="${stopIdx}">🗺 #${stopIdx + 1} 在地圖查看</button></div>`
+        : "";
+      html += `<div class="tl-event${linkedCls}"${linkedAttr}>
         ${b.time ? `<div class="tl-time">${esc(b.time)}</div>` : ""}
         <div class="tl-text">${esc(b.text)}</div>
         ${renderPlaceChips(b.places)}
+        ${locateBtn}
         ${showDazaifu ? renderDazaifuBox() : ""}
       </div>`;
     }
@@ -975,17 +1736,21 @@ function renderItinerary() {
     </div>
   </div>`;
 
+  if (day.date_key === "1/4") {
+    html += renderBeppuMapCard();
+  }
+
   if (day.notes && day.notes.length) {
     html += `<details class="box"><summary>⚠️ 預約與當日注意事項（${day.notes.length} 則）</summary><div class="box-body">
       <ul class="note-list">${day.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
     </div></details>`;
   }
 
-  html += renderMeal("早餐", day.meals.breakfast);
+  html += renderMeal("早餐", day.meals.breakfast, day.date_key);
   html += renderSectionBlocks("上午行程", day.sections.morning, day.date_key);
-  html += renderMeal("午餐", day.meals.lunch);
+  html += renderMeal("午餐", day.meals.lunch, day.date_key);
   html += renderSectionBlocks("下午行程", day.sections.afternoon, day.date_key);
-  html += renderMeal("晚餐", day.meals.dinner);
+  html += renderMeal("晚餐", day.meals.dinner, day.date_key);
   html += renderSectionBlocks("晚上行程", day.sections.evening, day.date_key);
 
   // Day-linked Shopping Drawer
@@ -1027,6 +1792,11 @@ function renderItinerary() {
 
   container.innerHTML = html;
   bindItineraryEvents(container);
+  if (day.date_key === "1/4") {
+    initBeppuMap();
+  } else {
+    destroyBeppuMap();
+  }
 }
 
 function bindItineraryEvents(container) {
@@ -1036,6 +1806,29 @@ function bindItineraryEvents(container) {
       renderAll();
     });
   });
+
+  const jumpToStop = (idx) => {
+    const mapCard = document.getElementById("beppu-map-card");
+    if (mapCard && mapCard.scrollIntoView) {
+      mapCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    focusBeppuStop(idx);
+  };
+
+  container.querySelectorAll("[data-map-locate]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      jumpToStop(Number(btn.dataset.mapLocate));
+    });
+  });
+
+  container.querySelectorAll("[data-map-stop]").forEach(card => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button, input, summary")) return;
+      jumpToStop(Number(card.dataset.mapStop));
+    });
+  });
+
   bindCheckboxes(container);
 }
 
@@ -1366,10 +2159,13 @@ function renderAll() {
   document.getElementById("view-budget").classList.toggle("hidden", state.tab !== "budget");
 
   if (state.tab === "itinerary") renderItinerary();
-  else if (state.tab === "transport") renderTransport();
-  else if (state.tab === "shopping") renderShopping();
-  else if (state.tab === "checklist") renderChecklist();
-  else if (state.tab === "budget") renderBudget();
+  else {
+    destroyBeppuMap();
+    if (state.tab === "transport") renderTransport();
+    else if (state.tab === "shopping") renderShopping();
+    else if (state.tab === "checklist") renderChecklist();
+    else if (state.tab === "budget") renderBudget();
+  }
 }
 
 function init() {
