@@ -54,31 +54,33 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .app-header {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
   background: var(--navy);
   color: #fff;
   box-shadow: 0 2px 8px rgba(15, 37, 66, 0.18);
 }
 .header-inner {
-  max-width: 960px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 10px 14px;
+  height: 52px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
-.brand { min-width: 0; }
+.brand { min-width: 0; flex-shrink: 1; }
 .brand-title {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 800;
   letter-spacing: 0.2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .brand-sub {
-  font-size: 11.5px;
+  display: none;
+  font-size: 11px;
   color: #CBD5E1;
   white-space: nowrap;
   overflow: hidden;
@@ -93,102 +95,146 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .hbtn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   min-height: 36px;
-  padding: 0 10px;
+  padding: 0 11px;
   border-radius: 999px;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   background: rgba(255, 255, 255, 0.14);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.22);
   white-space: nowrap;
+  cursor: pointer;
 }
 .hbtn:hover, .hbtn:active { background: rgba(255, 255, 255, 0.24); }
 .hbtn.accent { background: #F59E0B; color: #111827; border-color: #F59E0B; }
+.hbtn.icon-only { min-width: 40px; padding: 0 10px; }
 
-/* Desktop Top Nav */
+/* Header Dropdown Menu */
+.hdr-menu-wrap { position: relative; }
+.hdr-menu-label-desktop { display: none; }
+.hdr-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 37, 66, 0.22);
+  padding: 6px;
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+.hdr-dropdown.open { display: flex; }
+.hdr-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hdr-dd-item:hover { background: var(--ice-soft); color: var(--navy); }
+
+/* Desktop Inline Nav (hidden < 1024px) */
 .desktop-nav {
   display: none;
-  background: var(--navy-dark);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.desktop-nav-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 14px;
-  display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  justify-content: center;
 }
 .dnav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 16px;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
   color: #CBD5E1;
-  font-size: 14px;
-  font-weight: 600;
-  border-bottom: 3px solid transparent;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
 }
-.dnav-btn.active { color: #fff; border-bottom-color: #60A5FA; }
+.dnav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.dnav-btn.active { background: rgba(255, 255, 255, 0.2); color: #fff; }
 
-/* Day Strip */
+/* Single-Row Compact Day Strip */
 .day-strip-wrap {
   position: sticky;
-  top: 58px;
-  z-index: 40;
+  top: 52px;
+  z-index: 45;
   background: rgba(241, 245, 249, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
 .day-strip {
-  max-width: 960px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 8px 12px;
+  padding: 6px 12px;
   display: flex;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
   overflow-x: auto;
+  white-space: nowrap;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 .day-strip::-webkit-scrollbar { display: none; }
 .day-pill {
   flex: 0 0 auto;
-  min-width: 68px;
-  min-height: 46px;
-  padding: 6px 11px;
-  border-radius: 12px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
   background: var(--card);
   border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  gap: 5px;
+  white-space: nowrap;
   transition: transform 0.12s ease, background 0.12s ease;
 }
-.day-pill .dp-date { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.2; }
-.day-pill .dp-city { font-size: 11px; color: var(--muted); max-width: 78px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-pill .dp-date { font-size: 12.5px; font-weight: 800; color: var(--navy); line-height: 1; }
+.day-pill .dp-city { font-size: 11.5px; color: var(--muted); line-height: 1; }
 .day-pill.active { background: var(--navy); border-color: var(--navy); }
 .day-pill.active .dp-date { color: #fff; }
 .day-pill.active .dp-city { color: #BFDBFE; }
-.day-pill.has-backup { position: relative; }
+.day-pill.has-backup { position: relative; padding-right: 16px; }
 .day-pill.has-backup::after {
   content: "";
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: #F59E0B;
 }
 
-/* Main Container */
+/* Main Container (Mobile pb-24 for bottom nav + FAB) */
 .main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 12px 12px calc(var(--tab-h) + 24px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 12px calc(104px + env(safe-area-inset-bottom, 0px));
 }
 .hidden { display: none !important; }
 
@@ -277,25 +323,61 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 }
 .dir-chip:active { background: #D1FAE5; }
 
-/* Summary Hero */
-.day-hero {
+/* Collapsible Day Hero Accordion */
+.day-hero-acc {
   background: linear-gradient(135deg, #17365D 0%, #244B7A 100%);
   color: #fff;
-  border: none;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+  overflow: hidden;
 }
-.day-hero-top {
+.day-hero-sum {
+  list-style: none;
+  padding: 10px 12px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 44px;
 }
-.day-hero h1 { margin: 0; font-size: 20px; line-height: 1.25; }
-.day-hero-city { font-size: 13.5px; color: #DBEAFE; margin-top: 2px; }
+.day-hero-sum::-webkit-details-marker { display: none; }
+.day-hero-sum-left {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.day-hero-sum h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.day-hero-city { font-size: 12.5px; color: #DBEAFE; font-weight: 600; }
+.day-hero-sum-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.day-hero-sum-right .chev { transition: transform .15s ease; display: inline-block; }
+.day-hero-acc[open] .day-hero-sum-right .chev { transform: rotate(180deg); }
+.day-hero-body {
+  padding: 0 12px 12px;
+}
 .day-meta-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
-  margin-top: 12px;
 }
 .day-meta-box {
   background: rgba(255, 255, 255, 0.11);
@@ -429,9 +511,11 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   gap: 5px;
 }
 .tl-ico {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -443,6 +527,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   transition: background .15s, border-color .15s, color .15s, transform .12s;
   padding: 0;
 }
+.tl-ico svg { width: 17px; height: 17px; }
 .tl-ico:hover { background: var(--ice-soft); border-color: #93C5FD; color: #1D4ED8; }
 .tl-ico:active { transform: scale(0.94); }
 .tl-ico.pin { color: #B45309; background: #FFFBEB; border-color: #FDE68A; }
@@ -1158,16 +1243,115 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
 }
 .wish-del-btn:hover { background: #FEE2E2; color: #991B1B; }
 
+/* Split View & Mobile Fullscreen Map Drawer */
+.itinerary-split {
+  display: block;
+}
+.itinerary-map-col {
+  display: none;
+}
+.itinerary-map-col.mobile-open {
+  display: block;
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 52;
+  background: var(--bg);
+  padding: 10px;
+  overflow-y: auto;
+}
+.itinerary-map-col.mobile-open .beppu-map-card {
+  margin-bottom: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.itinerary-map-col.mobile-open .bmap-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.itinerary-map-col.mobile-open .bmap-canvas {
+  flex: 1;
+  min-height: 340px;
+  height: calc(100dvh - 285px);
+}
+.mobile-map-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--tab-h) + 14px + env(safe-area-inset-bottom, 0px));
+  z-index: 58;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(15, 37, 66, 0.34);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform .15s ease, background .15s ease;
+}
+.mobile-map-fab:active { transform: scale(0.95); }
+.mobile-map-fab.is-map {
+  background: #D97706;
+  color: #fff;
+}
+
 @media (min-width: 768px) {
-  .desktop-nav { display: block; }
-  .bottom-nav { display: none; }
-  .day-strip-wrap { top: 100px; }
-  .main { padding: 16px 16px 40px; }
   .day-meta-grid { grid-template-columns: repeat(2, 1fr); }
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
   .kpi-grid { grid-template-columns: repeat(4, 1fr); }
   .shop-stats { grid-template-columns: repeat(4, 1fr); }
-  .bmap-canvas { height: 400px; }
+}
+
+/* Desktop (lg: >= 1024px) */
+@media (min-width: 1024px) {
+  .header-inner { height: 56px; padding: 0 20px; }
+  .brand-title { font-size: 17px; }
+  .brand-sub { display: block; }
+  .desktop-nav { display: flex; }
+  .hdr-menu-label-desktop { display: inline; }
+  .bottom-nav { display: none !important; }
+  .mobile-map-fab { display: none !important; }
+  .day-strip-wrap { top: 56px; }
+  .day-strip { padding: 7px 20px; }
+  .main { padding: 14px 20px 40px; }
+  .main.split-active { max-width: 1440px; }
+  .itinerary-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .itinerary-map-col,
+  .itinerary-map-col.mobile-open {
+    display: block;
+    position: sticky;
+    top: 112px;
+    inset: auto;
+    z-index: 10;
+    background: transparent;
+    padding: 0;
+    overflow: visible;
+  }
+  .itinerary-map-col .beppu-map-card {
+    margin-bottom: 0;
+  }
+  .itinerary-map-col .bmap-canvas,
+  .itinerary-map-col.mobile-open .bmap-canvas {
+    height: calc(100vh - 280px);
+    min-height: 420px;
+    max-height: 680px;
+  }
+  #bmap-toggle-btn { display: none; }
 }
 </style>
 </head>
@@ -1179,29 +1363,29 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
       <div class="brand-title" id="hdr-title">北九州 10天9夜</div>
       <div class="brand-sub" id="hdr-sub">2027/1/4–1/13｜4位成人</div>
     </div>
+    <nav class="desktop-nav" id="desktop-nav" aria-label="主分頁"></nav>
     <div class="header-actions">
       <button type="button" class="hbtn accent" id="btn-wish-jump">＋ 許願</button>
-      <button type="button" class="hbtn accent" id="btn-backup-jump">1/6 備案</button>
-      <a class="hbtn" id="hdr-map-list" href="#" target="_blank" rel="noopener noreferrer">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        地圖清單
-      </a>
-      <a class="hbtn" id="hdr-sheet-link" href="https://docs.google.com/spreadsheets/d/1vZ51kpLsy-6Nb6duNC-lC9xWXqZXECefRz-JHNqmGV4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-        試算表
-      </a>
+      <div class="hdr-menu-wrap" id="hdr-menu-wrap">
+        <button type="button" class="hbtn icon-only" id="btn-hdr-menu" aria-label="更多功能" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <span class="hdr-menu-label-desktop">更多 ▾</span>
+        </button>
+        <div class="hdr-dropdown" id="hdr-dropdown" role="menu">
+          <button type="button" class="hdr-dd-item" id="btn-backup-jump" role="menuitem">🌋 1/6 鹿兒島＋櫻島備案</button>
+          <a class="hdr-dd-item" id="hdr-map-list" href="#" target="_blank" rel="noopener noreferrer" role="menuitem">📍 Google 地圖清單 ↗</a>
+          <a class="hdr-dd-item" id="hdr-sheet-link" href="https://docs.google.com/spreadsheets/d/1vZ51kpLsy-6Nb6duNC-lC9xWXqZXECefRz-JHNqmGV4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" role="menuitem">📊 Google 試算表 ↗</a>
+        </div>
+      </div>
     </div>
   </div>
-  <nav class="desktop-nav" aria-label="主分頁">
-    <div class="desktop-nav-inner" id="desktop-nav"></div>
-  </nav>
 </header>
 
 <div class="day-strip-wrap" id="day-strip-wrap">
   <div class="day-strip" id="day-strip" role="tablist" aria-label="行程日期"></div>
 </div>
 
-<main class="main">
+<main class="main" id="app-main">
   <section id="view-itinerary"></section>
   <section id="view-transport" class="hidden"></section>
   <section id="view-shopping" class="hidden"></section>
@@ -1210,6 +1394,7 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
   <div class="footer-meta" id="footer-meta"></div>
 </main>
 
+<button type="button" class="mobile-map-fab hidden" id="mobile-map-fab" aria-label="切換地圖與列表檢視">🗺 地圖</button>
 <nav class="bottom-nav" id="bottom-nav" aria-label="手機主分頁"></nav>
 
 <script>
@@ -1238,10 +1423,38 @@ const state = {
   tab: "itinerary",
   dayKey: "1/4",
   day06Mode: "main",
+  mobileMapOpen: false,
   shopFilter: "all",
   shopQuery: "",
   checks: loadChecks()
 };
+
+function isDesktopViewport() {
+  return window.innerWidth >= 1024;
+}
+
+function syncMobileMapUI(refit = false) {
+  const col = document.getElementById("itinerary-map-col");
+  const fab = document.getElementById("mobile-map-fab");
+  const showFab = state.tab === "itinerary" && !isDesktopViewport();
+  if (fab) {
+    fab.classList.toggle("hidden", !showFab);
+    fab.classList.toggle("is-map", !!state.mobileMapOpen);
+    fab.textContent = state.mobileMapOpen ? "📋 列表" : "🗺 地圖";
+  }
+  if (col) {
+    col.classList.toggle("mobile-open", !!state.mobileMapOpen && !isDesktopViewport());
+  }
+  if (state.mobileMapOpen && !isDesktopViewport() && beppuMapState.map) {
+    setTimeout(() => {
+      if (!beppuMapState.map) return;
+      beppuMapState.map.invalidateSize();
+      if (refit && beppuMapState.activeIdx < 0) {
+        fitBeppuView((beppuMapState.dayKey === "1/4" || beppuMapState.dayKey === "1/6-backup") ? "city" : "all");
+      }
+    }, 80);
+  }
+}
 
 const PLACE_COORDS = {
   // 別府・北九州
@@ -2141,9 +2354,9 @@ function renderWishlistMarkersOnMap() {
 function focusWishlistMarker(id) {
   const target = wishlistState.markers.find(m => m._wishId === id);
   if (!target || !beppuMapState.map) return;
-  const mapCard = document.getElementById("beppu-map-card");
-  if (mapCard && mapCard.scrollIntoView) {
-    mapCard.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!isDesktopViewport()) {
+    state.mobileMapOpen = true;
+    syncMobileMapUI(false);
   }
   if (!beppuMapState.expanded) {
     beppuMapState.expanded = true;
@@ -2151,12 +2364,15 @@ function focusWishlistMarker(id) {
     const toggleBtn = document.getElementById("bmap-toggle-btn");
     if (body) body.classList.remove("collapsed");
     if (toggleBtn) toggleBtn.textContent = "收合地圖";
-    setTimeout(() => beppuMapState.map.invalidateSize(), 60);
+    setTimeout(() => beppuMapState.map && beppuMapState.map.invalidateSize(), 60);
   }
   stopBeppuPlay();
-  const ll = target.getLatLng();
-  beppuMapState.map.flyTo(ll, 15, { duration: 1.0 });
-  beppuMapState.map.once("moveend", () => target.openPopup());
+  setTimeout(() => {
+    if (!beppuMapState.map) return;
+    const ll = target.getLatLng();
+    beppuMapState.map.flyTo(ll, 15, { duration: 1.0 });
+    beppuMapState.map.once("moveend", () => target.openPopup());
+  }, isDesktopViewport() ? 0 : 120);
 }
 
 async function geocodeKyushuWish(name, cityHint) {
@@ -2668,23 +2884,21 @@ function renderShopRow(item) {
 function renderSakurajimaBackup() {
   const bk = TRIP_DATA.sakurajima_backup;
   const backupDay = { date_key: "1/6-backup", date_label: "1/6（三）", city: "鹿兒島＋櫻島（備案）" };
-  let html = `<div class="card" style="background:#FFFBEB;border-color:#FDE68A;">
-    <div class="card-title" style="color:#92400E;">🌋 ${esc(bk.title)}</div>
-    <div class="muted" style="color:#78350F;">${esc(bk.subtitle)}</div>
+  let leftHtml = `<div class="card" style="background:#FFFBEB;border-color:#FDE68A;padding:10px 12px;">
+    <div class="card-title" style="color:#92400E;margin-bottom:4px;">🌋 ${esc(bk.title)}</div>
+    <div class="muted" style="color:#78350F;font-size:12px;">${esc(bk.subtitle)}</div>
   </div>`;
 
-  html += renderBeppuMapCard(backupDay, SAKURAJIMA_BACKUP_STOPS);
-
-  html += `<details class="box" open><summary>A｜決策樹（當天 07:00 判定）</summary><div class="box-body">`;
+  leftHtml += `<details class="box"><summary>A｜決策樹（當天 07:00 判定）</summary><div class="box-body">`;
   for (const d of bk.decisions) {
-    html += `<div class="tr-card">
+    leftHtml += `<div class="tr-card">
       <div class="tr-route">${esc(d.scenario)}</div>
       <div class="tr-meta"><div><strong>依據：</strong>${esc(d.criteria)}</div><div><strong>行動：</strong>${esc(d.action)}</div></div>
     </div>`;
   }
-  html += `</div></details>`;
+  leftHtml += `</div></details>`;
 
-  html += `<div class="section-hd"><span>B｜時間表（先午餐、後環島）</span></div><div class="tl-wrap">`;
+  leftHtml += `<div class="section-hd"><span>B｜時間表（先午餐、後環島）</span></div><div class="tl-wrap">`;
   for (const row of bk.timeline) {
     const stopIdx = findDayStopIndex(row.places, SAKURAJIMA_BACKUP_STOPS);
     const linkedAttr = stopIdx >= 0 ? ` data-map-stop="${stopIdx}"` : "";
@@ -2693,11 +2907,11 @@ function renderSakurajimaBackup() {
     const timeHtml = row.time ? `<span class="tl-time-sm">${esc(row.time)}</span>` : "";
     const details = [row.transport_cost, row.note].filter(Boolean).join(" · ");
     if (row.direction && row.direction.url) {
-      html += `<div class="tl-move">
+      leftHtml += `<div class="tl-move">
         <a class="tl-move-pill" href="${esc(row.direction.url)}" target="_blank" rel="noopener noreferrer">↓ ${esc(row.direction.label)} ↗</a>
       </div>`;
     }
-    html += `<div class="tl-event${linkedCls}"${linkedAttr}>
+    leftHtml += `<div class="tl-event${linkedCls}"${linkedAttr}>
       <div class="tl-row">
         <div class="tl-left">${leftBadge}${timeHtml}</div>
         <div class="tl-main">
@@ -2708,45 +2922,45 @@ function renderSakurajimaBackup() {
       </div>
     </div>`;
   }
-  html += `</div>`;
+  leftHtml += `</div>`;
 
-  html += `<details class="box"><summary>C｜櫻島渡輪重點</summary><div class="box-body"><table class="kv-table"><tbody>`;
+  leftHtml += `<details class="box"><summary>C｜櫻島渡輪重點</summary><div class="box-body"><table class="kv-table"><tbody>`;
   for (const f of bk.ferry) {
-    html += `<tr><th style="width:76px;">${esc(f.item)}</th><td>${esc(f.detail)}</td></tr>`;
+    leftHtml += `<tr><th style="width:76px;">${esc(f.item)}</th><td>${esc(f.detail)}</td></tr>`;
   }
-  html += `</tbody></table></div></details>`;
+  leftHtml += `</tbody></table></div></details>`;
 
-  html += `<details class="box"><summary>D｜費用估算（JPY，不連動總覽預算）</summary><div class="box-body"><table class="kv-table"><thead><tr><th>項目</th><th class="num">JPY</th><th>說明</th></tr></thead><tbody>`;
+  leftHtml += `<details class="box"><summary>D｜費用估算（JPY，不連動總覽預算）</summary><div class="box-body"><table class="kv-table"><thead><tr><th>項目</th><th class="num">JPY</th><th>說明</th></tr></thead><tbody>`;
   for (const c of bk.costs) {
-    html += `<tr class="${c.is_total ? "total-row" : ""}"><td>${esc(c.item)}</td><td class="num">¥${fmtNum(c.jpy)}</td><td>${esc(c.note)}</td></tr>`;
+    leftHtml += `<tr class="${c.is_total ? "total-row" : ""}"><td>${esc(c.item)}</td><td class="num">¥${fmtNum(c.jpy)}</td><td>${esc(c.note)}</td></tr>`;
   }
-  html += `</tbody></table></div></details>`;
+  leftHtml += `</tbody></table></div></details>`;
 
-  html += `<details class="box"><summary>E｜櫻島景點要點</summary><div class="box-body">`;
+  leftHtml += `<details class="box"><summary>E｜櫻島景點要點</summary><div class="box-body">`;
   for (const s of bk.spots) {
-    html += `<div class="tr-card">
+    leftHtml += `<div class="tr-card">
       <div class="tr-head"><div class="tr-route">${esc(s.name)}</div></div>
       <div class="tr-meta"><div>${esc(s.highlight)}</div><div class="muted">${esc(s.open_fee)}</div></div>
       ${s.map_url ? `<div class="chip-row"><a class="map-chip" href="${esc(s.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>地圖</span></a></div>` : ""}
     </div>`;
   }
-  html += `</div></details>`;
+  leftHtml += `</div></details>`;
 
-  html += `<details class="box"><summary>F｜黑豚豬排候選（Tabelog）</summary><div class="box-body">`;
+  leftHtml += `<details class="box"><summary>F｜黑豚豬排候選（Tabelog）</summary><div class="box-body">`;
   for (const t of bk.tonkatsu) {
     const bdg = t.excluded ? '<span class="badge badge-danger">排除</span>' : `<span class="badge badge-ok">★ ${esc(t.rating)}（${fmtNum(t.reviews)}則）</span>`;
-    html += `<div class="tr-card">
+    leftHtml += `<div class="tr-card">
       <div class="tr-head"><div class="tr-route">${esc(t.name)}</div>${bdg}</div>
       <div class="muted">${esc(t.note)}</div>
       ${t.map_url ? `<div class="chip-row"><a class="map-chip" href="${esc(t.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>地圖</span></a></div>` : ""}
     </div>`;
   }
-  html += `</div></details>`;
+  leftHtml += `</div></details>`;
 
-  html += `<details class="box" open><summary>G｜出發前檢查清單（可打勾）</summary><div class="box-body">`;
+  leftHtml += `<details class="box" open><summary>G｜出發前檢查清單（可打勾）</summary><div class="box-body">`;
   for (const ck of bk.checklist) {
     const isChecked = !!state.checks[ck.id];
-    html += `<div class="check-item ${isChecked ? "checked" : ""}">
+    leftHtml += `<div class="check-item ${isChecked ? "checked" : ""}">
       <input type="checkbox" class="ci-box" data-check="${esc(ck.id)}" ${isChecked ? "checked" : ""}>
       <div class="ci-body">
         <div class="ci-top"><div class="ci-name">${esc(ck.item)}</div><span class="badge badge-ice">${esc(ck.timing)}</span></div>
@@ -2754,31 +2968,35 @@ function renderSakurajimaBackup() {
       </div>
     </div>`;
   }
-  html += `</div></details>`;
+  leftHtml += `</div></details>`;
 
-  html += `<details class="box" open><summary>H｜安全與實戰提醒</summary><div class="box-body"><ul class="note-list">` +
+  leftHtml += `<details class="box" open><summary>H｜安全與實戰提醒</summary><div class="box-body"><ul class="note-list">` +
     bk.safety.map(s => `<li>${esc(s)}</li>`).join("") + `</ul></div></details>`;
 
-  return html;
+  const mapColCls = (state.mobileMapOpen && !isDesktopViewport()) ? "itinerary-map-col mobile-open" : "itinerary-map-col";
+  return `<div class="itinerary-split">
+    <div class="itinerary-list-col">${leftHtml}</div>
+    <div class="${mapColCls}" id="itinerary-map-col">${renderBeppuMapCard(backupDay, SAKURAJIMA_BACKUP_STOPS)}</div>
+  </div>`;
 }
 
 function renderItinerary() {
   const container = document.getElementById("view-itinerary");
   const day = TRIP_DATA.days.find(d => d.date_key === state.dayKey) || TRIP_DATA.days[0];
-  let html = "";
+  let topHtml = "";
 
   if (day.date_key === "1/6") {
-    html += `<div class="mode-toggle">
+    topHtml += `<div class="mode-toggle">
       <button type="button" class="mode-btn ${state.day06Mode === "main" ? "active" : ""}" data-d6="main">🏔 阿蘇自駕（主案）</button>
       <button type="button" class="mode-btn backup ${state.day06Mode === "backup" ? "active" : ""}" data-d6="backup">🌋 鹿兒島＋櫻島（備案）</button>
     </div>`;
   }
 
   if (day.date_key === "1/6" && state.day06Mode === "backup") {
-    html += renderSakurajimaBackup();
-    container.innerHTML = html;
+    container.innerHTML = topHtml + renderSakurajimaBackup();
     bindItineraryEvents(container);
     initBeppuMap({ date_key: "1/6-backup", date_label: "1/6（三）", city: "鹿兒島＋櫻島（備案）" }, SAKURAJIMA_BACKUP_STOPS);
+    syncMobileMapUI(false);
     return;
   }
 
@@ -2788,42 +3006,44 @@ function renderItinerary() {
        ${day.hotel.map_url ? `<a class="hero-map" href="${esc(day.hotel.map_url)}" target="_blank" rel="noopener noreferrer">${ICONS.pin}<span>飯店導航</span></a>` : ""}`
     : `<div>${esc(day.lodging_short || "無")}</div>`;
 
-  html += `<div class="card day-hero">
-    <div class="day-hero-top">
-      <div>
-        <h1>${esc(day.date_label)}</h1>
-        <div class="day-hero-city">📍 ${esc(day.city)}</div>
-      </div>
-      <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">Day ${TRIP_DATA.days.indexOf(day) + 1} / ${TRIP_DATA.days.length}</span>
-    </div>
-    <div class="day-meta-grid">
-      <div class="day-meta-box"><strong>🏨 今晚住宿</strong>${hotelHtml}</div>
-      <div class="day-meta-box"><strong>🧳 行李安排</strong><div style="white-space:pre-line;">${esc(day.luggage || "—")}</div></div>
-    </div>
-  </div>`;
-
   const dayStops = getDayMapStops(day);
-  html += renderBeppuMapCard(day, dayStops);
-  html += `<div id="wish-card-slot">${renderWishlistCard(day)}</div>`;
+  const heroOpenAttr = isDesktopViewport() ? "open" : "";
+  let leftHtml = `<details class="day-hero-acc" ${heroOpenAttr}>
+    <summary class="day-hero-sum">
+      <div class="day-hero-sum-left">
+        <h1>${esc(day.date_label)}</h1>
+        <span class="day-hero-city">📍 ${esc(day.city)}</span>
+      </div>
+      <span class="day-hero-sum-right">🏨 住宿 &amp; 行李 <span class="chev">▾</span></span>
+    </summary>
+    <div class="day-hero-body">
+      <div class="day-meta-grid">
+        <div class="day-meta-box"><strong>🏨 今晚住宿</strong>${hotelHtml}</div>
+        <div class="day-meta-box"><strong>🧳 行李安排</strong><div style="white-space:pre-line;">${esc(day.luggage || "—")}</div></div>
+      </div>
+    </div>
+  </details>`;
 
   if (day.notes && day.notes.length) {
-    html += `<details class="box"><summary>⚠️ 預約與當日注意事項（${day.notes.length} 則）</summary><div class="box-body">
+    leftHtml += `<details class="box"><summary>⚠️ 預約與當日注意事項（${day.notes.length} 則）</summary><div class="box-body">
       <ul class="note-list">${day.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
     </div></details>`;
   }
 
-  html += renderMeal("早餐", day.meals.breakfast, dayStops);
-  html += renderSectionBlocks("上午行程", day.sections.morning, day.date_key, dayStops);
-  html += renderMeal("午餐", day.meals.lunch, dayStops);
-  html += renderSectionBlocks("下午行程", day.sections.afternoon, day.date_key, dayStops);
-  html += renderMeal("晚餐", day.meals.dinner, dayStops);
-  html += renderSectionBlocks("晚上行程", day.sections.evening, day.date_key, dayStops);
+  leftHtml += renderMeal("早餐", day.meals.breakfast, dayStops);
+  leftHtml += renderSectionBlocks("上午行程", day.sections.morning, day.date_key, dayStops);
+  leftHtml += renderMeal("午餐", day.meals.lunch, dayStops);
+  leftHtml += renderSectionBlocks("下午行程", day.sections.afternoon, day.date_key, dayStops);
+  leftHtml += renderMeal("晚餐", day.meals.dinner, dayStops);
+  leftHtml += renderSectionBlocks("晚上行程", day.sections.evening, day.date_key, dayStops);
+
+  leftHtml += `<div id="wish-card-slot" style="margin-top:12px;">${renderWishlistCard(day)}</div>`;
 
   // Day-linked Shopping Drawer
   const dayShopGroup = TRIP_DATA.shopping.groups.find(g => g.date_key === day.date_key);
   if (dayShopGroup && dayShopGroup.items.length) {
     const doneCnt = dayShopGroup.items.filter(i => state.checks[i.id]).length;
-    html += `<details class="box"><summary>🛍 當日伴手禮與小吃（已買 ${doneCnt}/${dayShopGroup.items.length}）</summary><div class="box-body">
+    leftHtml += `<details class="box"><summary>🛍 當日伴手禮與小吃（已買 ${doneCnt}/${dayShopGroup.items.length}）</summary><div class="box-body">
       ${dayShopGroup.items.map(renderShopRow).join("")}
     </div></details>`;
   }
@@ -2833,9 +3053,9 @@ function renderItinerary() {
   const dayOther = TRIP_DATA.transport.other_by_day.find(g => g.date_key === day.date_key);
   const trCount = dayJr.length + (dayOther ? dayOther.items.length : 0);
   if (trCount > 0) {
-    html += `<details class="box"><summary>🚆 當日交通與寄物重點（${trCount} 筆）</summary><div class="box-body">`;
+    leftHtml += `<details class="box"><summary>🚆 當日交通與寄物重點（${trCount} 筆）</summary><div class="box-body">`;
     for (const t of dayJr) {
-      html += `<div class="tr-card">
+      leftHtml += `<div class="tr-card">
         <div class="tr-head"><div class="tr-route">${esc(t.date_route)}</div>${statusBadge(t.status)}</div>
         <div class="tr-meta">
           <div><strong>列車／方式：</strong>${esc(t.train)}（${esc(t.seat)}｜${esc(t.pass_pay)}）</div>
@@ -2847,16 +3067,21 @@ function renderItinerary() {
     if (dayOther) {
       for (const o of dayOther.items) {
         if (!o.adopted_jpy && !o.single_jpy) continue;
-        html += `<div class="tr-card">
+        leftHtml += `<div class="tr-card">
           <div class="tr-head"><div class="tr-route">${esc(o.item)}</div><span class="badge badge-ice">¥${fmtNum(o.adopted_jpy)}</span></div>
           ${o.note ? `<div class="muted">${esc(o.note)}</div>` : ""}
         </div>`;
       }
     }
-    html += `</div></details>`;
+    leftHtml += `</div></details>`;
   }
 
-  container.innerHTML = html;
+  const mapColCls = (state.mobileMapOpen && !isDesktopViewport()) ? "itinerary-map-col mobile-open" : "itinerary-map-col";
+  container.innerHTML = `${topHtml}<div class="itinerary-split">
+    <div class="itinerary-list-col">${leftHtml}</div>
+    <div class="${mapColCls}" id="itinerary-map-col">${renderBeppuMapCard(day, dayStops)}</div>
+  </div>`;
+
   bindItineraryEvents(container);
   bindWishlistEvents(day);
   if (dayStops.length) {
@@ -2864,6 +3089,7 @@ function renderItinerary() {
   } else {
     destroyBeppuMap();
   }
+  syncMobileMapUI(false);
 }
 
 function bindItineraryEvents(container) {
@@ -2875,11 +3101,13 @@ function bindItineraryEvents(container) {
   });
 
   const jumpToStop = (idx) => {
-    const mapCard = document.getElementById("beppu-map-card");
-    if (mapCard && mapCard.scrollIntoView) {
-      mapCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!isDesktopViewport()) {
+      state.mobileMapOpen = true;
+      syncMobileMapUI(false);
+      setTimeout(() => focusBeppuStop(idx), 100);
+    } else {
+      focusBeppuStop(idx);
     }
-    focusBeppuStop(idx);
   };
 
   container.querySelectorAll("[data-map-locate]").forEach(btn => {
@@ -3219,6 +3447,8 @@ function renderAll() {
   syncHash();
   renderNav();
   renderDayStrip();
+  const mainEl = document.getElementById("app-main");
+  if (mainEl) mainEl.classList.toggle("split-active", state.tab === "itinerary");
   document.getElementById("view-itinerary").classList.toggle("hidden", state.tab !== "itinerary");
   document.getElementById("view-transport").classList.toggle("hidden", state.tab !== "transport");
   document.getElementById("view-shopping").classList.toggle("hidden", state.tab !== "shopping");
@@ -3227,7 +3457,9 @@ function renderAll() {
 
   if (state.tab === "itinerary") renderItinerary();
   else {
+    state.mobileMapOpen = false;
     destroyBeppuMap();
+    syncMobileMapUI(false);
     if (state.tab === "transport") renderTransport();
     else if (state.tab === "shopping") renderShopping();
     else if (state.tab === "checklist") renderChecklist();
@@ -3241,8 +3473,43 @@ function init() {
   document.getElementById("hdr-map-list").href = TRIP_DATA.meta.list_url;
   document.getElementById("footer-meta").textContent = `資料來源：北九州10天9夜_四人版.xlsx｜最後同步：${TRIP_DATA.meta.generated_at}`;
 
+  const menuBtn = document.getElementById("btn-hdr-menu");
+  const dropdown = document.getElementById("hdr-dropdown");
+  const closeMenu = () => {
+    if (dropdown) dropdown.classList.remove("open");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  };
+  if (menuBtn && dropdown) {
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !dropdown.classList.contains("open");
+      dropdown.classList.toggle("open", willOpen);
+      menuBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#hdr-menu-wrap")) closeMenu();
+    });
+  }
+
+  const fab = document.getElementById("mobile-map-fab");
+  if (fab) {
+    fab.addEventListener("click", () => {
+      state.mobileMapOpen = !state.mobileMapOpen;
+      syncMobileMapUI(true);
+    });
+  }
+
+  window.addEventListener("resize", () => {
+    syncMobileMapUI(false);
+    if (beppuMapState.map) {
+      setTimeout(() => beppuMapState.map && beppuMapState.map.invalidateSize(), 120);
+    }
+  });
+
   document.getElementById("btn-wish-jump").addEventListener("click", () => {
+    closeMenu();
     state.tab = "itinerary";
+    state.mobileMapOpen = false;
     if (state.dayKey === "1/6" && state.day06Mode === "backup") state.day06Mode = "main";
     wishlistState.formOpen = true;
     renderAll();
@@ -3251,6 +3518,7 @@ function init() {
   });
 
   document.getElementById("btn-backup-jump").addEventListener("click", () => {
+    closeMenu();
     state.tab = "itinerary";
     state.dayKey = "1/6";
     state.day06Mode = "backup";
