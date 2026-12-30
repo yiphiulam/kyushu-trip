@@ -901,12 +901,24 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
 .bmap-canvas {
   width: 100%;
   height: 320px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #E8EEF5;
+  border-radius: 16px;
+  border: 2px solid #E8DCC8;
+  background: #FAF6EE;
   overflow: hidden;
   position: relative;
   z-index: 1;
+}
+/* 可愛插畫風暖色柔和底圖濾鏡（僅套用於圖磚層，不影響標記與氣泡清晰度） */
+.bmap-canvas.bmap-cute .leaflet-tile-pane {
+  filter: sepia(0.24) saturate(1.32) hue-rotate(-8deg) brightness(1.03) contrast(0.95);
+}
+/* 圓潤虛線動畫路徑 */
+.bmap-animated-dash {
+  animation: bmapDashFlow 1.6s linear infinite;
+}
+@keyframes bmapDashFlow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
 }
 .bmap-fallback {
   height: 100%;
@@ -965,32 +977,62 @@ details.box .box-body { padding: 12px 14px; border-top: 1px solid var(--border);
 }
 .bmap-pin-wrap { background: transparent; border: none; }
 .bmap-pin {
-  width: 28px;
-  height: 28px;
+  position: relative;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
-  border: 2.5px solid #fff;
-  box-shadow: 0 2px 6px rgba(15, 37, 66, 0.35);
+  background: #FFFDF7;
+  color: var(--navy);
+  border: 2.5px solid #1E3A5F;
+  box-shadow: 0 3px 8px rgba(30, 58, 95, 0.25), 0 0 0 2px rgba(255, 253, 247, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 17px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  transition: transform .22s cubic-bezier(0.34, 1.56, 0.64, 1), background .22s ease, border-color .22s ease;
+}
+.bmap-pin-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #1E3A5F;
+  color: #fff;
+  border: 1.5px solid #FFFDF7;
+  font-size: 10px;
   font-weight: 800;
   font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
-  transition: transform .22s ease, background .22s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
-.bmap-pin.visited { background: #2563EB; }
+.bmap-pin.visited {
+  background: #F0F9FF;
+  border-color: #0284C7;
+}
+.bmap-pin.visited .bmap-pin-badge {
+  background: #0284C7;
+}
 .bmap-pin.active {
-  background: #D97706;
-  transform: scale(1.24);
-  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.32), 0 3px 10px rgba(15, 37, 66, 0.45);
-  animation: bmapPulse 1.5s infinite;
+  background: #FFF7ED;
+  border-color: #EA580C;
+  transform: scale(1.24) translateY(-2px);
+  box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.28), 0 5px 14px rgba(154, 52, 18, 0.35);
+  animation: bmapPulse 1.6s infinite;
+}
+.bmap-pin.active .bmap-pin-badge {
+  background: #EA580C;
 }
 @keyframes bmapPulse {
-  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55), 0 3px 10px rgba(15, 37, 66, 0.4); }
-  70% { box-shadow: 0 0 0 11px rgba(245, 158, 11, 0), 0 3px 10px rgba(15, 37, 66, 0.4); }
-  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 3px 10px rgba(15, 37, 66, 0.4); }
+  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55), 0 4px 12px rgba(154, 52, 18, 0.32); }
+  70% { box-shadow: 0 0 0 12px rgba(249, 115, 22, 0), 0 4px 12px rgba(154, 52, 18, 0.32); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0), 0 4px 12px rgba(154, 52, 18, 0.32); }
 }
 .bmap-popup {
   min-width: 210px;
@@ -2074,23 +2116,46 @@ function destroyBeppuMap() {
   beppuMapState.activeIdx = -1;
 }
 
-function makeBeppuPinIcon(num, mode) {
+function getStopEmoji(stop) {
+  const id = String((stop && stop.placeId) || "").toLowerCase();
+  const name = String((stop && stop.name) || "");
+  if (id.includes("airport") || name.includes("機場")) return "✈️";
+  if (id.includes("port") || name.includes("港")) return "🚢";
+  if (id.includes("rentacar") || name.includes("取車") || name.includes("Rent")) return "🚗";
+  if (id.includes("hotel") || name.includes("飯店") || name.includes("HOTELS") || name.includes("FAV LUX") || name.includes("Residence")) return "🏨";
+  if (name.includes("足湯") || name.includes("湯之花") || name.includes("湯の里") || name.includes("溫泉")) return "♨️";
+  if (name.includes("地獄") || name.includes("展望") || name.includes("大觀峰") || name.includes("草千里") || name.includes("噴煙") || name.includes("熔岩") || name.includes("溶岩")) return "🌋";
+  if (name.includes("城") || name.includes("城彩苑")) return "🏯";
+  if (name.includes("神社") || name.includes("神宮") || name.includes("天滿宮") || name.includes("鳥居")) return "⛩️";
+  if (name.includes("天主堂") || name.includes("召會")) return "⛪";
+  if (name.includes("麵包") || name.includes("茶屋") || name.includes("Coffee") || name.includes("甜品") || name.includes("Ice Cream") || name.includes("布丁") || name.includes("松翁軒") || name.includes("Full Full") || name.includes("Pain Stock") || name.includes("MILK")) return "🥐";
+  if (name.includes("寿し") || name.includes("壽司") || name.includes("天丼") || name.includes("食堂") || name.includes("拉麵") || name.includes("麵屋") || name.includes("一蘭") || name.includes("豬排") || name.includes("勝烈亭") || name.includes("川久") || name.includes("馬肉") || name.includes("鳥亭") || name.includes("一汁三鉢") || name.includes("都一") || name.includes("焼肉") || name.includes("牡蠣") || name.includes("明太重") || name.includes("牛雜鍋") || name.includes("伽哩") || name.includes("ぎょらん亭") || name.includes("McDonald") || name.includes("Monja") || name.includes("釜飯")) return "🍜";
+  if (name.includes("市場") || name.includes("Workman") || name.includes("YouMe") || name.includes("唐吉") || name.includes("Costco") || name.includes("商店街") || name.includes("地下街") || name.includes("銀天街") || name.includes("LaLaport") || name.includes("SAKURA MACHI") || name.includes("KIDDY") || name.includes("街道") || name.includes("伊都菜彩") || name.includes("道の駅")) return "🛍️";
+  if (id.includes("station") || name.includes("站") || name.includes("車站")) return "🚆";
+  if (name.includes("豪斯登堡") || name.includes("Floral") || name.includes("香蕉人") || name.includes("鞦韆")) return "🎡";
+  if (name.includes("湖") || name.includes("夫婦岩") || name.includes("園") || name.includes("館")) return "🌿";
+  return "📍";
+}
+
+function makeBeppuPinIcon(num, mode, stop) {
   const cls = mode === "active" ? "bmap-pin active" : mode === "visited" ? "bmap-pin visited" : "bmap-pin";
+  const emoji = getStopEmoji(stop);
   return window.L.divIcon({
     className: "bmap-pin-wrap",
-    html: `<div class="${cls}">${num}</div>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
-    popupAnchor: [0, -16],
+    html: `<div class="${cls}"><span>${emoji}</span><span class="bmap-pin-badge">${num}</span></div>`,
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -20],
   });
 }
 
 function buildBeppuPopupHtml(stop, idx) {
   const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}`;
+  const emoji = getStopEmoji(stop);
   return `<div class="bmap-popup">
     <div class="bmap-popup-hd">
       <span class="bmap-popup-num">${idx + 1}</span>
-      <span class="bmap-popup-name">${esc(stop.name)}</span>
+      <span class="bmap-popup-name">${emoji} ${esc(stop.name)}</span>
     </div>
     <div class="bmap-popup-row"><strong>🕒 時間：</strong>${esc(stop.time)}</div>
     <div class="bmap-popup-row"><strong>🚌 交通：</strong>${esc(stop.transport)}</div>
@@ -2101,22 +2166,25 @@ function buildBeppuPopupHtml(stop, idx) {
 
 const MAP_TILE_STYLES = {
   gsi: {
-    label: "底圖：日本淡色",
+    label: "底圖：🎨 可愛插畫",
     url: "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
     attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
     maxZoom: 18,
+    cute: true,
   },
   std: {
-    label: "底圖：日本標準",
+    label: "底圖：🗾 日本標準",
     url: "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
     attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
     maxZoom: 18,
+    cute: false,
   },
   sat: {
-    label: "底圖：衛星實景",
+    label: "底圖：🛰 衛星實景",
     url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
     attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（写真）</a>',
     maxZoom: 18,
+    cute: false,
   },
 };
 const MAP_TILE_ORDER = ["gsi", "std", "sat"];
@@ -2127,6 +2195,8 @@ function applyBeppuTileLayer() {
     beppuMapState.map.removeLayer(beppuMapState.tileLayer);
   }
   const cfg = MAP_TILE_STYLES[beppuMapState.tileStyle] || MAP_TILE_STYLES.gsi;
+  const el = document.getElementById("beppu-route-map");
+  if (el) el.classList.toggle("bmap-cute", !!cfg.cute);
   beppuMapState.tileLayer = window.L.tileLayer(cfg.url, {
     attribution: cfg.attribution,
     maxZoom: cfg.maxZoom,
@@ -2201,7 +2271,7 @@ function focusBeppuStop(idx, opts = {}) {
   if (beppuMapState.map && window.L) {
     beppuMapState.markers.forEach((m, i) => {
       const mode = i === idx ? "active" : i < idx ? "visited" : "idle";
-      m.setIcon(makeBeppuPinIcon(i + 1, mode));
+      m.setIcon(makeBeppuPinIcon(i + 1, mode, stops[i]));
       m.setZIndexOffset(i === idx ? 1000 : i);
     });
     if (beppuMapState.activeLine) {
@@ -2283,7 +2353,7 @@ function renderBeppuMapCard(day, stops) {
     return opt;
   }).join("");
   const pillsHtml = stops.map((s, i) =>
-    `<button type="button" class="bmap-stop-pill" data-bmap-pill="${i}"><span class="num">${i + 1}</span><span>${esc(s.shortName)}</span></button>`
+    `<button type="button" class="bmap-stop-pill" data-bmap-pill="${i}"><span class="num">${i + 1}</span><span>${getStopEmoji(s)} ${esc(s.shortName)}</span></button>`
   ).join("");
   const cityBtnHtml = day.date_key === "1/4"
     ? `<button type="button" class="bmap-btn" id="bmap-view-city" title="聚焦別府市區 11 站">別府市區</button>`
@@ -2364,22 +2434,36 @@ function initBeppuMap(day, stops) {
   applyBeppuTileLayer();
 
   const allCoords = beppuMapState.stops.map(s => [s.lat, s.lng]);
+  // 柔和米白描邊外框，讓手繪虛線在底圖上更清晰可愛
+  window.L.polyline(allCoords, {
+    color: "#FFFDF7",
+    weight: 7,
+    opacity: 0.85,
+    lineCap: "round",
+    lineJoin: "round",
+  }).addTo(map);
+
   beppuMapState.baseLine = window.L.polyline(allCoords, {
-    color: "#3B82F6",
-    weight: 3,
-    opacity: 0.72,
-    dashArray: "7, 7",
+    color: "#F97316",
+    weight: 4,
+    opacity: 0.85,
+    dashArray: "8, 10",
+    lineCap: "round",
+    lineJoin: "round",
+    className: "bmap-animated-dash",
   }).addTo(map);
 
   beppuMapState.activeLine = window.L.polyline([], {
-    color: "#17365D",
-    weight: 4,
+    color: "#1E3A5F",
+    weight: 4.5,
     opacity: 0.92,
+    lineCap: "round",
+    lineJoin: "round",
   }).addTo(map);
 
   beppuMapState.markers = beppuMapState.stops.map((stop, idx) => {
     const marker = window.L.marker([stop.lat, stop.lng], {
-      icon: makeBeppuPinIcon(idx + 1, "idle"),
+      icon: makeBeppuPinIcon(idx + 1, "idle", stop),
       zIndexOffset: idx,
     }).addTo(map);
     marker.bindPopup(buildBeppuPopupHtml(stop, idx), { maxWidth: 280 });
@@ -2418,7 +2502,7 @@ function initBeppuMap(day, stops) {
       stopBeppuPlay();
       beppuMapState.activeIdx = -1;
       beppuMapState.markers.forEach((m, i) => {
-        m.setIcon(makeBeppuPinIcon(i + 1, "idle"));
+        m.setIcon(makeBeppuPinIcon(i + 1, "idle", beppuMapState.stops[i]));
         m.setZIndexOffset(i);
         m.closePopup();
       });
@@ -2579,10 +2663,10 @@ function renderWishlistMarkersOnMap() {
   matching.forEach(it => {
     const icon = window.L.divIcon({
       className: "bmap-pin-wrap",
-      html: `<div class="bmap-pin wish" title="旅伴許願">★</div>`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 14],
-      popupAnchor: [0, -16],
+      html: `<div class="bmap-pin wish" title="旅伴許願" style="background:#F5F3FF;border-color:#7C3AED;"><span>⭐</span><span class="bmap-pin-badge" style="background:#7C3AED;">許願</span></div>`,
+      iconSize: [36, 36],
+      iconAnchor: [18, 18],
+      popupAnchor: [0, -20],
     });
     const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lng}`;
     const popup = `<div class="bmap-popup">
