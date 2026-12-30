@@ -1,7 +1,6 @@
 # 北九州 10 天 9 夜｜互動行程手冊（Kyushu Trip）
 
 🌐 **線上公開網頁（Netlify，已上線）**：https://yiphiulam-kyushu-trip.netlify.app  
-🌐 **Netlify（已上線可直接分享給旅伴）：https://yiphiulam-kyushu-trip.netlify.app
 📦 **GitHub 專案頁面**：https://github.com/yiphiulam/kyushu-trip  
 📄 **備用連結（GitHub Pages）**：https://yiphiulam.github.io/kyushu-trip/
 
